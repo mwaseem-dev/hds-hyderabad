@@ -1,58 +1,176 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# HDS Hyderabad (Home Delivery Services Hyderabad)
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+[![Tests](https://img.shields.io/badge/PHPUnit-26%20passed-brightgreen.svg)]()
+[![Laravel](https://img.shields.io/badge/Laravel-13.x-red.svg)]()
+[![PHP](https://img.shields.io/badge/PHP-8.4-blue.svg)]()
+[![Tailwind](https://img.shields.io/badge/TailwindCSS-v3-38bdf8.svg)]()
 
-## About Laravel
+> **"Anything from any shop, delivered to your door."**  
+> A fast, responsive, trustworthy web application and dispatch portal for Hyderabad's on-demand local delivery service. Customers can request purchases from any shop, supermarket, bakery, or pharmacy, or dispatch urgent parcels across town, while riders fulfill doorstep deliveries.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- **Reference Facebook Page:** [https://www.facebook.com/homedeliveryserviceshyderabad](https://www.facebook.com/homedeliveryserviceshyderabad)
+- **Standard Operating Hours:** Daily 9:00 AM – 10:30 PM (with Friday midday prayer break)
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+---
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Brand Palette & Design System
 
-## Learning Laravel
+- **Charcoal:** `#1c2630` (Header, hero, footer, and admin navigation)
+- **Signal Yellow:** `#ffc21a` (CTAs, highlight badges, primary accent)
+- **Warm Off-White / Cream:** `#fbf9f3` (Page body, card backgrounds)
+- **Teal Accent:** `#0d6b63` (Subheadings, badges, links)
+- **Typography:** **Archivo** (headings) & **Mulish** (body) loaded via Bunny Fonts (privacy-friendly Google Fonts mirror).
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+---
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Quick Setup Instructions
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+Follow these steps to run the application locally:
 
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
-
+### 1. Clone the repository & enter directory
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+git clone <repository-url>
+cd hds-hyderabad
+git checkout dev
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+### 2. Install PHP dependencies
+```bash
+composer install
+```
 
-## Contributing
+### 3. Set up the environment file
+```bash
+cp .env.example .env
+php artisan key:generate
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Configure your MySQL database in `.env`:
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=hds-hyderabad
+DB_USERNAME=root
+DB_PASSWORD=
+```
 
-## Code of Conduct
+> ⚠️ **SECURITY NOTICE:**  
+> The seed credentials are read from `.env` (`ADMIN_PASSWORD`). **Always change `ADMIN_PASSWORD` in your `.env` before deploying to staging or production!**
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### 4. Run database migrations & seed demo data
+```bash
+php artisan migrate:fresh --seed
+```
+This sets up the schema and seeds:
+- 1 Administrator account
+- 3 Core Delivery Services
+- 4 Customer Testimonials (tagged with `Sample:` badges)
+- 10 Realistic Hyderabad demo orders (Pending, Confirmed, Delivered, Cancelled)
 
-## Security Vulnerabilities
+### 5. Install & compile frontend assets
+```bash
+npm install
+npm run build
+# OR for live hot-reloading:
+npm run dev
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### 6. Start the development server
+```bash
+php artisan serve
+```
+The application will be running at: **[http://localhost:8000](http://localhost:8000)**
 
-## License
+---
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## Seeded Admin Login Credentials
+
+| Role | Email | Password | Access URL |
+|---|---|---|---|
+| **Administrator** | `admin@hdshyderabad.com` | `password` | [http://localhost:8000/login](http://localhost:8000/login) |
+
+*Post-login automatically redirects to the admin operations dashboard at `/admin`.*
+
+---
+
+## Feature Tour
+
+### Public Website
+- **Shared Responsive Layout:** Clean sticky header with quick phone/WhatsApp contact links, mobile navigation drawer, and comprehensive footer.
+- **Home Page Sections:**
+  1. **Hero:** Brand headline, quick highlights (hours, cash on delivery), and action buttons.
+  2. **Order Form (Delivery Slip):** Perforated dispatch slip styling with fields for customer name, phone, pickup shop, item description, and drop-off address.
+  3. **Services Grid:** Dynamic cards loaded from database.
+  4. **How It Works:** 3-step visual guide (Order → Pick Up → Handover).
+  5. **Testimonials:** Verified sample reviews with 5-star ratings.
+  6. **Contact & Hours:** Operating schedule, Friday break notice, and `"Map Coming Soon — Serving All Hyderabad City"` placeholder box.
+- **Dedicated Public Pages:** `/about`, `/services`, `/contact`.
+
+### Order Feature & Anti-Spam Security
+- **Form Request Validation:** Custom `StoreOrderRequest` with Pakistani phone regex formatting.
+- **Silent Honeypot Trap:** Hidden `website` field traps bots without saving spam records to MySQL, while seamlessly presenting the confirmation page.
+- **Rate Limiting:** `throttle:10,1` on `POST /order` to prevent flood attacks.
+- **Session Flash Protection:** Order data is flashed to the session for the `/order/success` screen without exposing database IDs in query parameters or URLs.
+- **WhatsApp Integration:** Automatically generates a prefilled `https://wa.me/...` link containing the order slip details so the customer can forward it directly to the rider coordinator.
+
+### Admin Operations Desk (`/admin`)
+- **Dashboard:** Status counters for Pending, Confirmed, Delivered, and Cancelled orders with direct quick-filter links, plus recent pending orders table.
+- **Orders Management (`/admin/orders`):** Tabbed filtering by `OrderStatus`, paginated table, and full detail view (`/admin/orders/{id}`).
+- **Status & Delivery Charge Controls:** Dispatchers can transition orders between states (`pending`, `confirmed`, `delivered`, `cancelled`) and set or update the delivery charge in PKR with validation.
+- **Direct WhatsApp Customer Reach:** One-click WhatsApp link to open a chat with the customer about their slip.
+- **Services CRUD (`/admin/services`):** Create, update, toggle visibility, and delete services with sort ordering.
+
+---
+
+## Automated Test Suite
+
+Run the full PHPUnit test suite:
+```bash
+php artisan test
+```
+**Test coverage includes 26 feature tests (81 assertions):**
+- Public pages rendering (`PageTest`)
+- Order submission, phone regex, honeypot, and session flash (`OrderSubmissionTest`)
+- Admin authentication & redirects (`AuthenticationTest`)
+- Admin dashboard metrics (`DashboardTest`)
+- Admin order filtering, status transitions & delivery charge updates (`OrderManagementTest`)
+- Admin service CRUD lifecycle (`ServiceManagementTest`)
+
+---
+
+## Client Content & Placeholder Checklist
+
+The following items are placeholders in this demo and need real client content prior to public launch (marked in code with `<!-- TODO -->` comments):
+
+| Item | Current Demo State | Client Action Required |
+|---|---|---|
+| **Logo** | Text-based "HDS" badge | Provide official brand vector logo / emblem |
+| **Hero Image** | Radial SVG geometric pattern | Provide high-res photo of Hyderabad delivery rider |
+| **WhatsApp Number** | Placeholder `923001234567` in `.env` | Provide active business WhatsApp number |
+| **Phone Number** | `+92 300 1234567` in `.env` | Provide active business helpline number |
+| **Friday Hours** | Placeholder `9:00 AM – 12:30 PM, 2:30 PM – 10:30 PM` | Confirm exact Friday midday prayer break hours |
+| **Office Address** | "Hyderabad, Sindh, Pakistan" in `.env` | Provide physical office address for contact page |
+| **Google Maps** | "Map Coming Soon" placeholder box | Provide verified Google Maps embed coordinates |
+| **Testimonials** | 4 seeded reviews with `Sample:` badge | Replace with verified real customer feedback |
+| **About Page Copy** | General local narrative | Confirm company history and founder statement |
+
+---
+
+## Suggested Next Steps (Post-Demo Roadmap)
+
+1. **Rider Management System:**
+   - Dedicated `riders` table with phone, motorcycle registration, and active/offline status.
+   - Assign specific riders to orders with rider delivery notifications.
+2. **Automated Distance & Zone Pricing:**
+   - Predefined delivery rates between major Hyderabad zones (e.g. Saddar to Qasimabad, Latifabad to Auto Bhan, Jamshoro runs).
+3. **Delivery Gallery / Showcase:**
+   - Customer photo feed of cakes, gifts, and food deliveries across Hyderabad.
+4. **Transparent Rates Page:**
+   - Published rate card for everyday delivery runs, heavy parcel fees, and midnight emergency surcharges.
+5. **Customer Accounts & Order Tracking:**
+   - Optional customer login to save favorite addresses and reorder with one click.
+6. **Automated SMS & WhatsApp Alerts:**
+   - Integration with a local Pakistani SMS gateway (e.g. TeleStax / Zong e-SMS) to text customers when their rider is on the way.
+7. **Online Mobile Payments:**
+   - Direct integration with JazzCash, Easypaisa, or Raast QR codes.
