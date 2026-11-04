@@ -11,8 +11,36 @@ export default {
 
     theme: {
         extend: {
+            colors: {
+                charcoal: {
+                    DEFAULT: '#1c2630',
+                    50: '#f5f7f9',
+                    100: '#e5e9ee',
+                    200: '#cbd4dc',
+                    700: '#263442',
+                    800: '#1c2630',
+                    900: '#131b22',
+                    950: '#0b1015',
+                },
+                'brand-yellow': {
+                    DEFAULT: '#ffc21a',
+                    hover: '#e6ac0e',
+                    light: '#fff4d6',
+                },
+                cream: {
+                    DEFAULT: '#fbf9f3',
+                    card: '#ffffff',
+                    border: '#ede9dd',
+                },
+                'teal-accent': {
+                    DEFAULT: '#0d6b63',
+                    hover: '#09534d',
+                    light: '#e6f3f1',
+                },
+            },
             fontFamily: {
-                sans: ['Figtree', ...defaultTheme.fontFamily.sans],
+                sans: ['Mulish', ...defaultTheme.fontFamily.sans],
+                heading: ['Archivo', ...defaultTheme.fontFamily.sans],
             },
         },
     },

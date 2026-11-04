@@ -1,0 +1,77 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\Order;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
+
+class OrderSubmissionTest extends TestCase
+{
+    use RefreshDatabase;
+
+    public function test_can_submit_valid_order_and_redirect_to_success(): void
+    {
+        $response = $this->post('/order', [
+            'name' => 'Kashif Memon',
+            'phone' => '0300-1234567',
+            'pickup_shop' => 'Bombay Bakery (Saddar)',
+            'items' => '1x Coffee Cake, 2x Chicken Patties',
+            'address' => 'House 12, Latifabad Unit 6, Hyderabad',
+            'website' => '', // empty honeypot
+        ]);
+
+        $response->assertRedirect(route('order.success'));
+        $response->assertSessionHas('order_summary');
+
+        $this->assertDatabaseHas('orders', [
+            'name' => 'Kashif Memon',
+            'phone' => '0300-1234567',
+            'pickup_shop' => 'Bombay Bakery (Saddar)',
+        ]);
+    }
+
+    public function test_honeypot_silently_redirects_without_saving_to_database(): void
+    {
+        $orderCountBefore = Order::count();
+
+        $response = $this->post('/order', [
+            'name' => 'Spam Bot',
+            'phone' => '0300-1234567',
+            'pickup_shop' => 'Fake Store',
+            'items' => 'Spam payload',
+            'address' => 'Fake Address',
+            'website' => 'http://spam-link.ru', // honeypot triggered
+        ]);
+
+        $response->assertRedirect(route('order.success'));
+        $this->assertEquals($orderCountBefore, Order::count());
+    }
+
+    public function test_order_submission_validates_required_fields(): void
+    {
+        $response = $this->post('/order', []);
+
+        $response->assertSessionHasErrors(['name', 'phone', 'pickup_shop', 'items', 'address']);
+    }
+
+    public function test_order_submission_validates_phone_format(): void
+    {
+        $response = $this->post('/order', [
+            'name' => 'Ali Khan',
+            'phone' => 'invalid-abc',
+            'pickup_shop' => 'Imtiaz Super Market',
+            'items' => 'Groceries',
+            'address' => 'Latifabad',
+        ]);
+
+        $response->assertSessionHasErrors('phone');
+    }
+
+    public function test_success_page_redirects_to_home_if_no_session_order(): void
+    {
+        $response = $this->get('/order/success');
+
+        $response->assertRedirect(route('home'));
+    }
+}

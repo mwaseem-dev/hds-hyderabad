@@ -1,3 +1,20 @@
+@import url('https://fonts.bunny.net/css?family=archivo:400,600,700,800|mulish:400,500,600,700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer utilities {
+    /* Delivery Slip perforated / receipt edge simulation */
+    .receipt-edge-top {
+        background-image: radial-gradient(circle at 10px 0, transparent 0, transparent 8px, #ffffff 8.5px);
+        background-size: 20px 10px;
+        background-repeat: repeat-x;
+    }
+
+    .receipt-edge-bottom {
+        background-image: radial-gradient(circle at 10px 10px, transparent 0, transparent 8px, #ffffff 8.5px);
+        background-size: 20px 10px;
+        background-repeat: repeat-x;
+    }
+}
