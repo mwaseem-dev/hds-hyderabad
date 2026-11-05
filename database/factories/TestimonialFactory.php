@@ -19,7 +19,9 @@ class TestimonialFactory extends Factory
     {
         return [
             'name' => 'Sample: '.fake()->name(),
+            'role' => fake()->randomElement(['Resident, Latifabad', 'Doctor, Qasimabad', 'Local Business Owner', null]),
             'message' => fake()->paragraph(2),
+            'rating' => fake()->numberBetween(4, 5),
             'is_active' => true,
         ];
     }

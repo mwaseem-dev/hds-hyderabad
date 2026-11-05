@@ -35,6 +35,14 @@
                        class="inline-flex items-center px-1 pt-1 border-b-2 text-sm font-semibold transition {{ request()->routeIs('admin.products.*') ? 'border-brand-yellow text-brand-yellow' : 'border-transparent text-gray-300 hover:text-white hover:border-gray-400' }}">
                         Products
                     </a>
+                    <a href="{{ route('admin.testimonials.index') }}"
+                       class="inline-flex items-center px-1 pt-1 border-b-2 text-sm font-semibold transition {{ request()->routeIs('admin.testimonials.*') ? 'border-brand-yellow text-brand-yellow' : 'border-transparent text-gray-300 hover:text-white hover:border-gray-400' }}">
+                        Testimonials
+                    </a>
+                    <a href="{{ route('admin.settings.edit') }}"
+                       class="inline-flex items-center px-1 pt-1 border-b-2 text-sm font-semibold transition {{ request()->routeIs('admin.settings.*') ? 'border-brand-yellow text-brand-yellow' : 'border-transparent text-gray-300 hover:text-white hover:border-gray-400' }}">
+                        Settings
+                    </a>
                 </div>
             </div>
 
@@ -106,6 +114,12 @@
         </a>
         <a href="{{ route('admin.products.index') }}" class="block px-3 py-2 rounded-md text-base font-semibold {{ request()->routeIs('admin.products.*') ? 'bg-brand-yellow text-charcoal' : 'text-gray-300 hover:bg-charcoal-700' }}">
             Products
+        </a>
+        <a href="{{ route('admin.testimonials.index') }}" class="block px-3 py-2 rounded-md text-base font-semibold {{ request()->routeIs('admin.testimonials.*') ? 'bg-brand-yellow text-charcoal' : 'text-gray-300 hover:bg-charcoal-700' }}">
+            Testimonials
+        </a>
+        <a href="{{ route('admin.settings.edit') }}" class="block px-3 py-2 rounded-md text-base font-semibold {{ request()->routeIs('admin.settings.*') ? 'bg-brand-yellow text-charcoal' : 'text-gray-300 hover:bg-charcoal-700' }}">
+            Settings
         </a>
         <a href="{{ route('home') }}" target="_blank" class="block px-3 py-2 rounded-md text-base font-semibold text-brand-yellow">
             🌐 View Public Site

@@ -19,7 +19,9 @@ class Testimonial extends Model
      */
     protected $fillable = [
         'name',
+        'role',
         'message',
+        'rating',
         'is_active',
     ];
 
@@ -31,6 +33,7 @@ class Testimonial extends Model
     protected function casts(): array
     {
         return [
+            'rating' => 'integer',
             'is_active' => 'boolean',
         ];
     }

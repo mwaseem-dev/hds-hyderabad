@@ -5,6 +5,8 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\OrderController as AdminOrderController;
 use App\Http\Controllers\Admin\ProductController as AdminProductController;
 use App\Http\Controllers\Admin\ServiceController as AdminServiceController;
+use App\Http\Controllers\Admin\SettingController as AdminSettingController;
+use App\Http\Controllers\Admin\TestimonialController as AdminTestimonialController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\ShopController;
@@ -56,6 +58,13 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
 
     // Products Catalog Management (CRUD)
     Route::resource('products', AdminProductController::class)->except(['show']);
+
+    // Testimonials Management (CRUD)
+    Route::resource('testimonials', AdminTestimonialController::class)->except(['show']);
+
+    // Site Settings & Content
+    Route::get('/settings', [AdminSettingController::class, 'edit'])->name('settings.edit');
+    Route::put('/settings', [AdminSettingController::class, 'update'])->name('settings.update');
 });
 
 require __DIR__.'/auth.php';
