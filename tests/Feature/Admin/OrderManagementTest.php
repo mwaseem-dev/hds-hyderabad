@@ -5,6 +5,7 @@ namespace Tests\Feature\Admin;
 use App\Enums\OrderStatus;
 use App\Models\Order;
 use App\Models\User;
+use Carbon\Carbon;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -12,7 +13,7 @@ class OrderManagementTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_admin_can_view_orders_list(): void
+    public function test_admin_can_view_orders_list_with_reference(): void
     {
         $admin = User::factory()->create();
         $order = Order::factory()->create(['name' => 'Waseem Akram']);
@@ -22,6 +23,7 @@ class OrderManagementTest extends TestCase
         $response->assertStatus(200);
         $response->assertSee('Order Dispatch Slips');
         $response->assertSee('Waseem Akram');
+        $response->assertSee($order->reference);
     }
 
     public function test_admin_can_filter_orders_by_status(): void
@@ -43,6 +45,51 @@ class OrderManagementTest extends TestCase
         $response->assertDontSee('Delivered Client');
     }
 
+    public function test_admin_can_search_orders_by_customer_name_or_phone(): void
+    {
+        $admin = User::factory()->create();
+        Order::factory()->create([
+            'name' => 'Zainab Solangi',
+            'phone' => '0345-6789012',
+        ]);
+        Order::factory()->create([
+            'name' => 'Farhan Qureshi',
+            'phone' => '0301-1111222',
+        ]);
+
+        // Search by name
+        $responseName = $this->actingAs($admin)->get('/admin/orders?search=Zainab');
+        $responseName->assertOk();
+        $responseName->assertSee('Zainab Solangi');
+        $responseName->assertDontSee('Farhan Qureshi');
+
+        // Search by phone
+        $responsePhone = $this->actingAs($admin)->get('/admin/orders?search=1111222');
+        $responsePhone->assertOk();
+        $responsePhone->assertSee('Farhan Qureshi');
+        $responsePhone->assertDontSee('Zainab Solangi');
+    }
+
+    public function test_admin_can_filter_orders_by_date_range(): void
+    {
+        $admin = User::factory()->create();
+
+        $orderMay = Order::factory()->create([
+            'name' => 'May Order',
+            'created_at' => Carbon::parse('2026-05-15 10:00:00'),
+        ]);
+
+        $orderJune = Order::factory()->create([
+            'name' => 'June Order',
+            'created_at' => Carbon::parse('2026-06-20 10:00:00'),
+        ]);
+
+        $response = $this->actingAs($admin)->get('/admin/orders?from=2026-05-01&to=2026-05-31');
+        $response->assertOk();
+        $response->assertSee('May Order');
+        $response->assertDontSee('June Order');
+    }
+
     public function test_admin_can_view_order_detail(): void
     {
         $admin = User::factory()->create();
@@ -54,7 +101,7 @@ class OrderManagementTest extends TestCase
         $response = $this->actingAs($admin)->get("/admin/orders/{$order->id}");
 
         $response->assertStatus(200);
-        $response->assertSee("Dispatch Slip #{$order->id}");
+        $response->assertSee("Dispatch Slip #{$order->reference}");
         $response->assertSee('Dr. Memon');
         $response->assertSee('Bombay Bakery');
     }
@@ -91,5 +138,13 @@ class OrderManagementTest extends TestCase
         ]);
 
         $response->assertSessionHasErrors('delivery_charge');
+    }
+
+    public function test_order_reference_format_accessor(): void
+    {
+        $order = Order::factory()->create();
+        $expected = sprintf('HDS-%06d', $order->id);
+
+        $this->assertSame($expected, $order->reference);
     }
 }

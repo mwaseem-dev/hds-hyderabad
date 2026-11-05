@@ -18,6 +18,9 @@ class OrderController extends Controller
     public function index(Request $request): View
     {
         $selectedStatus = $request->query('status');
+        $search = $request->query('search');
+        $from = $request->query('from');
+        $to = $request->query('to');
 
         $query = Order::query()->latest();
 
@@ -25,7 +28,10 @@ class OrderController extends Controller
             $query->where('status', $selectedStatus);
         }
 
-        $orders = $query->paginate(10)->withQueryString();
+        $query->search($search);
+        $query->dateRange($from, $to);
+
+        $orders = $query->paginate(15)->withQueryString();
 
         $counts = [
             'all' => Order::count(),
@@ -35,7 +41,7 @@ class OrderController extends Controller
             'cancelled' => Order::where('status', OrderStatus::Cancelled)->count(),
         ];
 
-        return view('admin.orders.index', compact('orders', 'selectedStatus', 'counts'));
+        return view('admin.orders.index', compact('orders', 'selectedStatus', 'search', 'from', 'to', 'counts'));
     }
 
     /**
@@ -58,6 +64,6 @@ class OrderController extends Controller
 
         return redirect()
             ->route('admin.orders.show', $order)
-            ->with('success', "Order #{$order->id} status and delivery charge updated successfully.");
+            ->with('success', "Order #{$order->reference} status and delivery charge updated successfully.");
     }
 }

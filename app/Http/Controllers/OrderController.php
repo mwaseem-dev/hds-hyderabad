@@ -46,6 +46,7 @@ class OrderController extends Controller
         // Flash only needed fields to the session (no order ID in URL)
         session()->flash('order_summary', [
             'id' => $order->id,
+            'reference' => $order->reference,
             'name' => $order->name,
             'phone' => $order->phone,
             'pickup_shop' => $order->pickup_shop,

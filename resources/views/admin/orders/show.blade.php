@@ -7,7 +7,7 @@
                 </a>
                 <span class="text-gray-300">|</span>
                 <h1 class="font-heading font-extrabold text-2xl text-charcoal">
-                    Dispatch Slip #{{ $order->id }}
+                    Dispatch Slip #{{ $order->reference }}
                 </h1>
                 <span class="px-2.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider {{ $order->status->badgeClasses() }}">
                     {{ $order->status->label() }}
@@ -45,7 +45,7 @@
                                 $customerPhoneDigits = '92' . substr($customerPhoneDigits, 1);
                             }
                         @endphp
-                        <a href="https://wa.me/{{ $customerPhoneDigits }}?text={{ rawurlencode("Assalam-o-Alaikum {$order->name}, this is HDS Hyderabad regarding your delivery slip #{$order->id}.") }}"
+                        <a href="https://wa.me/{{ $customerPhoneDigits }}?text={{ rawurlencode("Assalam-o-Alaikum {$order->name}, this is HDS Hyderabad regarding your delivery slip #{$order->reference}.") }}"
                            target="_blank" rel="noopener"
                            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 text-white hover:bg-emerald-700 shadow-xs transition">
                             <span>💬 WhatsApp Customer</span>

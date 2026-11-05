@@ -1,5 +1,5 @@
 <x-public-layout>
-    <x-slot:title>Order Confirmed — Delivery Slip #{{ $order['id'] }}</x-slot:title>
+    <x-slot:title>Order Confirmed — Delivery Slip #{{ $order['reference'] ?? sprintf('HDS-%06d', $order['id']) }}</x-slot:title>
 
     <section class="py-16 lg:py-24 bg-cream">
         <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -21,7 +21,7 @@
                 </h1>
 
                 <p class="text-gray-600 text-sm sm:text-base max-w-lg mx-auto mb-8 leading-relaxed">
-                    We have received your delivery slip <strong class="text-charcoal font-bold">#{{ $order['id'] }}</strong>. Our Hyderabad dispatch desk is reviewing your order to assign the closest available rider.
+                    We have received your delivery slip <strong class="text-charcoal font-bold">#{{ $order['reference'] ?? sprintf('HDS-%06d', $order['id']) }}</strong>. Our Hyderabad dispatch desk is reviewing your order to assign the closest available rider.
                 </p>
 
                 <!-- WhatsApp Quick Action Callout -->
@@ -50,7 +50,7 @@
                 <div class="bg-gray-50 rounded-2xl p-6 border border-gray-200 text-left text-sm space-y-4 mb-8">
                     <div class="border-b border-gray-200 pb-3 flex justify-between items-center">
                         <span class="font-heading font-bold text-gray-500 uppercase text-xs">Dispatch Ticket</span>
-                        <span class="font-heading font-extrabold text-charcoal text-base">#{{ $order['id'] }}</span>
+                        <span class="font-heading font-extrabold text-charcoal text-base">#{{ $order['reference'] ?? sprintf('HDS-%06d', $order['id']) }}</span>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">

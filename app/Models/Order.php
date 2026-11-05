@@ -42,6 +42,46 @@ class Order extends Model
     }
 
     /**
+     * Get the formatted readable reference code (e.g. HDS-000123).
+     */
+    public function getReferenceAttribute(): string
+    {
+        return sprintf('HDS-%06d', $this->id);
+    }
+
+    /**
+     * Scope to search orders by customer name, phone, or pickup shop.
+     */
+    public function scopeSearch(Builder $query, ?string $term): Builder
+    {
+        if (! empty($term)) {
+            $query->where(function (Builder $q) use ($term) {
+                $q->where('name', 'like', "%{$term}%")
+                    ->orWhere('phone', 'like', "%{$term}%")
+                    ->orWhere('pickup_shop', 'like', "%{$term}%");
+            });
+        }
+
+        return $query;
+    }
+
+    /**
+     * Scope to filter orders by creation date range.
+     */
+    public function scopeDateRange(Builder $query, ?string $from, ?string $to): Builder
+    {
+        if (! empty($from)) {
+            $query->whereDate('created_at', '>=', $from);
+        }
+
+        if (! empty($to)) {
+            $query->whereDate('created_at', '<=', $to);
+        }
+
+        return $query;
+    }
+
+    /**
      * Scope to filter orders by status if provided.
      */
     public function scopeFilterByStatus(Builder $query, ?string $status): Builder
@@ -70,13 +110,12 @@ class Order extends Model
      */
     public function whatsAppUrl(): string
     {
-        $rawNumber = (string) config('hds.whatsapp', '923001234567');
-        // Ensure digits only (no +, -, or spaces)
+        $rawNumber = (string) setting('whatsapp', config('hds.whatsapp', '923001234567'));
         $cleanNumber = preg_replace('/\D+/', '', $rawNumber);
 
         $message = "Assalam-o-Alaikum HDS Hyderabad,\n\n".
             "I have placed an order on your website:\n".
-            "• Order ID: #{$this->id}\n".
+            "• Order Reference: #{$this->reference}\n".
             "• Name: {$this->name}\n".
             "• Phone: {$this->phone}\n".
             "• Pickup From: {$this->pickup_shop}\n".
