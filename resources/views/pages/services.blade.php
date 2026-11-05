@@ -1,5 +1,5 @@
 <x-public-layout>
-    <x-slot:title>Services — Shop Delivery, Parcels & Business Logistics Hyderabad</x-slot:title>
+    <x-slot:title>Services — {{ setting('site_name', 'HDS Hyderabad') }}</x-slot:title>
 
     <!-- Header Section -->
     <section class="bg-charcoal text-white py-16 border-b-4 border-brand-yellow">
@@ -26,25 +26,27 @@
             </div>
 
             <!-- How Pricing Works Notice -->
-            <div class="bg-white rounded-3xl p-8 sm:p-10 border border-cream-border shadow-xs max-w-4xl mx-auto">
-                <div class="flex flex-col sm:flex-row items-start sm:items-center gap-6">
-                    <div class="shrink-0 w-16 h-16 rounded-2xl bg-teal-accent-light text-teal-accent flex items-center justify-center text-3xl">
-                        💡
-                    </div>
-                    <div>
-                        <h3 class="font-heading font-bold text-xl text-charcoal mb-2">
-                            How Delivery Charges are Calculated
-                        </h3>
-                        <!-- TODO: Client to confirm standardized distance/zone rate chart -->
-                        <p class="text-gray-600 text-sm leading-relaxed mb-4">
-                            Delivery charges depend on the pickup location and drop-off distance within Hyderabad. Our dispatch desk confirms the exact fair delivery charge with you before our rider begins the trip. You pay the store's exact receipt amount plus the agreed delivery charge upon arrival.
-                        </p>
-                        <a href="{{ route('home') }}#order" class="inline-flex items-center text-xs font-bold uppercase tracking-wider text-teal-accent hover:text-brand-yellow-hover transition">
-                            Place your delivery request now →
-                        </a>
+            @if (setting('pricing_explanation'))
+                <div class="bg-white rounded-3xl p-8 sm:p-10 border border-cream-border shadow-xs max-w-4xl mx-auto">
+                    <div class="flex flex-col sm:flex-row items-start sm:items-center gap-6">
+                        <div class="shrink-0 w-16 h-16 rounded-2xl bg-teal-accent-light text-teal-accent flex items-center justify-center text-3xl">
+                            💡
+                        </div>
+                        <div>
+                            <h3 class="font-heading font-bold text-xl text-charcoal mb-2">
+                                How Delivery Charges are Calculated
+                            </h3>
+                            <!-- TODO: Client to confirm standardized distance/zone rate chart -->
+                            <p class="text-gray-600 text-sm leading-relaxed mb-4">
+                                {{ setting('pricing_explanation', "Delivery charges depend on the pickup location and drop-off distance within Hyderabad. Our dispatch desk confirms the exact fair delivery charge with you before our rider begins the trip. You pay the store's exact receipt amount plus the agreed delivery charge upon arrival.") }}
+                            </p>
+                            <a href="{{ route('home') }}#order" class="inline-flex items-center text-xs font-bold uppercase tracking-wider text-teal-accent hover:text-brand-yellow-hover transition">
+                                Place your delivery request now →
+                            </a>
+                        </div>
                     </div>
                 </div>
-            </div>
+            @endif
         </div>
     </section>
 </x-public-layout>

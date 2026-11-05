@@ -1,6 +1,6 @@
 # HDS Hyderabad (Home Delivery Services Hyderabad)
 
-[![Tests](https://img.shields.io/badge/PHPUnit-49%20passed-brightgreen.svg)]()
+[![Tests](https://img.shields.io/badge/PHPUnit-81%20passed-brightgreen.svg)]()
 [![Laravel](https://img.shields.io/badge/Laravel-13.x-red.svg)]()
 [![PHP](https://img.shields.io/badge/PHP-8.4-blue.svg)]()
 [![Tailwind](https://img.shields.io/badge/TailwindCSS-v3-38bdf8.svg)]()
@@ -126,10 +126,27 @@ The application will be running at: **[http://localhost:8000](http://localhost:8
 - **WhatsApp Integration:** Automatically generates a prefilled `https://wa.me/...` link containing the order slip details so the customer can forward it directly to the rider coordinator.
 
 ### Admin Operations Desk (`/admin`)
-- **Dashboard:** Status counters for Pending, Confirmed, Delivered, and Cancelled orders with direct quick-filter links, plus recent pending orders table.
-- **Orders Management (`/admin/orders`):** Tabbed filtering by `OrderStatus`, paginated table, and full detail view (`/admin/orders/{id}`).
-- **Status & Delivery Charge Controls:** Dispatchers can transition orders between states (`pending`, `confirmed`, `delivered`, `cancelled`) and set or update the delivery charge in PKR with validation.
-- **Direct WhatsApp Customer Reach:** One-click WhatsApp link to open a chat with the customer about their slip.
+- **Real-Time Operational Dashboard:**
+  - Status counters for Pending, Confirmed, Delivered, and Cancelled orders with direct quick-filter links.
+  - Period metrics computed in `Asia/Karachi` timezone: orders placed today, this week, and this month.
+  - Real delivered revenue metric: total delivery charges earned strictly on delivered orders (labeled clearly as delivery charges, never gross sales).
+  - Catalog overview counters: active products, shop categories, and active services.
+  - 5 most recent orders with instant one-click view access.
+- **Orders Management (`/admin/orders`):**
+  - Formatted human-readable order references (e.g. `#HDS-000123`).
+  - Search by customer name or mobile number.
+  - Date range filters (`from` and `to` pickup dates) preserving query strings across pagination.
+  - Status tab filtering (`all`, `pending`, `confirmed`, `delivered`, `cancelled`).
+  - Order details view (`/admin/orders/{id}`) with dispatch controls to update order status and set agreed delivery charges in PKR.
+  - Direct WhatsApp link prefilled with the order reference and customer details.
+- **Site Settings & Content Management (`/admin/settings`):**
+  - Centralized, cached key-value configuration (`settings` table) driving all copy and business details across the public site.
+  - 7 categorized tabs: Business Info, Operating Hours, Homepage Highlights, How It Works (3 Steps), About Page & Promises, Services & Pricing, Footer & SEO.
+  - Brand Logo Upload: validates file type (jpg, png, webp) and size (max 2 MB), stores to `public` disk, and deletes old files only after a successful save.
+  - Pakistani phone & WhatsApp normalizer (converts `+92`, `0092`, and leading `0` into clean international 11–15 digit digits).
+  - Public stat toggle: `show_completed_orders_stat` allows toggling the public completed deliveries metric on or off.
+- **Testimonials Management (`/admin/testimonials`):**
+  - Full CRUD management with customer name, optional role/neighborhood, rating selector (1 to 5 stars), testimonial quote, display sort order, and active toggle.
 - **Services CRUD (`/admin/services`):** Create, update, toggle visibility, and delete services with sort ordering.
 - **Categories CRUD (`/admin/categories`):** Manage catalog categories with name, image upload, sort order, and active toggle. Includes deletion protection that prevents deleting categories containing products.
 - **Products CRUD (`/admin/products`):** Manage catalog inventory with category association, pricing, stock and active toggles, search by name, and category filter dropdown.
@@ -143,12 +160,16 @@ Run the full PHPUnit test suite:
 ```bash
 php artisan test
 ```
-**Test coverage includes 49 feature tests (169 assertions):**
+**Test coverage includes 81 feature tests (318 assertions):**
 - Public pages rendering (`PageTest`)
+- Public dynamic settings integration, stat toggle, fallback monograms & escaping (`PublicDynamicViewsTest`)
+- Settings helper, cache invalidation, and WhatsApp normalization (`SettingHelperTest`)
+- Admin settings update, tab validation, logo upload/replacement (`SettingsManagementTest`)
+- Admin testimonial CRUD, ratings 1-5, and active filtering (`TestimonialManagementTest`)
+- Real dashboard aggregates, period filters, and revenue calculation (`DashboardMetricsTest`)
+- Admin order filtering, search, date range, status transitions & delivery charges (`OrderManagementTest`)
 - Order submission, phone regex, honeypot, and session flash (`OrderSubmissionTest`)
 - Admin authentication & redirects (`AuthenticationTest`)
-- Admin dashboard metrics (`DashboardTest`)
-- Admin order filtering, status transitions & delivery charge updates (`OrderManagementTest`)
 - Admin service CRUD lifecycle (`ServiceManagementTest`)
 - Public shop catalog, category filters, product details, WhatsApp links, and active guards (`ShopTest`)
 - Admin category CRUD, validation, image upload/cleanup, and product deletion protection (`CategoryManagementTest`)
@@ -158,20 +179,26 @@ php artisan test
 
 ## Client Content & Placeholder Checklist
 
-The following items are placeholders in this demo and need real client content prior to public launch (marked in code with `<!-- TODO -->` comments):
+The following items are placeholders in this demo and need real client confirmation and verified assets prior to public launch (marked in code with `<!-- TODO -->` comments):
 
 | Item | Current Demo State | Client Action Required |
 |---|---|---|
-| **Logo** | Text-based "HDS" badge | Provide official brand vector logo / emblem |
+| **Logo** | Text-based "HDS" badge or uploaded image | Provide official brand vector logo / emblem via Settings |
 | **Hero Image** | Radial SVG geometric pattern | Provide high-res photo of Hyderabad delivery rider |
-| **WhatsApp Number** | Placeholder `923001234567` in `.env` | Provide active business WhatsApp number |
+| **WhatsApp Helpline** | Placeholder `923001234567` | Configure active business WhatsApp number in Settings |
+| **Phone Helpline** | `+92 300 1234567` | Configure active business phone number in Settings |
+| **Office Address** | "Hyderabad, Sindh, Pakistan" | Provide physical office address for contact page |
+| **Friday Prayer Hours** | Placeholder `9:00 AM – 12:30 PM, 2:30 PM – 10:30 PM` | Confirm exact Friday midday prayer break hours |
+| **Friday Prayer Break Claim** | Seeded Friday note explaining midday break | Confirm official policy on Friday dispatch pauses |
+| **Cash on Delivery Claim** | Seeded claim that customers pay upon handover | Confirm cash handling and accepted digital payment options |
+| **Same-Day Speed Claim** | Seeded claim of 30–60 minute fulfillment | Confirm standard delivery SLA per Hyderabad zone |
+| **Original Receipts Claim** | Seeded claim that riders provide store invoices with zero markup | Confirm invoicing policy and store receipt handling |
+| **Pricing Explanation** | Notice that dispatch pre-agrees on delivery fares | Confirm standard distance/zone rate sheet and fee model |
+| **Coverage Areas** | Seeded neutral placeholder listing Hyderabad zones | Confirm exact service boundaries and outer area coverage |
 | **Shop Inventory** | 12 generic sample items & demo prices | Replace with actual products, real retail pricing & product photos |
-| **Phone Number** | `+92 300 1234567` in `.env` | Provide active business helpline number |
-| **Friday Hours** | Placeholder `9:00 AM – 12:30 PM, 2:30 PM – 10:30 PM` | Confirm exact Friday midday prayer break hours |
-| **Office Address** | "Hyderabad, Sindh, Pakistan" in `.env` | Provide physical office address for contact page |
 | **Google Maps** | "Map Coming Soon" placeholder box | Provide verified Google Maps embed coordinates |
-| **Testimonials** | 4 seeded reviews with `Sample:` badge | Replace with verified real customer feedback |
-| **About Page Copy** | General local narrative | Confirm company history and founder statement |
+| **Testimonials** | Seeded sample reviews with `Sample:` badge | Replace with verified customer feedback via Testimonials admin |
+| **About Page Narrative** | General local narrative | Confirm official company history and founder statement |
 
 ---
 

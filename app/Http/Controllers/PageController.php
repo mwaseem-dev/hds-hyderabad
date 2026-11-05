@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\OrderStatus;
+use App\Models\Order;
 use App\Models\Service;
 use App\Models\Testimonial;
 use Illuminate\View\View;
@@ -15,8 +17,9 @@ class PageController extends Controller
     {
         $services = Service::active()->get();
         $testimonials = Testimonial::active()->get();
+        $completedDeliveriesCount = Order::where('status', OrderStatus::Delivered)->count();
 
-        return view('pages.home', compact('services', 'testimonials'));
+        return view('pages.home', compact('services', 'testimonials', 'completedDeliveriesCount'));
     }
 
     /**

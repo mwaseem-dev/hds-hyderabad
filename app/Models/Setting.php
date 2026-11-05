@@ -57,6 +57,29 @@ class Setting extends Model
     }
 
     /**
+     * Set a setting value (insert or update).
+     */
+    public static function set(string $key, ?string $value): self
+    {
+        return static::updateOrCreate(
+            ['key' => $key],
+            ['value' => $value]
+        );
+    }
+
+    /**
+     * Set multiple settings at once.
+     *
+     * @param  array<string, string|null>  $settings
+     */
+    public static function setMany(array $settings): void
+    {
+        foreach ($settings as $key => $value) {
+            static::set($key, $value);
+        }
+    }
+
+    /**
      * Normalize a phone number to international WhatsApp format (11-15 digits without +).
      * Converts leading +92, 0092, or 0 to 92.
      */

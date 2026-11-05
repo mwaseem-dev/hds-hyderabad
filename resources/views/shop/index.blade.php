@@ -103,7 +103,7 @@
                     <a href="{{ route('home') }}#order" class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl font-heading font-bold text-xs uppercase tracking-wider bg-brand-yellow text-charcoal hover:bg-brand-yellow-hover transition shadow-sm">
                         ⚡ Fill Delivery Slip
                     </a>
-                    <a href="https://wa.me/{{ preg_replace('/\D+/', '', config('hds.whatsapp')) }}" target="_blank" rel="noopener" class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl font-heading font-bold text-xs uppercase tracking-wider bg-emerald-600 hover:bg-emerald-700 text-white transition shadow-sm">
+                    <a href="https://wa.me/{{ setting('whatsapp', config('hds.whatsapp')) }}" target="_blank" rel="noopener" class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl font-heading font-bold text-xs uppercase tracking-wider bg-emerald-600 hover:bg-emerald-700 text-white transition shadow-sm">
                         💬 WhatsApp Inquiry
                     </a>
                 </div>

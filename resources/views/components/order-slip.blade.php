@@ -15,7 +15,7 @@
 
         <div class="text-left sm:text-right">
             <span class="block text-[11px] uppercase tracking-wider text-gray-400 font-bold">Standard Hours</span>
-            <span class="block text-sm font-bold text-teal-accent">{{ config('hds.hours.daily') }}</span>
+            <span class="block text-sm font-bold text-teal-accent">{{ setting('hours_daily', config('hds.hours.daily')) }}</span>
         </div>
     </div>
 
@@ -109,7 +109,7 @@
         <div class="text-center pt-2">
             <p class="text-xs text-gray-500">
                 Prefer to order on WhatsApp?
-                <a href="https://wa.me/{{ preg_replace('/\D+/', '', config('hds.whatsapp')) }}" target="_blank" rel="noopener" class="text-emerald-600 hover:underline font-bold">
+                <a href="https://wa.me/{{ setting('whatsapp', config('hds.whatsapp')) }}" target="_blank" rel="noopener" class="text-emerald-600 hover:underline font-bold">
                     Click here to chat with our rider coordinator directly
                 </a>
             </p>

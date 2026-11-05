@@ -90,7 +90,7 @@ class Product extends Model
      */
     public function whatsAppUrl(): string
     {
-        $rawNumber = (string) config('hds.whatsapp', '923001234567');
+        $rawNumber = (string) setting('whatsapp', config('hds.whatsapp', '923001234567'));
         $cleanNumber = preg_replace('/\D+/', '', $rawNumber);
 
         $priceDisplay = $this->formattedPrice();

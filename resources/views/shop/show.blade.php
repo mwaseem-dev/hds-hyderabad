@@ -1,5 +1,5 @@
 <x-public-layout>
-    <x-slot:title>{{ $product->name }} — HDS Hyderabad Shop</x-slot:title>
+    <x-slot:title>{{ $product->name }} — {{ setting('site_name', 'HDS Hyderabad') }} Shop</x-slot:title>
 
     <!-- Breadcrumb Bar -->
     <div class="bg-white border-b border-cream-border py-4">

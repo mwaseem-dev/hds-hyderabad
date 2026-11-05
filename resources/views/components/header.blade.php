@@ -3,16 +3,22 @@
         <div class="flex items-center justify-between h-20">
             <!-- Brand Logo -->
             <a href="{{ route('home') }}" class="flex items-center gap-3 group">
-                <div class="w-12 h-12 bg-charcoal rounded-xl flex items-center justify-center shadow-md group-hover:scale-105 transition-transform duration-200">
-                    <span class="font-heading font-extrabold text-xl text-brand-yellow tracking-wider">HDS</span>
-                </div>
+                @if ($logoImage = setting('logo_image'))
+                    <img src="{{ asset('storage/' . $logoImage) }}" alt="{{ setting('site_name', 'HDS Hyderabad') }}" class="h-12 w-auto object-contain rounded-lg">
+                @else
+                    <div class="w-12 h-12 bg-charcoal rounded-xl flex items-center justify-center shadow-md group-hover:scale-105 transition-transform duration-200">
+                        <span class="font-heading font-extrabold text-xl text-brand-yellow tracking-wider">HDS</span>
+                    </div>
+                @endif
                 <div>
                     <span class="block font-heading font-bold text-lg sm:text-xl text-charcoal leading-tight">
-                        HDS Hyderabad
+                        {{ setting('site_name', 'HDS Hyderabad') }}
                     </span>
-                    <span class="block text-xs font-semibold uppercase tracking-wider text-teal-accent">
-                        Home Delivery Services
-                    </span>
+                    @if ($tagline = setting('site_tagline', 'Home Delivery Services'))
+                        <span class="block text-xs font-semibold uppercase tracking-wider text-teal-accent">
+                            {{ $tagline }}
+                        </span>
+                    @endif
                 </div>
             </a>
 
