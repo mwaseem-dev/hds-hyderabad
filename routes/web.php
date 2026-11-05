@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\OrderController as AdminOrderController;
 use App\Http\Controllers\Admin\ServiceController as AdminServiceController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\PageController;
+use App\Http\Controllers\ShopController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -16,6 +17,11 @@ Route::get('/', [PageController::class, 'home'])->name('home');
 Route::get('/about', [PageController::class, 'about'])->name('about');
 Route::get('/services', [PageController::class, 'services'])->name('services');
 Route::get('/contact', [PageController::class, 'contact'])->name('contact');
+
+// Public Shop Catalog & Product Detail
+Route::get('/shop', [ShopController::class, 'index'])->name('shop.index');
+Route::get('/shop/category/{category:slug}', [ShopController::class, 'category'])->name('shop.category');
+Route::get('/shop/{product:slug}', [ShopController::class, 'show'])->name('shop.show');
 
 // Order submission (rate limited to 10 per minute, with honeypot check in controller)
 Route::post('/order', [OrderController::class, 'store'])

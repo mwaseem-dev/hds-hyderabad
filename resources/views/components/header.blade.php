@@ -27,6 +27,9 @@
                 <a href="{{ route('services') }}" class="font-semibold text-sm transition {{ request()->routeIs('services') ? 'text-teal-accent border-b-2 border-teal-accent pb-1' : 'text-charcoal hover:text-teal-accent' }}">
                     Services
                 </a>
+                <a href="{{ route('shop.index') }}" class="font-semibold text-sm transition {{ request()->routeIs('shop.*') ? 'text-teal-accent border-b-2 border-teal-accent pb-1' : 'text-charcoal hover:text-teal-accent' }}">
+                    Shop
+                </a>
                 <a href="{{ route('contact') }}" class="font-semibold text-sm transition {{ request()->routeIs('contact') ? 'text-teal-accent border-b-2 border-teal-accent pb-1' : 'text-charcoal hover:text-teal-accent' }}">
                     Contact & Hours
                 </a>
@@ -66,6 +69,9 @@
         </a>
         <a href="{{ route('services') }}" class="block px-3 py-2 rounded-md font-semibold text-base {{ request()->routeIs('services') ? 'bg-cream text-teal-accent' : 'text-charcoal hover:bg-gray-50' }}">
             Services
+        </a>
+        <a href="{{ route('shop.index') }}" class="block px-3 py-2 rounded-md font-semibold text-base {{ request()->routeIs('shop.*') ? 'bg-cream text-teal-accent' : 'text-charcoal hover:bg-gray-50' }}">
+            Shop
         </a>
         <a href="{{ route('contact') }}" class="block px-3 py-2 rounded-md font-semibold text-base {{ request()->routeIs('contact') ? 'bg-cream text-teal-accent' : 'text-charcoal hover:bg-gray-50' }}">
             Contact & Hours

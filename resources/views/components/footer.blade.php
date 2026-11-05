@@ -33,6 +33,7 @@
                     <li><a href="{{ route('home') }}" class="hover:text-brand-yellow transition">Home</a></li>
                     <li><a href="{{ route('about') }}" class="hover:text-brand-yellow transition">About HDS Hyderabad</a></li>
                     <li><a href="{{ route('services') }}" class="hover:text-brand-yellow transition">Our Delivery Services</a></li>
+                    <li><a href="{{ route('shop.index') }}" class="hover:text-brand-yellow transition">Shop Catalog</a></li>
                     <li><a href="{{ route('contact') }}" class="hover:text-brand-yellow transition">Contact & Coverage</a></li>
                     <li><a href="{{ route('home') }}#order" class="text-brand-yellow hover:underline font-semibold">Place an Order Online</a></li>
                 </ul>
