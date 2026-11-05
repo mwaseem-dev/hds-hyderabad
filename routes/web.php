@@ -1,7 +1,9 @@
 <?php
 
+use App\Http\Controllers\Admin\CategoryController as AdminCategoryController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\OrderController as AdminOrderController;
+use App\Http\Controllers\Admin\ProductController as AdminProductController;
 use App\Http\Controllers\Admin\ServiceController as AdminServiceController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\PageController;
@@ -48,6 +50,12 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
 
     // Services Management (CRUD)
     Route::resource('services', AdminServiceController::class)->except(['show']);
+
+    // Categories Management (CRUD)
+    Route::resource('categories', AdminCategoryController::class)->except(['show']);
+
+    // Products Catalog Management (CRUD)
+    Route::resource('products', AdminProductController::class)->except(['show']);
 });
 
 require __DIR__.'/auth.php';

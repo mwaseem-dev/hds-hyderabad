@@ -1,6 +1,6 @@
 # HDS Hyderabad (Home Delivery Services Hyderabad)
 
-[![Tests](https://img.shields.io/badge/PHPUnit-26%20passed-brightgreen.svg)]()
+[![Tests](https://img.shields.io/badge/PHPUnit-49%20passed-brightgreen.svg)]()
 [![Laravel](https://img.shields.io/badge/Laravel-13.x-red.svg)]()
 [![PHP](https://img.shields.io/badge/PHP-8.4-blue.svg)]()
 [![Tailwind](https://img.shields.io/badge/TailwindCSS-v3-38bdf8.svg)]()
@@ -61,12 +61,15 @@ DB_PASSWORD=
 ### 4. Run database migrations & seed demo data
 ```bash
 php artisan migrate:fresh --seed
+php artisan storage:link
 ```
-This sets up the schema and seeds:
+This sets up the schema, links public asset storage, and seeds:
 - 1 Administrator account
 - 3 Core Delivery Services
 - 4 Customer Testimonials (tagged with `Sample:` badges)
 - 10 Realistic Hyderabad demo orders (Pending, Confirmed, Delivered, Cancelled)
+- 3 Shop Categories (Mobiles, Mobile Accessories, Grocery & Essentials)
+- 12 Demo Products with generic sample names and prices
 
 ### 5. Install & compile frontend assets
 ```bash
@@ -107,6 +110,14 @@ The application will be running at: **[http://localhost:8000](http://localhost:8
   6. **Contact & Hours:** Operating schedule, Friday break notice, and `"Map Coming Soon — Serving All Hyderabad City"` placeholder box.
 - **Dedicated Public Pages:** `/about`, `/services`, `/contact`.
 
+### Public Shop Catalog (`/shop`)
+- **Browse-Only Architecture:** No cart, checkout, or online payments. Fast, lightweight browsing with direct WhatsApp conversion.
+- **Category Navigation & Filtering:** Route `/shop` shows active categories as filter tabs with item counts, plus `/shop/category/{category:slug}` for deep-linked category views.
+- **Product Detail View (`/shop/{product:slug}`):** High-res product thumbnail, category badge, description, price in PKR (or "Price on request" fallback), and in-stock / out-of-stock badge.
+- **Direct WhatsApp Ordering:** Instant "Order on WhatsApp" button linking to `https://wa.me/{config('hds.whatsapp')}?text=...` with a prefilled greeting: `"Hello, I want to order: {name} ({price}). Please confirm availability and delivery charge."`.
+- **Out-of-Stock Guard:** Out-of-stock items have their order button cleanly disabled and replaced with a prominent "Out of stock" warning.
+- **Strict Active Visibility:** Both the product and its parent category must be active (`is_active = true`) to appear in public catalog listings, category filters, and detail pages. Inactive records immediately 404.
+
 ### Order Feature & Anti-Spam Security
 - **Form Request Validation:** Custom `StoreOrderRequest` with Pakistani phone regex formatting.
 - **Silent Honeypot Trap:** Hidden `website` field traps bots without saving spam records to MySQL, while seamlessly presenting the confirmation page.
@@ -120,6 +131,9 @@ The application will be running at: **[http://localhost:8000](http://localhost:8
 - **Status & Delivery Charge Controls:** Dispatchers can transition orders between states (`pending`, `confirmed`, `delivered`, `cancelled`) and set or update the delivery charge in PKR with validation.
 - **Direct WhatsApp Customer Reach:** One-click WhatsApp link to open a chat with the customer about their slip.
 - **Services CRUD (`/admin/services`):** Create, update, toggle visibility, and delete services with sort ordering.
+- **Categories CRUD (`/admin/categories`):** Manage catalog categories with name, image upload, sort order, and active toggle. Includes deletion protection that prevents deleting categories containing products.
+- **Products CRUD (`/admin/products`):** Manage catalog inventory with category association, pricing, stock and active toggles, search by name, and category filter dropdown.
+- **Secure File Storage:** Images uploaded through admin are validated (max 2 MB; jpg, png, webp), stored to `public` disk with original extension, and old image files are safely removed from disk upon successful replacement or model deletion.
 
 ---
 
@@ -129,13 +143,16 @@ Run the full PHPUnit test suite:
 ```bash
 php artisan test
 ```
-**Test coverage includes 26 feature tests (81 assertions):**
+**Test coverage includes 49 feature tests (169 assertions):**
 - Public pages rendering (`PageTest`)
 - Order submission, phone regex, honeypot, and session flash (`OrderSubmissionTest`)
 - Admin authentication & redirects (`AuthenticationTest`)
 - Admin dashboard metrics (`DashboardTest`)
 - Admin order filtering, status transitions & delivery charge updates (`OrderManagementTest`)
 - Admin service CRUD lifecycle (`ServiceManagementTest`)
+- Public shop catalog, category filters, product details, WhatsApp links, and active guards (`ShopTest`)
+- Admin category CRUD, validation, image upload/cleanup, and product deletion protection (`CategoryManagementTest`)
+- Admin product CRUD, validation, category filtering, search, and stock toggles (`ProductManagementTest`)
 
 ---
 
@@ -148,6 +165,7 @@ The following items are placeholders in this demo and need real client content p
 | **Logo** | Text-based "HDS" badge | Provide official brand vector logo / emblem |
 | **Hero Image** | Radial SVG geometric pattern | Provide high-res photo of Hyderabad delivery rider |
 | **WhatsApp Number** | Placeholder `923001234567` in `.env` | Provide active business WhatsApp number |
+| **Shop Inventory** | 12 generic sample items & demo prices | Replace with actual products, real retail pricing & product photos |
 | **Phone Number** | `+92 300 1234567` in `.env` | Provide active business helpline number |
 | **Friday Hours** | Placeholder `9:00 AM – 12:30 PM, 2:30 PM – 10:30 PM` | Confirm exact Friday midday prayer break hours |
 | **Office Address** | "Hyderabad, Sindh, Pakistan" in `.env` | Provide physical office address for contact page |
