@@ -13,11 +13,15 @@ class DatabaseSeeder extends Seeder
     {
         $this->call([
             AdminUserSeeder::class,
+            SettingSeeder::class,
             ServiceSeeder::class,
             TestimonialSeeder::class,
-            OrderSeeder::class,
             CategorySeeder::class,
             ProductSeeder::class,
         ]);
+
+        if (app()->environment('local')) {
+            $this->call(OrderSeeder::class);
+        }
     }
 }
