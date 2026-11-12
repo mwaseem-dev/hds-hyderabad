@@ -1,34 +1,34 @@
 <x-public-layout>
     <x-slot:title>Order Confirmed — Delivery Slip #{{ $order['reference'] ?? sprintf('HDS-%06d', $order['id']) }}</x-slot:title>
 
-    <section class="py-16 lg:py-24 bg-cream">
+    <section class="py-16 lg:py-24 bg-gradient-to-b from-brand-sky-light to-white">
         <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
             <!-- Success Card -->
-            <div class="bg-white rounded-3xl p-8 sm:p-12 border border-cream-border shadow-xl text-center">
+            <div class="bg-white rounded-3xl p-8 sm:p-12 border-2 border-sky-200 shadow-xl shadow-sky-100/60 text-center">
                 <!-- Checkmark Icon -->
-                <div class="w-20 h-20 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-6 shadow-xs">
+                <div class="w-20 h-20 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-6 shadow-sm ring-4 ring-brand-yellow/40">
                     <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
                     </svg>
                 </div>
 
-                <span class="inline-block bg-teal-accent/10 text-teal-accent font-heading font-extrabold text-xs uppercase tracking-widest px-3 py-1 rounded-full mb-3">
+                <span class="inline-block bg-brand-sky-tint text-brand-sky-deep font-heading font-extrabold text-xs uppercase tracking-widest px-3.5 py-1.5 rounded-full mb-3 border border-sky-200">
                     Slip Dispatched Successfully
                 </span>
 
-                <h1 class="font-heading font-extrabold text-3xl sm:text-4xl text-charcoal mb-3">
+                <h1 class="font-heading font-extrabold text-3xl sm:text-4xl text-slate-900 mb-3">
                     Thank You, {{ $order['name'] }}!
                 </h1>
 
                 <p class="text-gray-600 text-sm sm:text-base max-w-lg mx-auto mb-8 leading-relaxed">
-                    We have received your delivery slip <strong class="text-charcoal font-bold">#{{ $order['reference'] ?? sprintf('HDS-%06d', $order['id']) }}</strong>. Our Hyderabad dispatch desk is reviewing your order to assign the closest available rider.
+                    We have received your delivery slip <strong class="text-brand-sky-deep font-extrabold">#{{ $order['reference'] ?? sprintf('HDS-%06d', $order['id']) }}</strong>. Our Hyderabad dispatch desk is reviewing your order to assign the closest available rider.
                 </p>
 
                 <!-- WhatsApp Quick Action Callout -->
-                <div class="bg-emerald-50 rounded-2xl p-6 border border-emerald-200 mb-8 text-left">
+                <div class="bg-emerald-50 rounded-2xl p-6 border-2 border-emerald-200 mb-8 text-left">
                     <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                         <div>
-                            <h3 class="font-heading font-bold text-base text-emerald-900 flex items-center gap-2">
+                            <h3 class="font-heading font-extrabold text-base text-emerald-900 flex items-center gap-2">
                                 <span>💬</span> Fast-Track Confirmation via WhatsApp
                             </h3>
                             <p class="text-xs text-emerald-700 mt-1">
@@ -47,51 +47,49 @@
                 </div>
 
                 <!-- Order Receipt Slip Details -->
-                <div class="bg-gray-50 rounded-2xl p-6 border border-gray-200 text-left text-sm space-y-4 mb-8">
-                    <div class="border-b border-gray-200 pb-3 flex justify-between items-center">
-                        <span class="font-heading font-bold text-gray-500 uppercase text-xs">Dispatch Ticket</span>
-                        <span class="font-heading font-extrabold text-charcoal text-base">#{{ $order['reference'] ?? sprintf('HDS-%06d', $order['id']) }}</span>
+                <div class="bg-brand-sky-light/50 rounded-2xl p-6 border-2 border-dashed border-brand-sky text-left text-sm space-y-4 mb-8">
+                    <div class="border-b border-sky-200 pb-3 flex justify-between items-center">
+                        <span class="font-heading font-extrabold text-brand-sky-deep uppercase text-xs">Dispatch Ticket</span>
+                        <span class="font-heading font-extrabold text-slate-900 text-base">#{{ $order['reference'] ?? sprintf('HDS-%06d', $order['id']) }}</span>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
-                            <span class="block text-xs uppercase tracking-wider text-gray-400 font-bold">Customer Name</span>
-                            <span class="font-bold text-charcoal">{{ $order['name'] }}</span>
+                            <span class="block text-xs uppercase tracking-wider text-brand-sky-deep font-bold">Customer Name</span>
+                            <span class="font-bold text-slate-900">{{ $order['name'] }}</span>
                         </div>
                         <div>
-                            <span class="block text-xs uppercase tracking-wider text-gray-400 font-bold">Contact Phone</span>
-                            <span class="font-bold text-charcoal">{{ $order['phone'] }}</span>
+                            <span class="block text-xs uppercase tracking-wider text-brand-sky-deep font-bold">Contact Phone</span>
+                            <span class="font-bold text-slate-900">{{ $order['phone'] }}</span>
                         </div>
                     </div>
 
                     <div>
-                        <span class="block text-xs uppercase tracking-wider text-gray-400 font-bold">Pickup Shop / Store</span>
-                        <span class="font-semibold text-charcoal">{{ $order['pickup_shop'] }}</span>
+                        <span class="block text-xs uppercase tracking-wider text-brand-sky-deep font-bold">Pickup Shop / Store</span>
+                        <span class="font-semibold text-slate-900">{{ $order['pickup_shop'] }}</span>
                     </div>
 
                     <div>
-                        <span class="block text-xs uppercase tracking-wider text-gray-400 font-bold">Items Required</span>
-                        <p class="text-gray-700 bg-white p-3 rounded-lg border border-gray-200 mt-1 whitespace-pre-line">{{ $order['items'] }}</p>
+                        <span class="block text-xs uppercase tracking-wider text-brand-sky-deep font-bold">Items Required</span>
+                        <p class="text-slate-700 bg-white p-3 rounded-xl border border-sky-100 mt-1 whitespace-pre-line">{{ $order['items'] }}</p>
                     </div>
 
                     <div>
-                        <span class="block text-xs uppercase tracking-wider text-gray-400 font-bold">Delivery Address</span>
-                        <span class="font-semibold text-charcoal">{{ $order['address'] }}</span>
+                        <span class="block text-xs uppercase tracking-wider text-brand-sky-deep font-bold">Delivery Address</span>
+                        <span class="font-semibold text-slate-900">{{ $order['address'] }}</span>
                     </div>
                 </div>
 
                 <!-- Secondary Actions -->
                 <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
-                    <a href="{{ route('home') }}" class="text-sm font-bold text-teal-accent hover:underline">
+                    <a href="{{ route('home') }}" class="px-6 py-3 rounded-xl text-sm font-extrabold text-brand-sky-deep bg-brand-sky-light hover:bg-sky-100 border border-sky-200 transition">
                         ← Return to Home Page
                     </a>
-                    <span class="hidden sm:inline text-gray-300">•</span>
-                    <a href="{{ route('home') }}#order" class="text-sm font-bold text-charcoal hover:text-brand-yellow-hover">
-                        Submit Another Order
+                    <a href="{{ route('home') }}#order" class="px-6 py-3 rounded-xl text-sm font-extrabold bg-brand-yellow text-slate-900 hover:bg-brand-yellow-hover shadow-sm transition">
+                        ⚡ Submit Another Order
                     </a>
                 </div>
             </div>
         </div>
     </section>
 </x-public-layout>
-

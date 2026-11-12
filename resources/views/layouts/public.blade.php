@@ -16,7 +16,7 @@
     <!-- Scripts & Styles -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="bg-cream font-sans text-charcoal antialiased flex flex-col min-h-screen selection:bg-brand-yellow selection:text-charcoal">
+<body class="bg-white font-sans text-slate-900 antialiased flex flex-col min-h-screen selection:bg-brand-yellow selection:text-slate-900">
     <!-- Top Announcement / Quick Contact Bar -->
     @php
         $announcement = setting('announcement_text');
@@ -24,34 +24,34 @@
         $sitePhone = setting('phone', config('hds.phone'));
         $siteWhatsApp = setting('whatsapp', config('hds.whatsapp'));
     @endphp
-    <div class="bg-charcoal-900 text-gray-300 text-xs py-2 px-4 border-b border-charcoal-700">
+    <div class="bg-brand-sky-deep text-white text-xs py-2 px-4 border-b border-brand-sky/40">
         <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
-            <div class="flex items-center gap-4 text-center sm:text-left">
+            <div class="flex items-center gap-4 text-center sm:text-left font-medium">
                 @if ($announcement)
                     <span>{{ $announcement }}</span>
                 @endif
                 @if ($announcement && $dailyHours)
-                    <span class="hidden md:inline text-gray-500">|</span>
+                    <span class="hidden md:inline text-sky-200">|</span>
                 @endif
                 @if ($dailyHours)
-                    <span class="hidden md:inline">🕒 Hours: {{ $dailyHours }}</span>
+                    <span class="hidden md:inline text-sky-50">🕒 Hours: {{ $dailyHours }}</span>
                 @endif
             </div>
             <div class="flex items-center gap-4">
                 @if ($sitePhone)
-                    <a href="tel:{{ preg_replace('/[^\d+]/', '', $sitePhone) }}" class="hover:text-brand-yellow transition flex items-center gap-1 font-semibold">
+                    <a href="tel:{{ preg_replace('/[^\d+]/', '', $sitePhone) }}" class="text-white hover:text-brand-yellow transition flex items-center gap-1 font-bold">
                         📞 {{ $sitePhone }}
                     </a>
                 @endif
                 @if ($siteWhatsApp)
-                    <a href="https://wa.me/{{ preg_replace('/\D+/', '', $siteWhatsApp) }}" target="_blank" rel="noopener" class="text-emerald-400 hover:text-emerald-300 transition font-semibold">
+                    <a href="https://wa.me/{{ preg_replace('/\D+/', '', $siteWhatsApp) }}" target="_blank" rel="noopener" class="bg-white/15 hover:bg-brand-yellow hover:text-slate-900 text-white px-2.5 py-0.5 rounded-full transition font-bold">
                         💬 WhatsApp Direct
                     </a>
                 @endif
                 @auth
-                    <a href="{{ route('admin.dashboard') }}" class="text-brand-yellow hover:underline ml-2">Admin Panel</a>
+                    <a href="{{ route('admin.dashboard') }}" class="text-brand-yellow font-bold hover:underline ml-2">Admin Panel</a>
                 @else
-                    <a href="{{ route('login') }}" class="text-gray-400 hover:text-gray-200 ml-2">Staff Login</a>
+                    <a href="{{ route('login') }}" class="text-sky-100 hover:text-brand-yellow ml-2 transition">Staff Login</a>
                 @endauth
             </div>
         </div>

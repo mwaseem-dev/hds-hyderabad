@@ -3,8 +3,11 @@
     <x-auth-session-status class="mb-4" :status="session('status')" />
 
     <div class="mb-6 text-center">
-        <h2 class="text-2xl font-bold text-gray-900">Admin Sign In</h2>
-        <p class="text-sm text-gray-600 mt-1">Home Delivery Services Hyderabad</p>
+        <span class="inline-block px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-widest bg-brand-sky-tint text-brand-sky-deep mb-2">
+            Operations Portal
+        </span>
+        <h2 class="font-heading text-2xl font-extrabold text-slate-900">Admin Sign In</h2>
+        <p class="text-sm text-gray-500 mt-1">Home Delivery Services Hyderabad</p>
     </div>
 
     <form method="POST" action="{{ route('login') }}">
@@ -32,13 +35,13 @@
         <!-- Remember Me -->
         <div class="block mt-4">
             <label for="remember_me" class="inline-flex items-center">
-                <input id="remember_me" type="checkbox" class="rounded border-gray-300 text-amber-500 shadow-sm focus:ring-amber-500" name="remember">
+                <input id="remember_me" type="checkbox" class="rounded border-sky-300 text-brand-sky-deep shadow-xs focus:ring-brand-sky" name="remember">
                 <span class="ms-2 text-sm text-gray-600">{{ __('Remember me') }}</span>
             </label>
         </div>
 
         <div class="flex items-center justify-end mt-6">
-            <x-primary-button class="w-full justify-center">
+            <x-primary-button class="w-full justify-center py-3 text-sm">
                 {{ __('Log in to Admin') }}
             </x-primary-button>
         </div>

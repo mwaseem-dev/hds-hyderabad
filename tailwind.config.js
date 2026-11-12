@@ -37,6 +37,24 @@ export default {
                     hover: '#09534d',
                     light: '#e6f3f1',
                 },
+                'brand-sky': {
+                    DEFAULT: '#38bdf8',
+                    deep: '#0284c7',
+                    dark: '#0369a1',
+                    light: '#f0f9ff',
+                    tint: '#e0f2fe',
+                },
+                'brand-red': {
+                    DEFAULT: '#ef4444',
+                    hover: '#dc2626',
+                    light: '#fef2f2',
+                },
+                'brand-purple': {
+                    DEFAULT: '#a78bfa',
+                    deep: '#7c3aed',
+                    light: '#f5f3ff',
+                    tint: '#ede9fe',
+                },
             },
             fontFamily: {
                 sans: ['Mulish', ...defaultTheme.fontFamily.sans],
