@@ -22,14 +22,21 @@
             current: 0,
             total: 4,
             paused: false,
+            prefersReducedMotion: false,
             timer: null,
             touchStartX: 0,
             slideLabels: ['Mobiles', 'Accessories', 'Grocery', 'Bakery'],
             init() {
-                this.startAutoplay();
+                this.prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                if (!this.prefersReducedMotion) {
+                    this.startAutoplay();
+                }
             },
             startAutoplay() {
                 this.stopAutoplay();
+                if (this.prefersReducedMotion) {
+                    return;
+                }
                 this.timer = setInterval(() => {
                     if (!this.paused) {
                         this.next();
@@ -42,6 +49,12 @@
                     this.timer = null;
                 }
             },
+            pause() {
+                this.paused = true;
+            },
+            resume() {
+                this.paused = false;
+            },
             next() {
                 this.current = (this.current + 1) % this.total;
             },
@@ -51,6 +64,17 @@
             goTo(index) {
                 this.current = index;
                 this.startAutoplay();
+            },
+            handleKeydown(e) {
+                if (e.key === 'ArrowLeft') {
+                    e.preventDefault();
+                    this.prev();
+                    this.startAutoplay();
+                } else if (e.key === 'ArrowRight') {
+                    e.preventDefault();
+                    this.next();
+                    this.startAutoplay();
+                }
             },
             handleTouchStart(e) {
                 this.touchStartX = e.changedTouches[0].screenX;
@@ -67,13 +91,16 @@
                 }
             }
         }"
-        @mouseenter="paused = true"
-        @mouseleave="paused = false"
-        @touchstart.passive="handleTouchStart($event)"
-        @touchend.passive="handleTouchEnd($event)"
+        @mouseenter="pause()"
+        @mouseleave="resume()"
+        @focusin="pause()"
+        @focusout="resume()"
+        @keydown="handleKeydown($event)"
+        tabindex="0"
+        role="region"
         aria-roledescription="carousel"
-        aria-label="HDS Hyderabad Delivery Categories"
-        class="relative bg-gradient-to-br from-sky-500 via-sky-600 to-sky-700 text-white overflow-hidden border-b-4 border-brand-yellow select-none"
+        aria-label="HDS Hyderabad Delivery Promotional Banners"
+        class="relative bg-gradient-to-br from-sky-500 via-sky-600 to-sky-700 text-white overflow-hidden border-b-4 border-brand-yellow select-none focus:outline-none focus:ring-4 focus:ring-brand-yellow/60"
     >
         <!-- Friendly Sky-Blue Cover Decorative Atmosphere & City Horizon -->
         <div class="absolute inset-0 pointer-events-none overflow-hidden">
@@ -95,7 +122,7 @@
                 :style="'transform: translateX(-' + (current * 100) + '%)'"
             >
                 <!-- SLIDE 1: MOBILES (Flagship Dynamic Hero + Mobiles Delivery Banner) -->
-                <div class="w-full shrink-0 py-12 sm:py-16 lg:py-20">
+                <div role="group" aria-roledescription="slide" aria-label="1 of 4: Mobiles" class="w-full shrink-0 py-12 sm:py-16 lg:py-20">
                     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
                         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
                             <!-- Left Content -->
@@ -195,7 +222,7 @@
                 </div>
 
                 <!-- SLIDE 2: MOBILE ACCESSORIES (Purple Campaign + Sky Blue Theme) -->
-                <div class="w-full shrink-0 py-12 sm:py-16 lg:py-20">
+                <div role="group" aria-roledescription="slide" aria-label="2 of 4: Accessories" class="w-full shrink-0 py-12 sm:py-16 lg:py-20">
                     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
                         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
                             <!-- Left Content -->
@@ -268,7 +295,7 @@
                 </div>
 
                 <!-- SLIDE 3: GROCERY & MART ESSENTIALS -->
-                <div class="w-full shrink-0 py-12 sm:py-16 lg:py-20">
+                <div role="group" aria-roledescription="slide" aria-label="3 of 4: Grocery" class="w-full shrink-0 py-12 sm:py-16 lg:py-20">
                     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
                         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
                             <!-- Left Content -->
@@ -347,7 +374,7 @@
                 </div>
 
                 <!-- SLIDE 4: BAKERY & SWEETS -->
-                <div class="w-full shrink-0 py-12 sm:py-16 lg:py-20">
+                <div role="group" aria-roledescription="slide" aria-label="4 of 4: Bakery" class="w-full shrink-0 py-12 sm:py-16 lg:py-20">
                     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
                         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
                             <!-- Left Content -->
