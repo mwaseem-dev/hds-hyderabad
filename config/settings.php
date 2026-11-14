@@ -175,12 +175,20 @@ return [
         ],
 
         // Footer & SEO
+        'price_range' => [
+            'default' => null,
+            'rules' => ['nullable', 'string', 'max:50'],
+        ],
+        'publish_business_details' => [
+            'default' => '0',
+            'rules' => ['nullable', 'in:0,1'],
+        ],
         'meta_title' => [
             'default' => 'HDS Hyderabad — Home Delivery Services Hyderabad',
             'rules' => ['nullable', 'string', 'max:60'],
         ],
         'meta_description' => [
-            'default' => 'Anything from any shop, mart, or bakery delivered to your doorstep in Hyderabad. Fast, reliable parcels, groceries, food and emergency supplies delivery.',
+            'default' => 'Doorstep delivery service in Hyderabad for items from local shops, marts, and bakeries.',
             'rules' => ['nullable', 'string', 'max:160'],
         ],
         'footer_about' => [

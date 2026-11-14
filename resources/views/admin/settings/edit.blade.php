@@ -462,6 +462,26 @@
                         <p class="text-xs text-gray-500">Search engine meta titles, descriptions, and footer legal text</p>
                     </div>
 
+                    <div class="p-4 rounded-xl bg-brand-sky-light/60 border border-sky-100">
+                        <label class="inline-flex items-center cursor-pointer">
+                            <input type="checkbox" name="publish_business_details" value="1" {{ old('publish_business_details', $settings['publish_business_details'] ?? '0') === '1' ? 'checked' : '' }}
+                                   class="rounded border-sky-300 text-brand-sky-deep shadow-xs focus:ring-brand-sky">
+                            <span class="ms-3 text-sm font-heading font-bold text-slate-900">Publish business details to search engines (Structured Data &amp; Social Previews)</span>
+                        </label>
+                        <p class="text-xs text-slate-500 mt-1 ms-7">When enabled and real business details (phone, street address, site name) are provided, structured LocalBusiness JSON-LD is output for search engines.</p>
+                    </div>
+
+                    <div>
+                        <label for="price_range" class="block font-heading font-extrabold text-xs uppercase tracking-wider text-brand-sky-deep mb-1.5">
+                            Search Engine Price Range Indicator <span class="text-gray-400 font-normal">(Optional, e.g. Rs. 200 - Rs. 500)</span>
+                        </label>
+                        <input type="text" name="price_range" id="price_range" value="{{ old('price_range', $settings['price_range'] ?? '') }}"
+                               placeholder="e.g. Rs. 200 - Rs. 500"
+                               class="w-full px-4 py-3 rounded-xl border border-sky-200 text-slate-900 text-sm focus:border-brand-sky-deep focus:ring-2 focus:ring-brand-sky/25">
+                        <p class="text-[11px] text-gray-400 mt-1">If blank, priceRange will not be included in search engine structured data.</p>
+                        @error('price_range') <p class="text-brand-red text-xs mt-1">{{ $message }}</p> @enderror
+                    </div>
+
                     <div>
                         <label for="meta_title" class="block font-heading font-extrabold text-xs uppercase tracking-wider text-brand-sky-deep mb-1.5">
                             Default SEO Meta Title <span class="text-gray-400 font-normal">(Max 60 chars)</span>

@@ -30,6 +30,7 @@ class UpdateSettingsRequest extends FormRequest
 
         // Handle boolean toggle for show_completed_orders_stat
         $input['show_completed_orders_stat'] = $this->boolean('show_completed_orders_stat') ? '1' : '0';
+        $input['publish_business_details'] = $this->boolean('publish_business_details') ? '1' : '0';
 
         $this->replace($input);
     }

@@ -9,54 +9,105 @@
     <!-- TODO: Client to provide official brand logo favicon. Currently using temporary HDS monogram SVG/ICO -->
     <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
     <link rel="alternate icon" href="{{ asset('favicon.ico') }}">
-    <meta name="description" content="{{ setting('meta_description', 'Anything from any shop, mart, or bakery delivered to your doorstep in Hyderabad. Fast, reliable parcels, groceries, food and emergency supplies delivery.') }}">
+    @php
+        $defaultMetaDescription = 'Doorstep delivery service in Hyderabad for items from local shops, marts, and bakeries.';
+        $metaDescription = setting('meta_description', $defaultMetaDescription) ?: $defaultMetaDescription;
+
+        $baseUrl = rtrim((string) config('app.url', 'http://localhost:8000'), '/');
+        $canonicalPath = request()->getPathInfo();
+        $canonicalUrl = $baseUrl . ($canonicalPath === '/' ? '' : $canonicalPath);
+
+        $siteName = setting('site_name', config('app.name', 'HDS Hyderabad'));
+        $rawPhone = (string) setting('phone', config('hds.phone', ''));
+        $rawAddress = (string) setting('address', config('hds.address', ''));
+
+        // Identify placeholder strings
+        $placeholderPhones = ['923001234567', '+92 300 1234567', '+923001234567', '03001234567', '0300-1234567'];
+        $placeholderAddresses = ['hyderabad, sindh, pakistan', 'hyderabad, pakistan', 'hyderabad'];
+        $placeholderNames = ['hds hyderabad', 'laravel'];
+
+        $cleanPhoneDigits = preg_replace('/\D+/', '', $rawPhone);
+        $isPlaceholderPhone = in_array(trim($rawPhone), $placeholderPhones, true)
+            || in_array($cleanPhoneDigits, ['923001234567', '03001234567'], true)
+            || empty($cleanPhoneDigits);
+
+        $isPlaceholderAddress = in_array(mb_strtolower(trim($rawAddress)), $placeholderAddresses, true) || empty(trim($rawAddress));
+        $isPlaceholderName = in_array(mb_strtolower(trim($siteName)), $placeholderNames, true) || empty(trim($siteName));
+
+        $publishBusinessDetails = setting('publish_business_details', '0') === '1';
+        $canPublishBusinessDetails = $publishBusinessDetails && ! $isPlaceholderPhone && ! $isPlaceholderAddress && ! $isPlaceholderName;
+
+        // International telephone formatting
+        $formattedTelephone = null;
+        if (! $isPlaceholderPhone) {
+            if (str_starts_with($cleanPhoneDigits, '92')) {
+                $formattedTelephone = '+' . $cleanPhoneDigits;
+            } elseif (str_starts_with($cleanPhoneDigits, '03')) {
+                $formattedTelephone = '+92' . substr($cleanPhoneDigits, 1);
+            } else {
+                $formattedTelephone = '+' . $cleanPhoneDigits;
+            }
+        }
+
+        // Local raster image for og:image and JSON-LD image (1200x630 JPG or PNG)
+        $ogImage = null;
+        $rasterCandidates = ['images/og-banner.jpg', 'images/og-banner.png', 'images/hds-cover.jpg', 'images/hds-cover.png'];
+        foreach ($rasterCandidates as $candidate) {
+            if (file_exists(public_path($candidate))) {
+                $ogImage = $baseUrl . '/' . $candidate;
+                break;
+            }
+        }
+
+        $pageTitle = isset($title) ? $title . ' — ' . $siteName : setting('meta_title', 'HDS Hyderabad — Home Delivery Services Hyderabad');
+        $priceRange = setting('price_range');
+    @endphp
+    <meta name="description" content="{{ $metaDescription }}">
+    <link rel="canonical" href="{{ $canonicalUrl }}">
 
     <!-- Open Graph & Social Meta Tags -->
-    @php
-        $pageTitle = isset($title) ? $title . ' — ' . setting('site_name', config('app.name', 'HDS Hyderabad')) : setting('meta_title', 'HDS Hyderabad — Home Delivery Services Hyderabad');
-        $pageDescription = setting('meta_description', 'Anything from any shop, mart, or bakery delivered to your doorstep in Hyderabad. Fast, reliable parcels, groceries, food and emergency supplies delivery.');
-        $siteUrl = url()->current();
-        $siteName = setting('site_name', config('app.name', 'HDS Hyderabad'));
-        $sitePhone = setting('phone', config('hds.phone'));
-        $siteAddress = setting('address', config('hds.address'));
-        $siteHours = setting('hours_daily', config('hds.hours.daily'));
-        $siteLogo = asset('favicon.svg');
-    @endphp
     <meta property="og:type" content="website">
     <meta property="og:title" content="{{ $pageTitle }}">
-    <meta property="og:description" content="{{ $pageDescription }}">
-    <meta property="og:url" content="{{ $siteUrl }}">
-    <meta property="og:site_name" content="{{ $siteName }}">
-    <meta property="og:image" content="{{ $siteLogo }}">
+    <meta property="og:description" content="{{ $metaDescription }}">
+    <meta property="og:url" content="{{ $canonicalUrl }}">
+    @if ($canPublishBusinessDetails)
+        <meta property="og:site_name" content="{{ $siteName }}">
+    @endif
+    @if ($ogImage)
+        <meta property="og:image" content="{{ $ogImage }}">
+    @endif
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="{{ $pageTitle }}">
-    <meta name="twitter:description" content="{{ $pageDescription }}">
-    <meta name="twitter:image" content="{{ $siteLogo }}">
+    <meta name="twitter:description" content="{{ $metaDescription }}">
+    @if ($ogImage)
+        <meta name="twitter:image" content="{{ $ogImage }}">
+    @endif
 
-    <!-- LocalBusiness Structured Data (JSON-LD) -->
-    @php
-        $schema = array_filter([
-            '@context' => 'https://schema.org',
-            '@type' => 'LocalBusiness',
-            'name' => $siteName ?: null,
-            'description' => $pageDescription ?: null,
-            'url' => rtrim((string) config('app.url', url('/')), '/'),
-            'telephone' => $sitePhone ?: null,
-            'address' => $siteAddress ? [
-                '@type' => 'PostalAddress',
-                'streetAddress' => $siteAddress,
-                'addressLocality' => 'Hyderabad',
-                'addressRegion' => 'Sindh',
-                'addressCountry' => 'PK',
-            ] : null,
-            'openingHours' => $siteHours ?: null,
-            'image' => $siteLogo,
-            'priceRange' => 'Rs. 200 - Rs. 500',
-        ]);
-    @endphp
-    <script type="application/ld+json">
-        {!! json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) !!}
-    </script>
+    @if ($canPublishBusinessDetails)
+        <!-- LocalBusiness Structured Data (JSON-LD) -->
+        @php
+            $schema = array_filter([
+                '@context' => 'https://schema.org',
+                '@type' => 'LocalBusiness',
+                'name' => $siteName,
+                'description' => $metaDescription,
+                'url' => $baseUrl,
+                'telephone' => $formattedTelephone,
+                'address' => ! $isPlaceholderAddress ? [
+                    '@type' => 'PostalAddress',
+                    'streetAddress' => trim($rawAddress),
+                    'addressLocality' => 'Hyderabad',
+                    'addressRegion' => 'Sindh',
+                    'addressCountry' => 'PK',
+                ] : null,
+                'image' => $ogImage,
+                'priceRange' => ! empty(trim((string) $priceRange)) ? trim((string) $priceRange) : null,
+            ]);
+        @endphp
+        <script type="application/ld+json">
+{!! json_encode($schema, JSON_HEX_TAG | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) !!}
+        </script>
+    @endif
 
     <!-- Fonts via Bunny Fonts -->
     <link rel="preconnect" href="https://fonts.bunny.net">
