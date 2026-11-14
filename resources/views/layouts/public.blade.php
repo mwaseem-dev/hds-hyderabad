@@ -11,6 +11,53 @@
     <link rel="alternate icon" href="{{ asset('favicon.ico') }}">
     <meta name="description" content="{{ setting('meta_description', 'Anything from any shop, mart, or bakery delivered to your doorstep in Hyderabad. Fast, reliable parcels, groceries, food and emergency supplies delivery.') }}">
 
+    <!-- Open Graph & Social Meta Tags -->
+    @php
+        $pageTitle = isset($title) ? $title . ' — ' . setting('site_name', config('app.name', 'HDS Hyderabad')) : setting('meta_title', 'HDS Hyderabad — Home Delivery Services Hyderabad');
+        $pageDescription = setting('meta_description', 'Anything from any shop, mart, or bakery delivered to your doorstep in Hyderabad. Fast, reliable parcels, groceries, food and emergency supplies delivery.');
+        $siteUrl = url()->current();
+        $siteName = setting('site_name', config('app.name', 'HDS Hyderabad'));
+        $sitePhone = setting('phone', config('hds.phone'));
+        $siteAddress = setting('address', config('hds.address'));
+        $siteHours = setting('hours_daily', config('hds.hours.daily'));
+        $siteLogo = asset('favicon.svg');
+    @endphp
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="{{ $pageTitle }}">
+    <meta property="og:description" content="{{ $pageDescription }}">
+    <meta property="og:url" content="{{ $siteUrl }}">
+    <meta property="og:site_name" content="{{ $siteName }}">
+    <meta property="og:image" content="{{ $siteLogo }}">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="{{ $pageTitle }}">
+    <meta name="twitter:description" content="{{ $pageDescription }}">
+    <meta name="twitter:image" content="{{ $siteLogo }}">
+
+    <!-- LocalBusiness Structured Data (JSON-LD) -->
+    @php
+        $schema = array_filter([
+            '@context' => 'https://schema.org',
+            '@type' => 'LocalBusiness',
+            'name' => $siteName ?: null,
+            'description' => $pageDescription ?: null,
+            'url' => rtrim((string) config('app.url', url('/')), '/'),
+            'telephone' => $sitePhone ?: null,
+            'address' => $siteAddress ? [
+                '@type' => 'PostalAddress',
+                'streetAddress' => $siteAddress,
+                'addressLocality' => 'Hyderabad',
+                'addressRegion' => 'Sindh',
+                'addressCountry' => 'PK',
+            ] : null,
+            'openingHours' => $siteHours ?: null,
+            'image' => $siteLogo,
+            'priceRange' => 'Rs. 200 - Rs. 500',
+        ]);
+    @endphp
+    <script type="application/ld+json">
+        {!! json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) !!}
+    </script>
+
     <!-- Fonts via Bunny Fonts -->
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=archivo:500,600,700,800|mulish:400,500,600,700&display=swap" rel="stylesheet" />
