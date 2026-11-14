@@ -60,25 +60,27 @@ class SitemapAndRobotsTest extends TestCase
             'is_active' => true,
         ]);
 
+        config(['app.url' => 'https://hdshyderabad.com']);
+
         $response = $this->get('/sitemap.xml');
 
         $response->assertOk();
         $response->assertHeader('Content-Type', 'application/xml');
 
         // Static routes
-        $response->assertSee(route('home'));
-        $response->assertSee(route('about'));
-        $response->assertSee(route('services'));
-        $response->assertSee(route('contact'));
-        $response->assertSee(route('shop.index'));
+        $response->assertSee('https://hdshyderabad.com/');
+        $response->assertSee('https://hdshyderabad.com/about');
+        $response->assertSee('https://hdshyderabad.com/services');
+        $response->assertSee('https://hdshyderabad.com/contact');
+        $response->assertSee('https://hdshyderabad.com/shop');
 
         // Active category and active product inside active category must appear
-        $response->assertSee(route('shop.category', $activeCategory->slug));
-        $response->assertSee(route('shop.show', $activeProductInActiveCategory->slug));
+        $response->assertSee('https://hdshyderabad.com/shop/category/active-category');
+        $response->assertSee('https://hdshyderabad.com/shop/active-product-1');
 
         // Inactive items or items under inactive categories must NOT appear
-        $response->assertDontSee(route('shop.category', $inactiveCategory->slug));
-        $response->assertDontSee(route('shop.show', $inactiveProductInActiveCategory->slug));
-        $response->assertDontSee(route('shop.show', $activeProductInInactiveCategory->slug));
+        $response->assertDontSee('https://hdshyderabad.com/shop/category/inactive-category');
+        $response->assertDontSee('https://hdshyderabad.com/shop/inactive-product');
+        $response->assertDontSee('https://hdshyderabad.com/shop/orphaned-active-product');
     }
 }

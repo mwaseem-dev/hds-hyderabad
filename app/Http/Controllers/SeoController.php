@@ -35,13 +35,18 @@ class SeoController extends Controller
      */
     public function sitemap(): Response
     {
+        $baseUrl = rtrim((string) config('app.url', 'http://localhost'), '/');
+
         $categories = Category::active()->get(['id', 'slug', 'updated_at']);
 
         $products = Product::active()
-            ->with(['category:id,slug,is_active'])
+            ->whereHas('category', function ($query) {
+                $query->where('is_active', true);
+            })
             ->get(['id', 'category_id', 'slug', 'updated_at']);
 
         $xml = view('seo.sitemap', [
+            'baseUrl' => $baseUrl,
             'categories' => $categories,
             'products' => $products,
         ])->render();
