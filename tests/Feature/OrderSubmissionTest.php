@@ -104,4 +104,29 @@ class OrderSubmissionTest extends TestCase
 
         $response->assertRedirect(route('home'));
     }
+
+    public function test_order_submission_is_rate_limited_to_ten_per_minute(): void
+    {
+        for ($i = 0; $i < 10; $i++) {
+            $this->post('/order', [
+                'name' => 'Kashif Memon',
+                'phone' => '0300-1234567',
+                'pickup_shop' => 'Bombay Bakery',
+                'items' => 'Cake',
+                'address' => 'Latifabad',
+                'consent' => '1',
+            ])->assertRedirect(route('order.success'));
+        }
+
+        $response = $this->post('/order', [
+            'name' => 'Kashif Memon',
+            'phone' => '0300-1234567',
+            'pickup_shop' => 'Bombay Bakery',
+            'items' => 'Cake',
+            'address' => 'Latifabad',
+            'consent' => '1',
+        ]);
+
+        $response->assertStatus(429);
+    }
 }

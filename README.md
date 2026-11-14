@@ -1,6 +1,6 @@
 # HDS Hyderabad (Home Delivery Services Hyderabad)
 
-[![Tests](https://img.shields.io/badge/PHPUnit-81%20passed-brightgreen.svg)]()
+[![Tests](https://img.shields.io/badge/PHPUnit-102%20passed-brightgreen.svg)]()
 [![Laravel](https://img.shields.io/badge/Laravel-13.x-red.svg)]()
 [![PHP](https://img.shields.io/badge/PHP-8.4-blue.svg)]()
 [![Tailwind](https://img.shields.io/badge/TailwindCSS-v3-38bdf8.svg)]()
@@ -15,10 +15,10 @@
 
 ## Brand Palette & Design System
 
-- **Charcoal:** `#1c2630` (Header, hero, footer, and admin navigation)
-- **Signal Yellow:** `#ffc21a` (CTAs, highlight badges, primary accent)
-- **Warm Off-White / Cream:** `#fbf9f3` (Page body, card backgrounds)
-- **Teal Accent:** `#0d6b63` (Subheadings, badges, links)
+- **Sky Blue (Primary):** `#0ea5e9` / `#0284c7` (Brand header, banners, buttons, accents)
+- **Signal Yellow (Accent):** `#ffc21a` (Primary action CTAs, highlight badges, slider indicator)
+- **Dark Slate / Navy:** `#0f172a` / `#1e293b` (Headings, dark cards, footer, admin shell)
+- **Crisp Sky White / Tint:** `#f0f9ff` / `#f8fafc` (Backgrounds, delivery slip card)
 - **Typography:** **Archivo** (headings) & **Mulish** (body) loaded via Bunny Fonts (privacy-friendly Google Fonts mirror).
 
 ---
@@ -120,10 +120,21 @@ The application will be running at: **[http://localhost:8000](http://localhost:8
 
 ### Order Feature & Anti-Spam Security
 - **Form Request Validation:** Custom `StoreOrderRequest` with Pakistani phone regex formatting.
+- **Customer Consent:** Mandatory privacy consent checkbox linking to `/privacy-policy`, validated server-side.
 - **Silent Honeypot Trap:** Hidden `website` field traps bots without saving spam records to MySQL, while seamlessly presenting the confirmation page.
-- **Rate Limiting:** `throttle:10,1` on `POST /order` to prevent flood attacks.
+- **Rate Limiting:** `throttle:10,1` on `POST /order` strictly limiting to 10 orders per minute to prevent flood attacks.
 - **Session Flash Protection:** Order data is flashed to the session for the `/order/success` screen without exposing database IDs in query parameters or URLs.
 - **WhatsApp Integration:** Automatically generates a prefilled `https://wa.me/...` link containing the order slip details so the customer can forward it directly to the rider coordinator.
+
+### Production Hardening & Accessibility
+- **Security Headers Middleware:** Automatically attaches `X-Frame-Options: SAMEORIGIN`, `X-Content-Type-Options: nosniff`, and `Referrer-Policy: strict-origin-when-cross-origin` to all responses.
+- **Dynamic SEO & Robots Control:**
+  - `GET /robots.txt`: Disallows `/admin` and `/login`, points search engines to `/sitemap.xml` strictly using `config('app.url')`.
+  - `GET /sitemap.xml`: Generates an XML sitemap of all public pages, active categories, and active products belonging to active categories.
+  - Guarded `LocalBusiness` JSON-LD & Open Graph metadata that only activates when published with verified business details on a production HTTPS domain.
+- **Branded Error Pages:** Fully styled `403`, `404`, `419` (with "Refresh & Try Again" trigger), `500` (system error, database-independent), and `503` maintenance screens.
+- **Hero Slider Accessibility:** WCAG 2.2 compliant carousel with `role="region"`, `role="group"`, `aria-roledescription`, reduced-motion media query check, keyboard arrow navigation, and an accessible Pause/Play toggle button.
+- **Real Binary Favicon:** Valid 16x16 / 32x32 binary ICO icon (`favicon.ico`) with standard header bytes and SVG companion (`favicon.svg`).
 
 ### Admin Operations Desk (`/admin`)
 - **Real-Time Operational Dashboard:**
@@ -160,20 +171,26 @@ Run the full PHPUnit test suite:
 ```bash
 php artisan test
 ```
-**Test coverage includes 81 feature tests (318 assertions):**
+**Test coverage includes 102 automated tests across all critical workflows:**
 - Public pages rendering (`PageTest`)
 - Public dynamic settings integration, stat toggle, fallback monograms & escaping (`PublicDynamicViewsTest`)
-- Settings helper, cache invalidation, and WhatsApp normalization (`SettingHelperTest`)
+- Settings helper, cache invalidation, and phone/WhatsApp normalization (`SettingHelperTest`)
 - Admin settings update, tab validation, logo upload/replacement (`SettingsManagementTest`)
 - Admin testimonial CRUD, ratings 1-5, and active filtering (`TestimonialManagementTest`)
 - Real dashboard aggregates, period filters, and revenue calculation (`DashboardMetricsTest`)
 - Admin order filtering, search, date range, status transitions & delivery charges (`OrderManagementTest`)
-- Order submission, phone regex, honeypot, and session flash (`OrderSubmissionTest`)
+- Order submission, consent validation, honeypot, session flash, and 10/min rate limiting (`OrderSubmissionTest`)
 - Admin authentication & redirects (`AuthenticationTest`)
 - Admin service CRUD lifecycle (`ServiceManagementTest`)
 - Public shop catalog, category filters, product details, WhatsApp links, and active guards (`ShopTest`)
 - Admin category CRUD, validation, image upload/cleanup, and product deletion protection (`CategoryManagementTest`)
 - Admin product CRUD, validation, category filtering, search, and stock toggles (`ProductManagementTest`)
+- Security headers middleware (`SecurityHeadersTest`)
+- Dynamic robots.txt and sitemap.xml (`SitemapAndRobotsTest`)
+- Branded error pages and database outage handling (`ErrorPagesTest`)
+- Hero carousel WCAG accessibility, reduced-motion, and play/pause controls (`SliderAccessibilityTest`)
+- SEO metadata, Open Graph, and guarded LocalBusiness JSON-LD schema (`SeoMetaTest`)
+- Binary favicon format and header validation (`FaviconTest`)
 
 ---
 
