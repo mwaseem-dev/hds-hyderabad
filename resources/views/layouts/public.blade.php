@@ -62,8 +62,12 @@
             }
         }
 
+        $appUrlScheme = parse_url($baseUrl, PHP_URL_SCHEME);
+        $appUrlHost = parse_url($baseUrl, PHP_URL_HOST);
+        $isProductionHttpsAppUrl = $appUrlScheme === 'https' && ! empty($appUrlHost) && ! in_array(strtolower($appUrlHost), ['localhost', '127.0.0.1'], true);
+
         $publishBusinessDetails = setting('publish_business_details', '0') === '1';
-        $canPublishBusinessDetails = $publishBusinessDetails && ! $isPlaceholderPhone && ! $isPlaceholderAddress && ! $isPlaceholderName;
+        $canPublishBusinessDetails = $publishBusinessDetails && $isProductionHttpsAppUrl && ! $isPlaceholderPhone && ! $isPlaceholderAddress && ! $isPlaceholderName;
 
         // Local raster image for og:image and JSON-LD image (1200x630 JPG or PNG)
         $ogImage = null;

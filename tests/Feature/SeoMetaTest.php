@@ -138,4 +138,31 @@ class SeoMetaTest extends TestCase
         $response->assertSee('"@type": "LocalBusiness"', false);
         $response->assertDontSee('priceRange', false);
     }
+
+    public function test_json_ld_is_omitted_if_app_url_is_not_https_or_is_localhost(): void
+    {
+        Setting::updateOrCreate(['key' => 'publish_business_details'], ['value' => '1']);
+        Setting::updateOrCreate(['key' => 'site_name'], ['value' => 'HDS Hyderabad']);
+        Setting::updateOrCreate(['key' => 'phone'], ['value' => '0333-9876543']);
+        Setting::updateOrCreate(['key' => 'address'], ['value' => 'Shop 4, Saddar Bazaar, Hyderabad']);
+        Setting::clearCache();
+
+        // Test with http (not https)
+        config(['app.url' => 'http://hdshyderabad.com']);
+        $responseHttp = $this->get(route('home'));
+        $responseHttp->assertOk();
+        $responseHttp->assertDontSee('"@type": "LocalBusiness"', false);
+
+        // Test with https://localhost
+        config(['app.url' => 'https://localhost']);
+        $responseLocalhost = $this->get(route('home'));
+        $responseLocalhost->assertOk();
+        $responseLocalhost->assertDontSee('"@type": "LocalBusiness"', false);
+
+        // Test with https://127.0.0.1
+        config(['app.url' => 'https://127.0.0.1']);
+        $responseIp = $this->get(route('home'));
+        $responseIp->assertOk();
+        $responseIp->assertDontSee('"@type": "LocalBusiness"', false);
+    }
 }

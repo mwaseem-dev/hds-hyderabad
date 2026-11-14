@@ -152,4 +152,16 @@ class SettingsManagementTest extends TestCase
         $this->assertNull(setting('logo_image'));
         Storage::disk('public')->assertMissing($path2);
     }
+
+    public function test_validation_rejects_unnormalizable_phone_number(): void
+    {
+        $response = $this->actingAs($this->admin)
+            ->put(route('admin.settings.update'), [
+                'site_name' => 'HDS Hyderabad',
+                'phone' => '12345',
+                'whatsapp' => '03001234567',
+            ]);
+
+        $response->assertSessionHasErrors(['phone']);
+    }
 }

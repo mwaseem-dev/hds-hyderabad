@@ -101,4 +101,37 @@ class Setting extends Model
 
         return preg_replace('/\D+/', '', $cleaned);
     }
+
+    /**
+     * Normalize a phone number to international E.164 format with + (+92XXXXXXXXXX).
+     * Returns null if the number is empty or not plausible for Pakistan.
+     */
+    public static function normalizeInternationalPhone(?string $number): ?string
+    {
+        if ($number === null) {
+            return null;
+        }
+
+        $cleaned = preg_replace('/[\s\-\(\)\.]/', '', trim($number));
+        if (empty($cleaned)) {
+            return null;
+        }
+
+        $standardized = null;
+        if (str_starts_with($cleaned, '+92')) {
+            $standardized = substr($cleaned, 3);
+        } elseif (str_starts_with($cleaned, '0092')) {
+            $standardized = substr($cleaned, 4);
+        } elseif (str_starts_with($cleaned, '92')) {
+            $standardized = substr($cleaned, 2);
+        } elseif (str_starts_with($cleaned, '0')) {
+            $standardized = substr($cleaned, 1);
+        }
+
+        if ($standardized !== null && ctype_digit($standardized) && strlen($standardized) >= 9 && strlen($standardized) <= 10) {
+            return '+92'.$standardized;
+        }
+
+        return null;
+    }
 }

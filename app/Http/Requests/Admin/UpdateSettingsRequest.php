@@ -56,6 +56,18 @@ class UpdateSettingsRequest extends FormRequest
         $rules['logo'] = ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'];
         $rules['remove_logo'] = ['nullable', 'boolean'];
 
+        // If phone is provided, ensure it can be normalized to a plausible number
+        $rules['phone'] = [
+            'required',
+            'string',
+            'max:30',
+            function (string $attribute, mixed $value, \Closure $fail) {
+                if (Setting::normalizeInternationalPhone((string) $value) === null) {
+                    $fail('The helpline phone number cannot be normalised to a valid international format (e.g. 0300-1234567 or 022-2781234).');
+                }
+            },
+        ];
+
         return $rules;
     }
 
