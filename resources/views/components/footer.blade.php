@@ -134,7 +134,14 @@
 
         <!-- Copyright Row -->
         <div class="pt-8 border-t border-white/15 text-xs text-sky-100 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <p>{{ setting_rendered('footer_copyright', '© {year} {site_name}. All rights reserved.') }}</p>
+            <div class="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-center sm:text-left">
+                <p>{{ setting_rendered('footer_copyright', '© {year} {site_name}. All rights reserved.') }}</p>
+                <div class="flex items-center gap-3 text-sky-200">
+                    <a href="{{ route('privacy') }}" class="hover:text-brand-yellow underline">Privacy Policy</a>
+                    <span>&bull;</span>
+                    <a href="{{ route('terms') }}" class="hover:text-brand-yellow underline">Terms of Service</a>
+                </div>
+            </div>
             @if ($footerTagline = setting('footer_tagline', 'Fast, local, doorstep convenience across Hyderabad, Sindh.'))
                 <p class="text-sky-200">{{ $footerTagline }}</p>
             @endif

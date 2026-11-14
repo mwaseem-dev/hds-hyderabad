@@ -33,6 +33,7 @@ class StoreOrderRequest extends FormRequest
             'pickup_shop' => ['required', 'string', 'max:255'],
             'items' => ['required', 'string', 'max:2000'],
             'address' => ['required', 'string', 'max:1000'],
+            'consent' => ['accepted'],
             // honeypot field is checked in OrderController@store
             'website' => ['nullable', 'string'],
         ];
@@ -52,6 +53,7 @@ class StoreOrderRequest extends FormRequest
             'pickup_shop.required' => 'Please mention the shop or store name and area.',
             'items.required' => 'Please describe the items you need delivered.',
             'address.required' => 'Please provide your delivery address in Hyderabad.',
+            'consent.accepted' => 'You must agree to the Terms and Privacy Policy to dispatch an order.',
         ];
     }
 }

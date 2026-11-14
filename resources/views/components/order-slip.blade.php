@@ -96,6 +96,20 @@
             @enderror
         </div>
 
+        <!-- Consent Checkbox -->
+        <div class="pt-1">
+            <label class="flex items-start gap-3 cursor-pointer select-none">
+                <input type="checkbox" name="consent" value="1" {{ old('consent') ? 'checked' : '' }} required
+                       class="mt-1 rounded border-sky-300 text-brand-sky-deep shadow-xs focus:ring-brand-sky">
+                <span class="text-xs text-slate-600 leading-relaxed">
+                    I agree to the <a href="{{ route('terms') }}" target="_blank" class="text-brand-sky-deep font-bold underline hover:text-slate-900">Terms of Service</a> and consent to HDS storing my delivery details in accordance with the <a href="{{ route('privacy') }}" target="_blank" class="text-brand-sky-deep font-bold underline hover:text-slate-900">Privacy Policy</a>.
+                </span>
+            </label>
+            @error('consent')
+                <p class="text-brand-red text-xs mt-1">{{ $message }}</p>
+            @enderror
+        </div>
+
         <!-- Submit Button -->
         <div class="pt-2">
             <button type="submit" class="w-full py-4 px-6 rounded-xl font-heading font-extrabold text-base bg-brand-yellow text-slate-900 shadow-md hover:bg-brand-yellow-hover hover:shadow-lg transition transform active:scale-[0.99] flex items-center justify-center gap-2">

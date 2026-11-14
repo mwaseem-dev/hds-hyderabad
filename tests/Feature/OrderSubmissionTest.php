@@ -18,6 +18,7 @@ class OrderSubmissionTest extends TestCase
             'pickup_shop' => 'Bombay Bakery (Saddar)',
             'items' => '1x Coffee Cake, 2x Chicken Patties',
             'address' => 'House 12, Latifabad Unit 6, Hyderabad',
+            'consent' => '1',
             'website' => '', // empty honeypot
         ]);
 
@@ -41,6 +42,7 @@ class OrderSubmissionTest extends TestCase
             'pickup_shop' => 'Fake Store',
             'items' => 'Spam payload',
             'address' => 'Fake Address',
+            'consent' => '1',
             'website' => 'http://spam-link.ru', // honeypot triggered
         ]);
 
@@ -52,7 +54,35 @@ class OrderSubmissionTest extends TestCase
     {
         $response = $this->post('/order', []);
 
-        $response->assertSessionHasErrors(['name', 'phone', 'pickup_shop', 'items', 'address']);
+        $response->assertSessionHasErrors(['name', 'phone', 'pickup_shop', 'items', 'address', 'consent']);
+    }
+
+    public function test_order_submission_fails_without_consent(): void
+    {
+        $response = $this->post('/order', [
+            'name' => 'Kashif Memon',
+            'phone' => '0300-1234567',
+            'pickup_shop' => 'Bombay Bakery (Saddar)',
+            'items' => '1x Coffee Cake',
+            'address' => 'Latifabad Unit 6, Hyderabad',
+            // missing consent
+        ]);
+
+        $response->assertSessionHasErrors('consent');
+        $this->assertEquals(0, Order::count());
+    }
+
+    public function test_privacy_and_terms_pages_render_successfully(): void
+    {
+        $privacyResponse = $this->get(route('privacy'));
+        $privacyResponse->assertOk();
+        $privacyResponse->assertSee('Privacy Policy');
+        $privacyResponse->assertSee('Notice to Business Client and Users:');
+
+        $termsResponse = $this->get(route('terms'));
+        $termsResponse->assertOk();
+        $termsResponse->assertSee('Terms of Service');
+        $termsResponse->assertSee('Notice to Business Client and Users:');
     }
 
     public function test_order_submission_validates_phone_format(): void

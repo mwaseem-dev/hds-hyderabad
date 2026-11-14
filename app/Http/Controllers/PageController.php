@@ -47,4 +47,20 @@ class PageController extends Controller
     {
         return view('pages.contact');
     }
+
+    /**
+     * Display the draft Privacy Policy page.
+     */
+    public function privacy(): View
+    {
+        return view('pages.privacy');
+    }
+
+    /**
+     * Display the draft Terms of Service page.
+     */
+    public function terms(): View
+    {
+        return view('pages.terms');
+    }
 }
