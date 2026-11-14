@@ -17,5 +17,7 @@ class SliderAccessibilityTest extends TestCase
         $response->assertSee('aria-roledescription="slide"', false);
         $response->assertSee('prefersReducedMotion', false);
         $response->assertSee('handleKeydown', false);
+        $response->assertSee('togglePlayPause()', false);
+        $response->assertSee(':aria-label="userPaused ? \'Play slide rotation\' : \'Pause slide rotation\'"', false);
     }
 }

@@ -22,6 +22,7 @@
             current: 0,
             total: 4,
             paused: false,
+            userPaused: false,
             prefersReducedMotion: false,
             timer: null,
             touchStartX: 0,
@@ -34,11 +35,11 @@
             },
             startAutoplay() {
                 this.stopAutoplay();
-                if (this.prefersReducedMotion) {
+                if (this.prefersReducedMotion || this.userPaused) {
                     return;
                 }
                 this.timer = setInterval(() => {
-                    if (!this.paused) {
+                    if (!this.paused && !this.userPaused) {
                         this.next();
                     }
                 }, 6000);
@@ -54,6 +55,14 @@
             },
             resume() {
                 this.paused = false;
+            },
+            togglePlayPause() {
+                this.userPaused = !this.userPaused;
+                if (this.userPaused) {
+                    this.stopAutoplay();
+                } else {
+                    this.startAutoplay();
+                }
             },
             next() {
                 this.current = (this.current + 1) % this.total;
@@ -516,6 +525,22 @@
                             class="sm:hidden flex items-center justify-center w-8 h-8 rounded-full bg-white/20 text-white hover:bg-brand-yellow hover:text-slate-900 transition"
                         >
                             ›
+                        </button>
+
+                        <!-- Pause / Play Rotation Button (WCAG 2.2.2 Pause, Stop, Hide) -->
+                        <button
+                            type="button"
+                            @click="togglePlayPause()"
+                            :aria-label="userPaused ? 'Play slide rotation' : 'Pause slide rotation'"
+                            :aria-pressed="userPaused"
+                            class="flex items-center justify-center w-8 h-8 rounded-full bg-white/20 text-white hover:bg-brand-yellow hover:text-slate-900 transition focus:outline-none focus:ring-2 focus:ring-brand-yellow"
+                        >
+                            <svg x-show="!userPaused" class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M6 4h4v16H6V4zm8 0h4v16h-4V4z"/>
+                            </svg>
+                            <svg x-show="userPaused" class="w-3.5 h-3.5 ml-0.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true" style="display: none;">
+                                <path d="M8 5v14l11-7z"/>
+                            </svg>
                         </button>
                     </div>
 
