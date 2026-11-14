@@ -51,8 +51,8 @@ class SeoMetaTest extends TestCase
 
         Setting::updateOrCreate(['key' => 'publish_business_details'], ['value' => '1']);
         Setting::updateOrCreate(['key' => 'site_name'], ['value' => 'HDS Hyderabad']);
-        Setting::updateOrCreate(['key' => 'phone'], ['value' => '+92 300 1234567']);
-        Setting::updateOrCreate(['key' => 'address'], ['value' => 'Hyderabad, Sindh, Pakistan']);
+        Setting::updateOrCreate(['key' => 'phone'], ['value' => '+92 300 1234567']); // placeholder phone
+        Setting::updateOrCreate(['key' => 'address'], ['value' => 'Hyderabad, Sindh, Pakistan']); // placeholder address
         Setting::clearCache();
 
         $response = $this->get(route('home'));
@@ -62,12 +62,12 @@ class SeoMetaTest extends TestCase
         $response->assertDontSee('application/ld+json', false);
     }
 
-    public function test_json_ld_and_og_business_data_output_when_toggle_is_on_and_values_are_real(): void
+    public function test_json_ld_outputs_when_site_name_is_hds_hyderabad_with_real_phone_and_address(): void
     {
         config(['app.url' => 'https://hdshyderabad.com']);
 
         Setting::updateOrCreate(['key' => 'publish_business_details'], ['value' => '1']);
-        Setting::updateOrCreate(['key' => 'site_name'], ['value' => 'Home Delivery Services']);
+        Setting::updateOrCreate(['key' => 'site_name'], ['value' => 'HDS Hyderabad']); // Real business name
         Setting::updateOrCreate(['key' => 'phone'], ['value' => '0333-9876543']);
         Setting::updateOrCreate(['key' => 'address'], ['value' => 'Shop 4, Saddar Bazaar, Hyderabad']);
         Setting::updateOrCreate(['key' => 'price_range'], ['value' => 'Rs. 250 - Rs. 600']);
@@ -76,9 +76,9 @@ class SeoMetaTest extends TestCase
         $response = $this->get(route('home'));
 
         $response->assertOk();
-        $response->assertSee('<meta property="og:site_name" content="Home Delivery Services">', false);
+        $response->assertSee('<meta property="og:site_name" content="HDS Hyderabad">', false);
         $response->assertSee('"@type": "LocalBusiness"', false);
-        $response->assertSee('"name": "Home Delivery Services"', false);
+        $response->assertSee('"name": "HDS Hyderabad"', false);
         $response->assertSee('"url": "https://hdshyderabad.com"', false);
         $response->assertSee('"telephone": "+923339876543"', false);
         $response->assertSee('"streetAddress": "Shop 4, Saddar Bazaar, Hyderabad"', false);
@@ -88,12 +88,45 @@ class SeoMetaTest extends TestCase
         $response->assertDontSee('openingHours', false);
     }
 
+    public function test_phone_normalization_handles_landlines_and_various_prefixes(): void
+    {
+        config(['app.url' => 'https://hdshyderabad.com']);
+
+        Setting::updateOrCreate(['key' => 'publish_business_details'], ['value' => '1']);
+        Setting::updateOrCreate(['key' => 'site_name'], ['value' => 'HDS Hyderabad']);
+        Setting::updateOrCreate(['key' => 'address'], ['value' => 'Auto Bhan Road, Hyderabad']);
+
+        // Landline test with leading 0 (e.g. Hyderabad area code 022 + 7 digits)
+        Setting::updateOrCreate(['key' => 'phone'], ['value' => '022-2781234']);
+        Setting::clearCache();
+
+        $response = $this->get(route('home'));
+        $response->assertOk();
+        $response->assertSee('"telephone": "+92222781234"', false);
+
+        // Mobile with 0092 prefix
+        Setting::updateOrCreate(['key' => 'phone'], ['value' => '0092 312 9876543']);
+        Setting::clearCache();
+
+        $response2 = $this->get(route('home'));
+        $response2->assertOk();
+        $response2->assertSee('"telephone": "+923129876543"', false);
+
+        // Implausible phone number (e.g. 12345) should omit telephone and not publish
+        Setting::updateOrCreate(['key' => 'phone'], ['value' => '12345']);
+        Setting::clearCache();
+
+        $response3 = $this->get(route('home'));
+        $response3->assertOk();
+        $response3->assertDontSee('"@type": "LocalBusiness"', false);
+    }
+
     public function test_price_range_is_omitted_from_json_ld_if_setting_is_empty(): void
     {
         config(['app.url' => 'https://hdshyderabad.com']);
 
         Setting::updateOrCreate(['key' => 'publish_business_details'], ['value' => '1']);
-        Setting::updateOrCreate(['key' => 'site_name'], ['value' => 'Home Delivery Services']);
+        Setting::updateOrCreate(['key' => 'site_name'], ['value' => 'HDS Hyderabad']);
         Setting::updateOrCreate(['key' => 'phone'], ['value' => '0333-9876543']);
         Setting::updateOrCreate(['key' => 'address'], ['value' => 'Shop 4, Saddar Bazaar, Hyderabad']);
         Setting::updateOrCreate(['key' => 'price_range'], ['value' => null]);

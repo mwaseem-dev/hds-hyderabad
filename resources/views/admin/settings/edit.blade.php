@@ -478,7 +478,7 @@
                         <input type="text" name="price_range" id="price_range" value="{{ old('price_range', $settings['price_range'] ?? '') }}"
                                placeholder="e.g. Rs. 200 - Rs. 500"
                                class="w-full px-4 py-3 rounded-xl border border-sky-200 text-slate-900 text-sm focus:border-brand-sky-deep focus:ring-2 focus:ring-brand-sky/25">
-                        <p class="text-[11px] text-gray-400 mt-1">If blank, priceRange will not be included in search engine structured data.</p>
+                        <p class="text-[11px] text-gray-400 mt-1">Only fill in if confirmed by the client.</p>
                         @error('price_range') <p class="text-brand-red text-xs mt-1">{{ $message }}</p> @enderror
                     </div>
 

@@ -13,7 +13,7 @@
         $defaultMetaDescription = 'Doorstep delivery service in Hyderabad for items from local shops, marts, and bakeries.';
         $metaDescription = setting('meta_description', $defaultMetaDescription) ?: $defaultMetaDescription;
 
-        $baseUrl = rtrim((string) config('app.url', 'http://localhost:8000'), '/');
+        $baseUrl = rtrim((string) config('app.url'), '/');
         $canonicalPath = request()->getPathInfo();
         $canonicalUrl = $baseUrl . ($canonicalPath === '/' ? '' : $canonicalPath);
 
@@ -21,33 +21,49 @@
         $rawPhone = (string) setting('phone', config('hds.phone', ''));
         $rawAddress = (string) setting('address', config('hds.address', ''));
 
-        // Identify placeholder strings
+        // Identify placeholder strings (HDS Hyderabad is the real business name, not a placeholder)
         $placeholderPhones = ['923001234567', '+92 300 1234567', '+923001234567', '03001234567', '0300-1234567'];
         $placeholderAddresses = ['hyderabad, sindh, pakistan', 'hyderabad, pakistan', 'hyderabad'];
-        $placeholderNames = ['hds hyderabad', 'laravel'];
-
-        $cleanPhoneDigits = preg_replace('/\D+/', '', $rawPhone);
-        $isPlaceholderPhone = in_array(trim($rawPhone), $placeholderPhones, true)
-            || in_array($cleanPhoneDigits, ['923001234567', '03001234567'], true)
-            || empty($cleanPhoneDigits);
+        $placeholderNames = ['laravel'];
 
         $isPlaceholderAddress = in_array(mb_strtolower(trim($rawAddress)), $placeholderAddresses, true) || empty(trim($rawAddress));
         $isPlaceholderName = in_array(mb_strtolower(trim($siteName)), $placeholderNames, true) || empty(trim($siteName));
 
-        $publishBusinessDetails = setting('publish_business_details', '0') === '1';
-        $canPublishBusinessDetails = $publishBusinessDetails && ! $isPlaceholderPhone && ! $isPlaceholderAddress && ! $isPlaceholderName;
-
-        // International telephone formatting
+        // Plausible phone normalization (+92, 0092, leading 0 for mobile 03xx and landlines 022xxxxxxx)
+        $cleanedPhone = preg_replace('/[\s\-\(\)\.]/', '', trim($rawPhone));
         $formattedTelephone = null;
-        if (! $isPlaceholderPhone) {
-            if (str_starts_with($cleanPhoneDigits, '92')) {
-                $formattedTelephone = '+' . $cleanPhoneDigits;
-            } elseif (str_starts_with($cleanPhoneDigits, '03')) {
-                $formattedTelephone = '+92' . substr($cleanPhoneDigits, 1);
+        $isPlaceholderPhone = false;
+
+        if (empty($cleanedPhone) || in_array(trim($rawPhone), $placeholderPhones, true)) {
+            $isPlaceholderPhone = true;
+        } else {
+            // Strip leading international prefix
+            $standardized = null;
+            if (str_starts_with($cleanedPhone, '+92')) {
+                $standardized = substr($cleanedPhone, 3);
+            } elseif (str_starts_with($cleanedPhone, '0092')) {
+                $standardized = substr($cleanedPhone, 4);
+            } elseif (str_starts_with($cleanedPhone, '92')) {
+                $standardized = substr($cleanedPhone, 2);
+            } elseif (str_starts_with($cleanedPhone, '0')) {
+                $standardized = substr($cleanedPhone, 1);
+            }
+
+            // Plausible Pakistani number length without country code: 9 or 10 digits
+            // Mobile (e.g. 3001234567 = 10 digits), Landline (e.g. 222781234 = 9 digits)
+            if ($standardized !== null && ctype_digit($standardized) && strlen($standardized) >= 9 && strlen($standardized) <= 10) {
+                if ($standardized === '3001234567') {
+                    $isPlaceholderPhone = true;
+                } else {
+                    $formattedTelephone = '+92' . $standardized;
+                }
             } else {
-                $formattedTelephone = '+' . $cleanPhoneDigits;
+                $isPlaceholderPhone = true;
             }
         }
+
+        $publishBusinessDetails = setting('publish_business_details', '0') === '1';
+        $canPublishBusinessDetails = $publishBusinessDetails && ! $isPlaceholderPhone && ! $isPlaceholderAddress && ! $isPlaceholderName;
 
         // Local raster image for og:image and JSON-LD image (1200x630 JPG or PNG)
         $ogImage = null;
