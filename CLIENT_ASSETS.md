@@ -11,6 +11,7 @@ This checklist documents all brand graphics, photos, and digital media assets re
 | **Official Brand Logo** | Admin Panel &rarr; Settings &rarr; Logo | 512 &times; 512 px (or 1024 &times; 1024 px) | 1:1 or horizontal | PNG (transparent background) or SVG | 2 MB | Header, footer, and admin navigation. Vector SVG or transparent PNG preferred. |
 | **Favicon Master** | `public/favicon.ico` & `public/favicon.svg` | 512 &times; 512 px | 1:1 | ICO / SVG / PNG | 500 KB | Browser tab icon and bookmark icon. Replaces temporary monogram placeholder. |
 | **Social Share Banner (Open Graph)** | `public/images/og-banner.jpg` | 1200 &times; 630 px | 1.91:1 | JPG or PNG | 1 MB | Displayed when website links are shared on WhatsApp, Facebook, LinkedIn, Twitter/X. |
+| **Partner Brands / Featured Stores** | Homepage Marquee (TODO) | Vector logos or clean text list | N/A | SVG or text | N/A | TODO: Client to supply confirmed list of approved partner shop/brand names and vector logos. The homepage brands marquee is hidden until real partner data is supplied. |
 
 ---
 
@@ -18,7 +19,7 @@ This checklist documents all brand graphics, photos, and digital media assets re
 
 | Asset Name | Target Location | Recommended Dimensions | Aspect Ratio | Accepted Formats | Max File Size | Purpose & Guidelines |
 |---|---|---|---|---|---|---|
-| **Product Photos** | Admin Panel &rarr; Products | 800 &times; 600 px or 1000 &times; 1000 px | 4:3 or 1:1 | JPG, WebP, PNG | 2 MB | Clear product images on clean, bright, uncluttered backgrounds. |
+| **Product Photos** | Admin Panel &rarr; Products | 800 &times; 800 px (Recommended) | 1:1 (Square) | JPG, WebP, PNG | 2 MB | Clear product images on clean, bright, uncluttered backgrounds. Displayed in square (1:1) aspect ratio frames across all shop and admin cards. |
 | **Category Thumbnails** | Admin Panel &rarr; Categories | 600 &times; 400 px | 3:2 | JPG, WebP, PNG | 2 MB | Visual cards for Groceries, Mobile Accessories, Bakeries, Pharmacies, etc. |
 | **Service Cards / Icons** | Admin Panel &rarr; Services | 400 &times; 400 px | 1:1 | PNG (transparent) or SVG | 1 MB | Service icons for Urgent Courier, Grocery Delivery, Food Pickup, etc. |
 

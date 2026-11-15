@@ -63,7 +63,7 @@
                 Pickup Shop / Store Name & Area <span class="text-hds-red">*</span>
             </label>
             <input type="text" name="pickup_shop" id="pickup_shop" value="{{ old('pickup_shop') }}" required
-                   placeholder="e.g. Imtiaz Super Market (Auto Bhan) OR Bombay Bakery (Saddar)"
+                   placeholder="e.g. Supermarket (Auto Bhan) or Local Bakery (Saddar)"
                    class="w-full px-4 py-3 rounded-xl border-2 border-hds-line bg-hds-bg text-hds-ink placeholder-slate-400 focus:border-hds-red focus:ring-0 focus:outline-none transition text-sm">
             @error('pickup_shop')
                 <p class="text-hds-red text-xs mt-1 font-semibold">{{ $message }}</p>

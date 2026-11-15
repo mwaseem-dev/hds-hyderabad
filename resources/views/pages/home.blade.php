@@ -248,7 +248,7 @@
                             Carefully Handled With Care
                         </h3>
                         <p class="text-xs text-hds-muted max-w-xs">
-                            Cakes, bouquets, sweets from Bombay Bakery, and customized gift wraps delivered right on time.
+                            Cakes, bouquets, sweets from your chosen bakery, and customized gift wraps delivered right on time.
                         </p>
                     </div>
                 </div>
@@ -414,78 +414,54 @@
     </section>
 
     <!-- SECTION 4: SHOP BY CATEGORY TILES (#shop) -->
-    <section id="shop" class="py-12 sm:py-16 bg-white border-y border-hds-line">
-        <div class="max-w-[1180px] mx-auto px-4 sm:px-6">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-                <div>
-                    <h2 class="font-heading font-extrabold text-2xl sm:text-4xl text-hds-ink mb-1.5">
-                        Shop by category
-                    </h2>
-                    <p class="text-sm text-hds-muted max-w-xl">
-                        Added and updated by the admin, so customers always see what is available.
-                    </p>
+    @if ($categories->isNotEmpty())
+        <section id="shop" class="py-12 sm:py-16 bg-white border-y border-hds-line">
+            <div class="max-w-[1180px] mx-auto px-4 sm:px-6">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+                    <div>
+                        <h2 class="font-heading font-extrabold text-2xl sm:text-4xl text-hds-ink mb-1.5">
+                            Shop by category
+                        </h2>
+                        <p class="text-sm text-hds-muted max-w-xl">
+                            Browse active categories available for order.
+                        </p>
+                    </div>
+                    <div>
+                        <a href="{{ route('shop.index') }}" class="inline-flex items-center gap-1.5 font-bold text-sm text-hds-navy hover:text-hds-red transition">
+                            <span>View complete shop catalog</span>
+                            <span>&rarr;</span>
+                        </a>
+                    </div>
                 </div>
-                <div>
-                    <a href="{{ route('shop.index') }}" class="inline-flex items-center gap-1.5 font-bold text-sm text-hds-navy hover:text-hds-red transition">
-                        <span>View complete shop catalog</span>
-                        <span>&rarr;</span>
-                    </a>
-                </div>
-            </div>
 
-            <!-- Colorful Category Grid (Pastel tiles per approved reference) -->
-            <div class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-                @php
-                    $pastelColors = ['bg-[#cfeefc]', 'bg-[#ffe9a8]', 'bg-[#d4f5dc]', 'bg-[#ffd9e2]'];
-                @endphp
-                @forelse ($categories as $index => $category)
-                    <a href="{{ route('shop.category', $category) }}" class="{{ $pastelColors[$index % count($pastelColors)] }} rounded-[22px] p-6 text-center text-hds-ink transition-transform duration-200 hover:-translate-y-2 hover:-rotate-1 block shadow-xs group">
-                        <span class="w-14 h-14 rounded-2xl bg-white/70 mx-auto mb-3 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
-                            @if ($category->slug === 'mobiles' || str_contains(strtolower($category->name), 'mobile'))
-                                📱
-                            @elseif ($category->slug === 'accessories' || str_contains(strtolower($category->name), 'access'))
-                                🔌
-                            @elseif ($category->slug === 'grocery' || str_contains(strtolower($category->name), 'groc'))
-                                🛍️
-                            @elseif ($category->slug === 'cakes' || str_contains(strtolower($category->name), 'cake') || str_contains(strtolower($category->name), 'gift'))
-                                🎂
-                            @else
-                                📦
-                            @endif
-                        </span>
-                        <h3 class="font-heading font-extrabold text-lg text-hds-ink leading-tight">
-                            {{ $category->name }}
-                        </h3>
-                        <small class="block font-sans font-bold text-xs text-hds-muted mt-1">
-                            View products
-                        </small>
-                    </a>
-                @empty
-                    <!-- Fallback reference tiles if database has no active categories yet -->
-                    <a href="{{ route('shop.index') }}" class="bg-[#cfeefc] rounded-[22px] p-6 text-center text-hds-ink hover:-translate-y-2 transition block">
-                        <span class="text-3xl block mb-2">📱</span>
-                        <h3 class="font-heading font-extrabold text-lg">Mobiles</h3>
-                        <small class="block font-bold text-xs text-hds-muted mt-1">View products</small>
-                    </a>
-                    <a href="{{ route('shop.index') }}" class="bg-[#ffe9a8] rounded-[22px] p-6 text-center text-hds-ink hover:-translate-y-2 transition block">
-                        <span class="text-3xl block mb-2">🔌</span>
-                        <h3 class="font-heading font-extrabold text-lg">Accessories</h3>
-                        <small class="block font-bold text-xs text-hds-muted mt-1">View products</small>
-                    </a>
-                    <a href="{{ route('shop.index') }}" class="bg-[#d4f5dc] rounded-[22px] p-6 text-center text-hds-ink hover:-translate-y-2 transition block">
-                        <span class="text-3xl block mb-2">🛍️</span>
-                        <h3 class="font-heading font-extrabold text-lg">Grocery</h3>
-                        <small class="block font-bold text-xs text-hds-muted mt-1">View products</small>
-                    </a>
-                    <a href="{{ route('shop.index') }}" class="bg-[#ffd9e2] rounded-[22px] p-6 text-center text-hds-ink hover:-translate-y-2 transition block">
-                        <span class="text-3xl block mb-2">🎂</span>
-                        <h3 class="font-heading font-extrabold text-lg">Cakes & Gifts</h3>
-                        <small class="block font-bold text-xs text-hds-muted mt-1">View products</small>
-                    </a>
-                @endforelse
+                <!-- Category Grid with real database categories -->
+                <div class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+                    @php
+                        $pastelColors = ['bg-[#cfeefc]', 'bg-[#ffe9a8]', 'bg-[#d4f5dc]', 'bg-[#ffd9e2]'];
+                    @endphp
+                    @foreach ($categories as $index => $category)
+                        <a href="{{ route('shop.category', $category) }}" class="{{ $pastelColors[$index % count($pastelColors)] }} rounded-[22px] p-6 text-center text-hds-ink transition-transform duration-200 hover:-translate-y-2 hover:-rotate-1 block shadow-xs group">
+                            <div class="w-16 h-16 rounded-2xl bg-white/80 mx-auto mb-3 flex items-center justify-center overflow-hidden group-hover:scale-105 transition-transform">
+                                @if ($category->imageUrl())
+                                    <img src="{{ $category->imageUrl() }}" alt="{{ $category->name }}" class="w-full h-full object-cover">
+                                @else
+                                    <svg class="w-8 h-8 text-hds-navy/70" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+                                    </svg>
+                                @endif
+                            </div>
+                            <h3 class="font-heading font-extrabold text-lg text-hds-ink leading-tight">
+                                {{ $category->name }}
+                            </h3>
+                            <small class="block font-sans font-bold text-xs text-hds-muted mt-1">
+                                View products
+                            </small>
+                        </a>
+                    @endforeach
+                </div>
             </div>
-        </div>
-    </section>
+        </section>
+    @endif
 
     <!-- SECTION 5: SURPRISE GIFT DELIVERY BAND (#gifts) -->
     <section id="gifts" class="py-14 sm:py-18">
@@ -515,7 +491,7 @@
                     <div class="bg-white/80 backdrop-blur-xs rounded-2xl p-6 text-center border border-pink-200/60 shadow-xs flex flex-col items-center justify-center">
                         <span class="text-4xl mb-2">🎂</span>
                         <h3 class="font-heading font-bold text-base text-hds-ink">Bakeries</h3>
-                        <p class="text-xs text-hds-muted mt-1">Bombay Bakery cakes & sweets</p>
+                        <p class="text-xs text-hds-muted mt-1">Cakes & sweets from your chosen bakery</p>
                     </div>
                 </div>
             </div>
@@ -523,39 +499,7 @@
     </section>
 
     <!-- SECTION 6: SHOPS AND BRANDS WE BUY FROM (#brands) -->
-    <section id="brands" class="py-12 bg-white border-y border-hds-line overflow-hidden">
-        <div class="max-w-[1180px] mx-auto px-4 sm:px-6 mb-6">
-            <h2 class="font-heading font-extrabold text-2xl sm:text-3xl text-hds-ink mb-1.5">
-                Shops and brands we buy from for you
-            </h2>
-            <p class="text-sm text-hds-muted max-w-xl">
-                Ask for any shop or brand in Hyderabad. A few popular local stores our riders visit daily:
-            </p>
-        </div>
-
-        <!-- Continuous Marquee with Real Hyderabad Brands / Shops -->
-        <div class="overflow-hidden mask-[linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)] select-none">
-            <div class="animate-hds-marquee py-2">
-                <span class="bg-white border-2 border-hds-line rounded-full px-6 py-2.5 font-heading font-bold text-sm text-hds-muted whitespace-nowrap shadow-xs">Bombay Bakery</span>
-                <span class="bg-white border-2 border-hds-line rounded-full px-6 py-2.5 font-heading font-bold text-sm text-hds-muted whitespace-nowrap shadow-xs">Imtiaz Super Market</span>
-                <span class="bg-white border-2 border-hds-line rounded-full px-6 py-2.5 font-heading font-bold text-sm text-hds-muted whitespace-nowrap shadow-xs">Chhotu Chaiwala</span>
-                <span class="bg-white border-2 border-hds-line rounded-full px-6 py-2.5 font-heading font-bold text-sm text-hds-muted whitespace-nowrap shadow-xs">Dilpasand Sweets</span>
-                <span class="bg-white border-2 border-hds-line rounded-full px-6 py-2.5 font-heading font-bold text-sm text-hds-muted whitespace-nowrap shadow-xs">United Bakers</span>
-                <span class="bg-white border-2 border-hds-line rounded-full px-6 py-2.5 font-heading font-bold text-sm text-hds-muted whitespace-nowrap shadow-xs">Cafe George</span>
-                <span class="bg-white border-2 border-hds-line rounded-full px-6 py-2.5 font-heading font-bold text-sm text-hds-muted whitespace-nowrap shadow-xs">Latifabad Super Store</span>
-                <span class="bg-white border-2 border-hds-line rounded-full px-6 py-2.5 font-heading font-bold text-sm text-hds-muted whitespace-nowrap shadow-xs">Saddar Electronic Market</span>
-                <!-- Duplicate set for seamless continuous marquee loop -->
-                <span class="bg-white border-2 border-hds-line rounded-full px-6 py-2.5 font-heading font-bold text-sm text-hds-muted whitespace-nowrap shadow-xs">Bombay Bakery</span>
-                <span class="bg-white border-2 border-hds-line rounded-full px-6 py-2.5 font-heading font-bold text-sm text-hds-muted whitespace-nowrap shadow-xs">Imtiaz Super Market</span>
-                <span class="bg-white border-2 border-hds-line rounded-full px-6 py-2.5 font-heading font-bold text-sm text-hds-muted whitespace-nowrap shadow-xs">Chhotu Chaiwala</span>
-                <span class="bg-white border-2 border-hds-line rounded-full px-6 py-2.5 font-heading font-bold text-sm text-hds-muted whitespace-nowrap shadow-xs">Dilpasand Sweets</span>
-                <span class="bg-white border-2 border-hds-line rounded-full px-6 py-2.5 font-heading font-bold text-sm text-hds-muted whitespace-nowrap shadow-xs">United Bakers</span>
-                <span class="bg-white border-2 border-hds-line rounded-full px-6 py-2.5 font-heading font-bold text-sm text-hds-muted whitespace-nowrap shadow-xs">Cafe George</span>
-                <span class="bg-white border-2 border-hds-line rounded-full px-6 py-2.5 font-heading font-bold text-sm text-hds-muted whitespace-nowrap shadow-xs">Latifabad Super Store</span>
-                <span class="bg-white border-2 border-hds-line rounded-full px-6 py-2.5 font-heading font-bold text-sm text-hds-muted whitespace-nowrap shadow-xs">Saddar Electronic Market</span>
-            </div>
-        </div>
-    </section>
+    {{-- TODO: Render partner brands marquee once client supplies confirmed partner names in an approved setting/source. See CLIENT_ASSETS.md --}}
 
     <!-- SECTION 7: HOW IT WORKS (#how) -->
     <section id="how" class="py-16 sm:py-20">
@@ -580,37 +524,18 @@
     </section>
 
     <!-- SECTION 8: TRUST BAND (.trust) -->
-    <section class="py-8">
-        <div class="max-w-[1180px] mx-auto px-4 sm:px-6">
-            <div class="bg-hds-navy text-white rounded-[32px] p-8 sm:p-12 grid grid-cols-1 md:grid-cols-3 gap-8 text-center shadow-md">
-                <div>
-                    <b class="block font-heading font-extrabold text-3xl sm:text-4xl text-hds-sun mb-1">
-                        4.4K+
+    @if (setting('show_completed_orders_stat', '0') === '1' && $completedDeliveriesCount > 0)
+        <section class="py-8">
+            <div class="max-w-[1180px] mx-auto px-4 sm:px-6">
+                <div class="bg-hds-navy text-white rounded-[32px] p-8 sm:p-12 text-center shadow-md">
+                    <b class="block font-heading font-extrabold text-4xl sm:text-5xl text-hds-sun mb-2">
+                        {{ number_format($completedDeliveriesCount) }}+
                     </b>
-                    <span class="text-sm text-slate-200">Followers on our Facebook page</span>
-                </div>
-                <div>
-                    <b class="block font-heading font-extrabold text-3xl sm:text-4xl text-hds-sun mb-1">
-                        4
-                    </b>
-                    <span class="text-sm text-slate-200">Cities & towns served: Hyderabad, Kotri, Jamshoro, Tando Jam</span>
-                </div>
-                <div>
-                    @if (setting('show_completed_orders_stat', '0') === '1' && $completedDeliveriesCount > 0)
-                        <b class="block font-heading font-extrabold text-3xl sm:text-4xl text-hds-sun mb-1">
-                            {{ $completedDeliveriesCount }}+
-                        </b>
-                        <span class="text-sm text-slate-200">deliveries completed</span>
-                    @else
-                        <b class="block font-heading font-extrabold text-3xl sm:text-4xl text-hds-sun mb-1">
-                            Daily
-                        </b>
-                        <span class="text-sm text-slate-200">On-demand orders by WhatsApp</span>
-                    @endif
+                    <span class="text-base sm:text-lg text-slate-200 font-semibold">Deliveries completed across Hyderabad</span>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
+    @endif
 
     <!-- SECTION 9: ACTIVE SERVICES LIST -->
     @if ($services->isNotEmpty())
