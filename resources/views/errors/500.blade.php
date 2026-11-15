@@ -6,11 +6,10 @@
 @section('message', 'Our system encountered an unexpected issue while processing your request. Our technical team has been notified.')
 
 @section('actions')
-    <a href="{{ url('/') }}" class="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3 rounded-xl bg-brand-yellow hover:bg-brand-yellow-hover text-slate-900 font-heading font-extrabold text-sm shadow-sm transition">
+    <a href="{{ url('/') }}" class="hds-btn hds-btn-sun w-full sm:w-auto">
         Return to Home
     </a>
-    <button type="button" onclick="window.location.reload();" class="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3 rounded-xl bg-brand-sky-tint hover:bg-sky-200 text-brand-sky-deep font-heading font-extrabold text-sm transition cursor-pointer">
+    <button type="button" onclick="window.location.reload();" class="hds-btn hds-btn-white w-full sm:w-auto cursor-pointer">
         Try Again
     </button>
 @endsection
-

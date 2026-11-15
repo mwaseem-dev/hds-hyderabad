@@ -5,19 +5,17 @@
 
 <!-- Admin Left Sidebar -->
 <aside :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'"
-       class="fixed inset-y-0 left-0 z-50 w-64 shrink-0 flex flex-col bg-gradient-to-b from-brand-sky-deep via-sky-700 to-sky-800 text-white border-r-4 border-brand-yellow shadow-xl transition-transform duration-200 ease-out lg:sticky lg:top-0 lg:h-screen lg:shadow-md">
+       class="fixed inset-y-0 left-0 z-50 w-64 shrink-0 flex flex-col bg-hds-navy text-white border-r-2 border-hds-line shadow-xl transition-transform duration-200 ease-out lg:sticky lg:top-0 lg:h-screen lg:shadow-md">
 
     <!-- Brand Header -->
     <div class="flex items-center justify-between px-5 h-16 border-b border-white/15 shrink-0">
-        <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-3 group">
-            <div class="w-9 h-9 bg-brand-yellow text-slate-900 rounded-xl flex items-center justify-center font-heading font-extrabold text-sm shadow-sm ring-2 ring-white/40 group-hover:scale-105 transition-transform">
-                HDS
-            </div>
+        <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-2.5 group select-none">
+            <span class="font-heading font-extrabold text-2xl italic text-hds-red tracking-tight leading-none group-hover:scale-105 transition-transform duration-150">HDSH</span>
             <div>
-                <span class="font-heading font-extrabold text-white text-base tracking-tight block leading-none">
+                <span class="font-heading font-extrabold text-white text-sm tracking-tight block leading-tight">
                     Admin Desk
                 </span>
-                <span class="text-[10px] font-bold uppercase tracking-widest text-sky-200 block mt-1">
+                <span class="text-[9px] font-bold uppercase tracking-widest text-slate-300 block">
                     Hyderabad Delivery
                 </span>
             </div>
@@ -26,7 +24,7 @@
         <button type="button"
                 @click="sidebarOpen = false"
                 aria-label="Close navigation sidebar"
-                class="lg:hidden p-1.5 rounded-lg text-sky-100 hover:text-white hover:bg-white/15 transition">
+                class="lg:hidden p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/15 transition">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
             </svg>
@@ -83,7 +81,7 @@
         @endphp
 
         <div class="px-2.5 pb-1.5">
-            <span class="text-[10px] font-heading font-extrabold uppercase tracking-widest text-sky-200/80">
+            <span class="text-[10px] font-heading font-extrabold uppercase tracking-widest text-slate-300/80">
                 Operations Menu
             </span>
         </div>
@@ -91,8 +89,8 @@
         @foreach ($navItems as $item)
             <a href="{{ route($item['route']) }}"
                @click="sidebarOpen = false"
-               class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-heading font-bold transition {{ $item['active'] ? 'bg-brand-yellow text-slate-900 font-extrabold shadow-sm' : 'text-sky-100 hover:bg-white/10 hover:text-white' }}">
-                <svg class="w-5 h-5 shrink-0 {{ $item['active'] ? 'text-slate-900' : 'text-sky-200' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+               class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-heading font-bold transition {{ $item['active'] ? 'bg-hds-sun text-hds-navy font-extrabold shadow-sm' : 'text-slate-200 hover:bg-white/10 hover:text-white' }}">
+                <svg class="w-5 h-5 shrink-0 {{ $item['active'] ? 'text-hds-navy' : 'text-slate-300' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     {!! $item['icon'] !!}
                 </svg>
                 <span>{{ $item['label'] }}</span>
@@ -101,9 +99,9 @@
     </nav>
 
     <!-- Bottom Utilities & Account -->
-    <div class="mt-auto p-4 border-t border-white/15 space-y-3 bg-sky-900/35 shrink-0">
+    <div class="mt-auto p-4 border-t border-white/15 space-y-3 bg-black/20 shrink-0">
         <a href="{{ route('home') }}" target="_blank"
-           class="w-full inline-flex items-center justify-center gap-2 text-xs font-heading font-extrabold text-slate-900 bg-brand-yellow hover:bg-brand-yellow-hover px-3.5 py-2.5 rounded-xl shadow-xs transition">
+           class="w-full inline-flex items-center justify-center gap-2 text-xs font-heading font-extrabold text-hds-navy bg-hds-sun hover:bg-[#e8a900] px-3.5 py-2.5 rounded-xl shadow-xs transition">
             <span>🌐 View Public Site</span>
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
@@ -114,14 +112,14 @@
             <div class="text-xs font-heading font-extrabold text-white truncate">
                 {{ Auth::user()->name }}
             </div>
-            <div class="text-[11px] text-sky-200 truncate">
+            <div class="text-[11px] text-slate-300 truncate">
                 {{ Auth::user()->email }}
             </div>
 
             <form method="POST" action="{{ route('logout') }}" class="mt-2.5">
                 @csrf
                 <button type="submit"
-                        class="w-full flex items-center justify-center gap-2 px-3 py-1.5 rounded-lg text-xs font-heading font-extrabold text-white bg-brand-red/85 hover:bg-brand-red transition">
+                        class="w-full flex items-center justify-center gap-2 px-3 py-1.5 rounded-lg text-xs font-heading font-extrabold text-white bg-hds-red/90 hover:bg-hds-red transition">
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
                     </svg>
