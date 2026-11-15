@@ -5,7 +5,7 @@
 
 <!-- Admin Left Sidebar -->
 <aside :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'"
-       class="fixed inset-y-0 left-0 z-50 w-64 shrink-0 flex flex-col bg-hds-navy text-white border-r-2 border-hds-line shadow-xl transition-transform duration-200 ease-out lg:sticky lg:top-0 lg:h-screen lg:shadow-md">
+       class="fixed inset-y-0 left-0 z-50 w-64 shrink-0 flex flex-col bg-hds-navy text-white border-r-2 border-hds-line shadow-xl transition-transform duration-200 ease-out lg:shadow-md">
 
     <!-- Brand Header -->
     <div class="flex items-center justify-between px-5 h-16 border-b border-white/15 shrink-0">

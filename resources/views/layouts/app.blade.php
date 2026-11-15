@@ -24,7 +24,7 @@
             @include('layouts.navigation')
 
             <!-- Main Content Column -->
-            <div class="flex-1 min-w-0 flex flex-col">
+            <div class="flex-1 min-w-0 flex flex-col lg:pl-64">
                 <!-- Mobile Top Bar -->
                 <div class="lg:hidden sticky top-0 z-30 flex items-center justify-between px-4 h-14 bg-hds-navy text-white border-b border-hds-navy shadow-xs">
                     <div class="flex items-center gap-3">
