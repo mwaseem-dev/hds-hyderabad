@@ -486,16 +486,20 @@
                     </a>
                 </div>
 
-                <div class="grid grid-cols-2 gap-4">
-                    <div class="bg-white/80 backdrop-blur-xs rounded-2xl p-6 text-center border border-pink-200/60 shadow-xs flex flex-col items-center justify-center">
-                        <span class="text-4xl mb-2">💐</span>
-                        <h3 class="font-heading font-bold text-base text-hds-ink">Fresh Bouquets</h3>
-                        <p class="text-xs text-hds-muted mt-1">Local flower arrangements</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="bg-white/90 backdrop-blur-xs rounded-2xl p-3.5 border border-pink-200/70 shadow-sm flex flex-col items-center text-center group hover:shadow-md transition">
+                        <img src="{{ asset('images/gift-bouquets.jpg') }}"
+                             alt="Fresh floral bouquets in Hyderabad"
+                             class="w-full h-36 sm:h-40 object-cover rounded-xl mb-3 shadow-xs">
+                        <h3 class="font-heading font-extrabold text-base text-hds-ink">Fresh Bouquets</h3>
+                        <p class="text-xs text-hds-muted mt-0.5">Local flower arrangements</p>
                     </div>
-                    <div class="bg-white/80 backdrop-blur-xs rounded-2xl p-6 text-center border border-pink-200/60 shadow-xs flex flex-col items-center justify-center">
-                        <span class="text-4xl mb-2">🎂</span>
-                        <h3 class="font-heading font-bold text-base text-hds-ink">Bakeries</h3>
-                        <p class="text-xs text-hds-muted mt-1">Cakes & sweets from your chosen bakery</p>
+                    <div class="bg-white/90 backdrop-blur-xs rounded-2xl p-3.5 border border-pink-200/70 shadow-sm flex flex-col items-center text-center group hover:shadow-md transition">
+                        <img src="{{ asset('images/gift-bakery-cakes.jpg') }}"
+                             alt="Cakes and sweets from chosen bakeries"
+                             class="w-full h-36 sm:h-40 object-cover rounded-xl mb-3 shadow-xs">
+                        <h3 class="font-heading font-extrabold text-base text-hds-ink">Bakeries</h3>
+                        <p class="text-xs text-hds-muted mt-0.5">Cakes &amp; sweets from your chosen bakery</p>
                     </div>
                 </div>
             </div>
