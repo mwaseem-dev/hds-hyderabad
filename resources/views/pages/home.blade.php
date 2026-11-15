@@ -240,16 +240,18 @@
 
                 <!-- Gift Hamper Graphic Scene -->
                 <div class="w-full max-w-[480px] mx-auto block py-6 animate-hds-float" aria-hidden="true">
-                    <div class="bg-gradient-to-br from-[#ffe3ea] to-[#fff3d6] rounded-3xl p-8 border-2 border-white shadow-xl flex flex-col items-center justify-center text-center">
-                        <div class="w-20 h-20 rounded-2xl bg-white shadow-sm flex items-center justify-center text-4xl mb-4">
-                            🎁
+                    <div class="relative bg-white/90 backdrop-blur-xs rounded-3xl p-3 border-2 border-white shadow-xl overflow-hidden group">
+                        <img src="{{ asset('images/banner-surprise-gifts.jpg') }}"
+                             alt="Surprise gift delivery hamper in Hyderabad"
+                             class="w-full h-56 sm:h-64 object-cover rounded-2xl shadow-inner">
+                        <div class="p-3 text-center">
+                            <h3 class="font-heading font-extrabold text-lg text-hds-ink">
+                                Carefully Handled With Care
+                            </h3>
+                            <p class="text-xs text-hds-muted mt-0.5">
+                                Cakes, bouquets, sweets from your chosen bakery, and customized gift wraps delivered right on time.
+                            </p>
                         </div>
-                        <h3 class="font-heading font-extrabold text-xl text-hds-ink mb-1">
-                            Carefully Handled With Care
-                        </h3>
-                        <p class="text-xs text-hds-muted max-w-xs">
-                            Cakes, bouquets, sweets from your chosen bakery, and customized gift wraps delivered right on time.
-                        </p>
                     </div>
                 </div>
             </div>
@@ -280,16 +282,18 @@
 
                 <!-- Gadget Scene -->
                 <div class="w-full max-w-[480px] mx-auto block py-6 animate-hds-float" aria-hidden="true">
-                    <div class="bg-gradient-to-br from-hds-sky2 to-white rounded-3xl p-8 border-2 border-white shadow-xl flex flex-col items-center justify-center text-center">
-                        <div class="w-20 h-20 rounded-2xl bg-white shadow-sm flex items-center justify-center text-4xl mb-4">
-                            📱
+                    <div class="relative bg-white/90 backdrop-blur-xs rounded-3xl p-3 border-2 border-white shadow-xl overflow-hidden group">
+                        <img src="{{ asset('images/banner-gadgets.jpg') }}"
+                             alt="Phones and gadgets delivery in Hyderabad"
+                             class="w-full h-56 sm:h-64 object-cover rounded-2xl shadow-inner">
+                        <div class="p-3 text-center">
+                            <h3 class="font-heading font-extrabold text-lg text-hds-ink">
+                                Genuine Gadgets &amp; Accessories
+                            </h3>
+                            <p class="text-xs text-hds-muted mt-0.5">
+                                Chargers, earbuds, powerbanks, and smartphones with original shop receipts.
+                            </p>
                         </div>
-                        <h3 class="font-heading font-extrabold text-xl text-hds-ink mb-1">
-                            Genuine Gadgets & Accessories
-                        </h3>
-                        <p class="text-xs text-hds-muted max-w-xs">
-                            Chargers, earbuds, powerbanks, and smartphones with original shop receipts.
-                        </p>
                     </div>
                 </div>
             </div>
