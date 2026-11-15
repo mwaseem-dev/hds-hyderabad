@@ -445,7 +445,7 @@
                     @endphp
                     @foreach ($categories as $index => $category)
                         <a href="{{ route('shop.category', $category) }}" class="{{ $pastelColors[$index % count($pastelColors)] }} rounded-[22px] p-6 text-center text-hds-ink transition-transform duration-200 hover:-translate-y-2 hover:-rotate-1 block shadow-xs group">
-                            <div class="w-16 h-16 rounded-2xl bg-white/80 mx-auto mb-3 flex items-center justify-center overflow-hidden group-hover:scale-105 transition-transform">
+                            <div class="w-20 h-20 rounded-2xl bg-white mx-auto mb-3 flex items-center justify-center overflow-hidden shadow-xs group-hover:scale-105 transition-transform">
                                 @if ($category->imageUrl())
                                     <img src="{{ $category->imageUrl() }}" alt="{{ $category->name }}" class="w-full h-full object-cover">
                                 @else

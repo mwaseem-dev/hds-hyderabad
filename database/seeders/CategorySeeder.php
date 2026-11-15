@@ -16,18 +16,21 @@ class CategorySeeder extends Seeder
             [
                 'name' => 'Mobiles',
                 'slug' => 'mobiles',
+                'image' => 'categories/category-mobiles.jpg',
                 'sort_order' => 1,
                 'is_active' => true,
             ],
             [
                 'name' => 'Mobile Accessories',
                 'slug' => 'mobile-accessories',
+                'image' => 'categories/category-mobile-accessories.jpg',
                 'sort_order' => 2,
                 'is_active' => true,
             ],
             [
                 'name' => 'Grocery & Essentials',
                 'slug' => 'grocery-essentials',
+                'image' => 'categories/category-grocery-essentials.jpg',
                 'sort_order' => 3,
                 'is_active' => true,
             ],
