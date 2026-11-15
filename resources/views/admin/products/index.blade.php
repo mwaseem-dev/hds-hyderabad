@@ -100,9 +100,9 @@
                                         <td class="px-6 py-4">
                                             <div class="flex items-center gap-3">
                                                 @if ($product->imageUrl())
-                                                    <img src="{{ $product->imageUrl() }}" alt="{{ $product->name }}" class="w-12 h-12 rounded-lg object-cover border-2 border-sky-100 shrink-0">
+                                                    <img src="{{ $product->imageUrl() }}" alt="{{ $product->name }}" class="w-12 h-12 aspect-square rounded-lg object-cover border-2 border-sky-100 shrink-0">
                                                 @else
-                                                    <div class="w-12 h-12 rounded-lg bg-brand-sky-light border border-sky-100 flex items-center justify-center text-brand-sky-deep text-lg shrink-0">
+                                                    <div class="w-12 h-12 aspect-square rounded-lg bg-brand-sky-light border border-sky-100 flex items-center justify-center text-brand-sky-deep text-lg shrink-0">
                                                         📦
                                                     </div>
                                                 @endif

@@ -2,14 +2,14 @@
 
 <div class="bg-white rounded-[20px] border-2 border-hds-line hover:border-hds-sky shadow-[0_4px_16px_rgba(15,42,71,0.06)] hover:shadow-[0_12px_28px_rgba(15,42,71,0.12)] transition-all duration-200 flex flex-col justify-between group overflow-hidden hover:-translate-y-1.5">
     <div>
-        <!-- Product Thumbnail Image -->
-        <a href="{{ route('shop.show', $product) }}" class="block relative aspect-4/3 bg-hds-sky2 overflow-hidden border-b border-hds-line">
+        <!-- Product Thumbnail Image in Square Frame (1:1) -->
+        <a href="{{ route('shop.show', $product) }}" class="block relative aspect-square bg-hds-sky2 overflow-hidden border-b border-hds-line">
             @if ($product->imageUrl())
                 <img src="{{ $product->imageUrl() }}" alt="{{ $product->name }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200" loading="lazy">
             @else
-                <!-- Friendly Branded Placeholder -->
+                <!-- Friendly Branded Square Placeholder -->
                 <div class="w-full h-full flex flex-col items-center justify-center p-6 bg-gradient-to-br from-hds-sky2 to-hds-bg text-hds-ink">
-                    <div class="w-14 h-14 rounded-2xl bg-white shadow-xs border border-hds-line flex items-center justify-center text-2xl mb-2 group-hover:scale-110 transition-transform">
+                    <div class="w-16 h-16 rounded-2xl bg-white shadow-xs border border-hds-line flex items-center justify-center text-3xl mb-2 group-hover:scale-110 transition-transform">
                         📦
                     </div>
                     <span class="text-[11px] font-bold uppercase tracking-wider text-hds-muted">

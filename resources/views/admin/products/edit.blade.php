@@ -100,18 +100,26 @@
                         <label class="block font-heading font-extrabold text-xs uppercase tracking-wider text-brand-sky-deep mb-1.5">
                             Product Image
                         </label>
-                        @if ($product->imageUrl())
-                            <div class="mb-3 flex items-center gap-3 p-3 bg-brand-sky-light/50 rounded-xl border border-sky-100">
-                                <img src="{{ $product->imageUrl() }}" alt="{{ $product->name }}" class="w-16 h-16 rounded-lg object-cover border border-sky-100">
+                        <div class="mb-3 flex items-center gap-3 p-3 bg-brand-sky-light/50 rounded-xl border border-sky-100">
+                            @if ($product->imageUrl())
+                                <img src="{{ $product->imageUrl() }}" alt="{{ $product->name }}" class="w-16 h-16 aspect-square rounded-lg object-cover border border-sky-100 shrink-0">
                                 <div class="text-xs text-slate-500">
                                     <span class="font-bold text-slate-900 block">Current file uploaded</span>
                                     <span>Upload a new image below to replace it.</span>
                                 </div>
-                            </div>
-                        @endif
+                            @else
+                                <div class="w-16 h-16 aspect-square rounded-lg bg-brand-sky-light border border-sky-200 flex items-center justify-center text-brand-sky-deep text-2xl shrink-0">
+                                    📦
+                                </div>
+                                <div class="text-xs text-slate-500">
+                                    <span class="font-bold text-slate-900 block">No image uploaded</span>
+                                    <span>Upload a square image (800&times;800 px recommended) below.</span>
+                                </div>
+                            @endif
+                        </div>
                         <input type="file" name="image" id="image" accept="image/jpeg,image/png,image/webp"
                                class="w-full px-3 py-2 rounded-xl border border-sky-200 text-slate-900 text-sm file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-heading file:font-extrabold file:bg-brand-sky-tint file:text-brand-sky-deep hover:file:bg-sky-200">
-                        <span class="text-[11px] text-slate-400 mt-1 block">Allowed formats: JPG, PNG, WEBP (Max 2 MB).</span>
+                        <span class="text-[11px] text-slate-400 mt-1 block">Allowed formats: JPG, PNG, WEBP (Max 2 MB). Recommended: Square 800&times;800 px.</span>
                         @error('image')
                             <p class="text-brand-red text-xs font-bold mt-1">{{ $message }}</p>
                         @enderror
