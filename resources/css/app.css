@@ -1,8 +1,179 @@
-@import url('https://fonts.bunny.net/css?family=archivo:400,600,700,800|mulish:400,500,600,700&display=swap');
+@import url('https://fonts.bunny.net/css?family=baloo-2:600,700,800|nunito:400,600,700,800&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer components {
+    /* Reference Button System with accessible 3D tactile elevation */
+    .hds-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        font-family: 'Nunito', system-ui, sans-serif;
+        font-weight: 700;
+        font-size: 1rem;
+        padding: 0.875rem 1.625rem;
+        border-radius: 9999px;
+        border: none;
+        cursor: pointer;
+        text-decoration: none;
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .hds-btn:hover {
+        transform: translateY(-2px);
+    }
+
+    .hds-btn:active {
+        transform: translateY(1px);
+    }
+
+    /* Sunny Yellow Button: Navy text on yellow (WCAG AA 8.5:1 contrast) */
+    .hds-btn-sun {
+        background-color: #ffc21a;
+        color: #0f2a47;
+        box-shadow: 0 5px 0 #d99f00;
+    }
+
+    .hds-btn-sun:hover {
+        background-color: #e6ac0e;
+        box-shadow: 0 4px 0 #c28e00;
+    }
+
+    /* WhatsApp Button: White text on #14773d forest green (WCAG AA 5.5:1 contrast) */
+    .hds-btn-wa {
+        background-color: #14773d;
+        color: #ffffff;
+        box-shadow: 0 5px 0 #0e522a;
+    }
+
+    .hds-btn-wa:hover {
+        background-color: #105e30;
+        box-shadow: 0 4px 0 #0a3d1f;
+    }
+
+    /* Crisp White Outline Button */
+    .hds-btn-white {
+        background-color: #ffffff;
+        color: #0f2a47;
+        box-shadow: 0 5px 0 #b9d6e8;
+    }
+
+    .hds-btn-white:hover {
+        box-shadow: 0 4px 0 #9ec2d8;
+    }
+
+    /* Floating WhatsApp Action Button (FAB) */
+    .hds-fab {
+        position: fixed;
+        right: 1.25rem;
+        bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
+        z-index: 40;
+        background-color: #14773d;
+        color: #ffffff;
+        font-family: 'Nunito', system-ui, sans-serif;
+        font-weight: 700;
+        font-size: 1rem;
+        padding: 0.875rem 1.375rem;
+        border-radius: 9999px;
+        box-shadow: 0 8px 24px rgba(15, 42, 71, 0.28);
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .hds-fab:hover {
+        background-color: #105e30;
+        transform: translateY(-3px) scale(1.02);
+    }
+}
+
+/* Reference Keyframe Animations */
+@keyframes hds-drift {
+    to {
+        transform: translateX(1700px);
+    }
+}
+
+@keyframes hds-ride {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(70px);
+    }
+}
+
+@keyframes hds-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes hds-float {
+    to {
+        transform: translateY(-8px);
+    }
+}
+
+@keyframes hds-marquee {
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+.animate-hds-drift-1 {
+    animation: hds-drift 38s linear infinite;
+}
+
+.animate-hds-drift-2 {
+    animation: hds-drift 52s linear -20s infinite;
+}
+
+.animate-hds-drift-3 {
+    animation: hds-drift 64s linear -40s infinite;
+}
+
+.animate-hds-ride {
+    animation: hds-ride 4.5s ease-in-out infinite alternate;
+}
+
+.animate-hds-spin {
+    animation: hds-spin 1s linear infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+.animate-hds-float {
+    animation: hds-float 3s ease-in-out infinite alternate;
+}
+
+.animate-hds-marquee {
+    display: flex;
+    gap: 1rem;
+    width: max-content;
+    animation: hds-marquee 26s linear infinite;
+}
+
+.animate-hds-marquee:hover {
+    animation-play-state: paused;
+}
+
+/* Reduced Motion: strictly stop all decorative movement */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+    html {
+        scroll-behavior: auto !important;
+    }
+}
 
 @layer utilities {
     /* Delivery Slip perforated / receipt edge simulation */

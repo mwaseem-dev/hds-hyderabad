@@ -104,13 +104,13 @@ class PublicDynamicViewsTest extends TestCase
 
     public function test_custom_logo_is_rendered_when_present_and_fallback_when_absent(): void
     {
-        // Absence of logo -> renders fallback monogram (default "HDS" or first letters)
+        // Absence of logo -> renders fallback monogram "HDSH" per approved design system
         Setting::set('logo_image', null);
         Setting::set('site_name', 'HDS Hyderabad');
 
         $responseWithoutLogo = $this->get('/');
         $responseWithoutLogo->assertOk();
-        $responseWithoutLogo->assertSee('HDS</span>', false);
+        $responseWithoutLogo->assertSee('HDSH</span>', false);
 
         // Upload custom logo to public disk
         Storage::fake('public');

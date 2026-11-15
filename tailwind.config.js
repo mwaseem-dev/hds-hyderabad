@@ -12,6 +12,31 @@ export default {
     theme: {
         extend: {
             colors: {
+                hds: {
+                    bg: '#f4fbff',
+                    card: '#ffffff',
+                    ink: '#0f2a47',
+                    navy: '#0f2a47',
+                    muted: '#47607a',
+                    line: '#d6e8f4',
+                    sky: '#8fd3f4',
+                    sky2: '#d9f1fd',
+                    red: '#d7262e',
+                    'red-hover': '#b51b22',
+                    sun: '#ffc21a',
+                    'sun-hover': '#e6ac0e',
+                    'sun-shadow': '#d99f00',
+                    wa: '#14773d',
+                    'wa-hover': '#105e30',
+                    'wa-light': '#1faa59',
+                    'wa-shadow': '#0e522a',
+                    pastel: {
+                        blue: '#cfeefc',
+                        yellow: '#ffe9a8',
+                        green: '#d4f5dc',
+                        pink: '#ffd9e2',
+                    },
+                },
                 charcoal: {
                     DEFAULT: '#1c2630',
                     50: '#f5f7f9',
@@ -45,8 +70,8 @@ export default {
                     tint: '#e0f2fe',
                 },
                 'brand-red': {
-                    DEFAULT: '#ef4444',
-                    hover: '#dc2626',
+                    DEFAULT: '#d7262e',
+                    hover: '#b51b22',
                     light: '#fef2f2',
                 },
                 'brand-purple': {
@@ -57,8 +82,8 @@ export default {
                 },
             },
             fontFamily: {
-                sans: ['Mulish', ...defaultTheme.fontFamily.sans],
-                heading: ['Archivo', ...defaultTheme.fontFamily.sans],
+                sans: ['Nunito', 'system-ui', '-apple-system', '"Segoe UI"', 'Roboto', 'sans-serif'],
+                heading: ['"Baloo 2"', '"Arial Rounded MT Bold"', 'system-ui', 'sans-serif'],
             },
         },
     },

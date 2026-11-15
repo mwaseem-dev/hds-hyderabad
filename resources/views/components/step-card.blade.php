@@ -1,25 +1,16 @@
-@props(['step', 'title', 'description', 'icon' => 'chat'])
+@props(['step', 'title', 'description', 'icon' => null])
 
-<div class="relative bg-white rounded-2xl p-7 border-2 border-sky-100 hover:border-brand-sky shadow-sm hover:shadow-lg shadow-sky-100/40 transition text-center sm:text-left flex flex-col sm:flex-row items-center sm:items-start gap-5 group">
-    <div class="shrink-0 w-14 h-14 rounded-2xl bg-gradient-to-br from-brand-sky to-brand-sky-deep text-white ring-4 ring-brand-yellow/40 flex items-center justify-center font-heading font-extrabold text-xl shadow-md group-hover:scale-105 transition-transform">
-        0{{ $step }}
+<div class="relative bg-white rounded-[22px] p-6 pt-7 border-2 border-dashed border-hds-line hover:border-hds-sky shadow-[0_4px_16px_rgba(15,42,71,0.06)] hover:shadow-[0_10px_24px_rgba(15,42,71,0.1)] transition-all group">
+    <!-- Numbered Red Circular Badge sitting on top border -->
+    <div class="absolute -top-5 left-6 w-11 h-11 rounded-full bg-hds-red text-white flex items-center justify-center font-heading font-extrabold text-lg shadow-sm group-hover:scale-110 transition-transform">
+        {{ $step }}
     </div>
-    <div class="flex-grow">
-        <div class="flex items-center justify-center sm:justify-start gap-2 mb-1.5">
-            <span class="text-sm">
-                @if ($icon === 'bike')
-                    🏍️
-                @elseif ($icon === 'check')
-                    📦
-                @else
-                    💬
-                @endif
-            </span>
-            <h3 class="font-heading font-extrabold text-lg text-slate-900 group-hover:text-brand-sky-deep transition-colors">
-                {{ $title }}
-            </h3>
-        </div>
-        <p class="text-gray-600 text-sm leading-relaxed">
+
+    <div class="mt-2">
+        <h3 class="font-heading font-extrabold text-lg text-hds-ink mb-1.5 group-hover:text-hds-red transition">
+            {{ $title }}
+        </h3>
+        <p class="text-hds-muted text-sm leading-relaxed">
             {{ $description }}
         </p>
     </div>
