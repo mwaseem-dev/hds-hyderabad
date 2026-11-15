@@ -5,7 +5,14 @@
 @tailwind utilities;
 
 @layer components {
-    /* Reference Button System with accessible 3D tactile elevation */
+    /* Global layout containment preventing horizontal scroll */
+html,
+body {
+    overflow-x: hidden;
+    max-width: 100vw;
+}
+
+/* Reference Button System with accessible 3D tactile elevation */
     .hds-btn {
         display: inline-flex;
         align-items: center;

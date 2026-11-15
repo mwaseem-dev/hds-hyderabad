@@ -14,19 +14,24 @@
         $heroSubheadline = setting('hero_subheadline', 'Need groceries, bakery treats, medicine, or have an urgent parcel to send across town? Our riders purchase, pick up, and deliver anywhere in Hyderabad within minutes.');
         $paymentNote = setting('hero_payment_note', 'Cash on Delivery');
         $whatsappClean = $siteWhatsApp ? preg_replace('/\D+/', '', $siteWhatsApp) : '';
+        $waOrderUrl = $whatsappClean
+            ? 'https://wa.me/' . $whatsappClean . '?text=' . rawurlencode('Hello HDS Hyderabad, I would like to place a delivery order.')
+            : '#order';
+
+        $categories = \App\Models\Category::active()->get();
     @endphp
 
-    <!-- SECTION 1: FULL-WIDTH PROMOTIONAL BANNER SLIDER (FACEBOOK BRAND IDENTITY) -->
+    <!-- SECTION 1: HERO SLIDER WITH DRIFTING CLOUDS & SCOOTER ANIMATION -->
     <section
         x-data="{
             current: 0,
-            total: 4,
+            total: 3,
             paused: false,
             userPaused: false,
             prefersReducedMotion: false,
             timer: null,
             touchStartX: 0,
-            slideLabels: ['Mobiles', 'Accessories', 'Grocery', 'Bakery'],
+            slideLabels: ['Any Shop', 'Surprise Gifts', 'Mobiles & Gadgets'],
             init() {
                 this.prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
                 if (!this.prefersReducedMotion) {
@@ -105,680 +110,579 @@
         @focusin="pause()"
         @focusout="resume()"
         @keydown="handleKeydown($event)"
+        @touchstart="handleTouchStart($event)"
+        @touchend="handleTouchEnd($event)"
         tabindex="0"
         role="region"
         aria-roledescription="carousel"
-        aria-label="HDS Hyderabad Delivery Promotional Banners"
-        class="relative bg-gradient-to-br from-sky-500 via-sky-600 to-sky-700 text-white overflow-hidden border-b-4 border-brand-yellow select-none focus:outline-none focus:ring-4 focus:ring-brand-yellow/60"
+        aria-label="What we deliver"
+        class="relative overflow-hidden bg-gradient-to-b from-[#7fcdf2] via-[#bfe6f9] to-hds-bg text-hds-ink select-none focus:outline-none focus:ring-4 focus:ring-hds-sun"
     >
-        <!-- Friendly Sky-Blue Cover Decorative Atmosphere & City Horizon -->
-        <div class="absolute inset-0 pointer-events-none overflow-hidden">
-            <div class="absolute -top-24 -left-16 w-80 h-80 rounded-full bg-white/15 blur-3xl"></div>
-            <div class="absolute top-12 right-12 w-96 h-96 rounded-full bg-sky-300/20 blur-3xl"></div>
-            <div class="absolute -bottom-12 left-1/3 w-72 h-72 rounded-full bg-purple-400/15 blur-3xl"></div>
-            <!-- Dotted Pattern Overlay -->
-            <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#ffffff_1.2px,transparent_1.2px)] [background-size:20px_20px]"></div>
-            <!-- Subtle Road & House Horizon at Bottom -->
-            <svg class="absolute bottom-0 left-0 right-0 w-full h-16 text-sky-800/25" preserveAspectRatio="none" viewBox="0 0 1440 80" fill="currentColor">
-                <path d="M0,80 L0,48 L55,48 L55,28 L85,12 L115,28 L115,48 L190,48 L190,34 L240,34 L240,48 L360,48 L360,22 L395,8 L430,22 L430,48 L600,48 L600,36 L650,36 L650,48 L880,48 L880,26 L920,10 L960,26 L960,48 L1120,48 L1120,30 L1180,30 L1180,48 L1310,48 L1310,20 L1350,6 L1390,20 L1390,48 L1440,48 L1440,80 Z"/>
-            </svg>
+        <!-- Drifting CSS Clouds (Decorative) -->
+        <div class="pointer-events-none overflow-hidden absolute inset-0 z-0" aria-hidden="true">
+            <span class="absolute w-[130px] h-[42px] bg-white rounded-[50px] opacity-85 top-[50px] -left-[160px] animate-hds-drift-1 before:content-[''] before:absolute before:left-[24px] before:-top-[22px] before:w-[56px] before:h-[56px] before:rounded-full before:bg-white"></span>
+            <span class="absolute w-[130px] h-[42px] bg-white rounded-[50px] opacity-80 top-[140px] -left-[160px] animate-hds-drift-2 scale-75 before:content-[''] before:absolute before:left-[24px] before:-top-[22px] before:w-[56px] before:h-[56px] before:rounded-full before:bg-white"></span>
+            <span class="absolute w-[130px] h-[42px] bg-white rounded-[50px] opacity-90 top-[25px] -left-[160px] animate-hds-drift-3 scale-110 before:content-[''] before:absolute before:left-[24px] before:-top-[22px] before:w-[56px] before:h-[56px] before:rounded-full before:bg-white"></span>
         </div>
 
-        <!-- Slides Track -->
-        <div class="relative overflow-hidden">
-            <div
-                class="flex transition-transform duration-700 ease-out"
-                :style="'transform: translateX(-' + (current * 100) + '%)'"
-            >
-                <!-- SLIDE 1: MOBILES (Flagship Dynamic Hero + Mobiles Delivery Banner) -->
-                <div role="group" aria-roledescription="slide" aria-label="1 of 4: Mobiles" class="w-full shrink-0 py-12 sm:py-16 lg:py-20">
-                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
-                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-                            <!-- Left Content -->
-                            <div class="lg:col-span-7 space-y-5 text-center lg:text-left">
-                                <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
-                                    @if ($heroBadge)
-                                        <span class="inline-flex items-center gap-1.5 bg-white/20 backdrop-blur-sm border border-white/30 px-3.5 py-1.5 rounded-full text-xs font-bold text-white shadow-xs">
-                                            {{ $heroBadge }}
-                                        </span>
-                                    @endif
-                                    <span class="inline-flex items-center gap-1 bg-red-500 text-white px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider shadow-sm">
-                                        📱 Mobiles Delivery
-                                    </span>
-                                </div>
+        <!-- SLIDE 1: ANY SHOP (PRIMARY HERO) -->
+        <div x-show="current === 0" x-cloak role="group" aria-roledescription="slide" aria-label="1 of 3" class="relative z-10">
+            <div class="max-w-[1180px] mx-auto px-4 sm:px-6 pt-12 pb-28 sm:pb-36 grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                <div>
+                    <span class="inline-block bg-white text-hds-red font-extrabold text-xs sm:text-sm px-4 py-1.5 rounded-full shadow-xs mb-3.5">
+                        {{ $heroBadge }}
+                    </span>
+                    <h1 class="font-heading font-extrabold text-3xl sm:text-5xl lg:text-6xl text-hds-ink leading-tight mb-3">
+                        {{ $heroHeadline }}
+                    </h1>
+                    <p class="text-base sm:text-lg text-[#17385a] max-w-lg mb-6 leading-relaxed">
+                        {{ $heroSubheadline }}
+                    </p>
 
-                                <h1 class="font-heading font-extrabold text-3xl sm:text-5xl lg:text-[3.25rem] text-white tracking-tight leading-[1.12] drop-shadow-xs">
-                                    {{ $heroHeadline }}
-                                </h1>
+                    <!-- Order Action & Delivery Slip Buttons -->
+                    <div class="flex flex-wrap items-center gap-3.5">
+                        <a href="{{ $waOrderUrl }}" target="_blank" rel="noopener" class="hds-btn hds-btn-wa">
+                            Order on WhatsApp
+                        </a>
+                        <a href="#order" class="hds-btn hds-btn-sun">
+                            Order Now
+                        </a>
+                        <a href="{{ route('shop.index') }}" class="hds-btn hds-btn-white">
+                            Browse the shop
+                        </a>
+                    </div>
 
-                                <p class="text-sm sm:text-base font-bold text-brand-yellow uppercase tracking-wide">
-                                    Buy Top Smartphones &amp; Mobiles in Hyderabad — Delivered to You.
-                                </p>
-
-                                @if ($heroSubheadline)
-                                    <p class="text-base sm:text-lg text-sky-50 leading-relaxed max-w-2xl mx-auto lg:mx-0">
-                                        {{ $heroSubheadline }}
-                                    </p>
-                                @endif
-
-                                <!-- Yellow CTA & WhatsApp -->
-                                <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3.5 pt-2">
-                                    <a href="#order" class="inline-flex items-center justify-center px-8 py-4 rounded-xl font-heading font-extrabold text-base bg-brand-yellow text-slate-900 shadow-lg shadow-sky-900/20 hover:bg-yellow-300 hover:-translate-y-0.5 transition-all active:scale-95">
-                                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z"/>
-                                        </svg>
-                                        Order Now
-                                    </a>
-
-                                    @if ($whatsappClean)
-                                        <a href="https://wa.me/{{ $whatsappClean }}" target="_blank" rel="noopener" class="inline-flex items-center justify-center px-6 py-4 rounded-xl font-heading font-bold text-base bg-white text-sky-700 border-2 border-white hover:bg-sky-50 hover:-translate-y-0.5 transition-all shadow-md">
-                                            <span class="mr-2">💬</span>
-                                            WhatsApp Order Desk
-                                        </a>
-                                    @endif
-                                </div>
-                            </div>
-
-                            <!-- Right Banner Illustration Card (Mobiles + Friendly Rider) -->
-                            <div class="lg:col-span-5">
-                                <div class="relative bg-white/95 backdrop-blur-md rounded-3xl p-6 sm:p-8 text-slate-900 shadow-2xl border-4 border-brand-yellow/90 overflow-hidden">
-                                    <div class="absolute top-3 right-3 bg-red-500 text-white text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-xs">
-                                        Same-Day City Run
-                                    </div>
-                                    <div class="flex items-center justify-center py-4">
-                                        <!-- Friendly Smartphone & Delivery Rider SVG Illustration -->
-                                        <svg class="w-full max-w-[290px] h-48" viewBox="0 0 320 200" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                            <!-- Sky cloud circle backdrop -->
-                                            <circle cx="160" cy="100" r="82" fill="#E0F2FE"/>
-                                            <circle cx="235" cy="58" r="24" fill="#FEF08A" opacity="0.8"/>
-                                            <!-- Road line -->
-                                            <rect x="28" y="164" width="264" height="6" rx="3" fill="#BAE6FD"/>
-                                            <!-- Smartphone mockup -->
-                                            <rect x="190" y="34" width="76" height="124" rx="14" fill="#0284C7" stroke="#0369A1" stroke-width="3"/>
-                                            <rect x="197" y="45" width="62" height="98" rx="8" fill="#FFFFFF"/>
-                                            <rect x="218" y="38" width="20" height="3" rx="1.5" fill="#7DD3FC"/>
-                                            <circle cx="228" cy="82" r="14" fill="#FEF08A"/>
-                                            <path d="M228 73C224 73 221 76 221 80C221 85.5 228 92 228 92C228 92 235 85.5 235 80C235 76 232 73 228 73Z" fill="#EF4444"/>
-                                            <rect x="208" y="106" width="40" height="6" rx="3" fill="#0EA5E9"/>
-                                            <rect x="212" y="118" width="32" height="12" rx="6" fill="#FFC21A"/>
-                                            <!-- Friendly Delivery Scooter & Rider -->
-                                            <circle cx="88" cy="150" r="16" fill="#1E293B"/>
-                                            <circle cx="88" cy="150" r="7" fill="#E2E8F0"/>
-                                            <circle cx="156" cy="150" r="16" fill="#1E293B"/>
-                                            <circle cx="156" cy="150" r="7" fill="#E2E8F0"/>
-                                            <path d="M84 148C84 128 98 118 116 118H136L148 134L162 146H84Z" fill="#0EA5E9"/>
-                                            <path d="M134 118L142 96H156" stroke="#0369A1" stroke-width="5" stroke-linecap="round"/>
-                                            <!-- Yellow Delivery Parcel Box on Back -->
-                                            <rect x="66" y="102" width="32" height="26" rx="5" fill="#FFC21A" stroke="#D97706" stroke-width="2"/>
-                                            <path d="M74 115H90" stroke="#92400E" stroke-width="2.5" stroke-linecap="round"/>
-                                            <!-- Rider with Helmet -->
-                                            <path d="M110 118V94C110 88 126 88 126 94V118" fill="#0284C7"/>
-                                            <circle cx="118" cy="76" r="12" fill="#FFC21A"/>
-                                            <path d="M108 75C108 68 114 63 121 63C128 63 131 69 131 75H108Z" fill="#EF4444"/>
-                                            <!-- Motion speed lines -->
-                                            <rect x="34" y="112" width="22" height="4" rx="2" fill="#38BDF8"/>
-                                            <rect x="24" y="124" width="28" height="4" rx="2" fill="#FFC21A"/>
-                                        </svg>
-                                    </div>
-                                    <div class="flex items-center justify-between pt-3 border-t border-sky-100 text-xs">
-                                        <span class="font-bold text-sky-700">📱 Saddar &amp; Auto Bhan Markets</span>
-                                        <span class="bg-sky-100 text-sky-800 font-extrabold px-2.5 py-1 rounded-full">Fast Dispatch</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+                    <!-- Highlight Badges -->
+                    <div class="mt-6 flex flex-wrap items-center gap-2 text-xs font-bold">
+                        <span class="inline-flex items-center gap-1.5 bg-white/80 backdrop-blur-xs text-hds-navy px-3 py-1 rounded-full border border-white/60">
+                            💵 {{ $paymentNote }}
+                        </span>
+                        @if ($hoursDaily)
+                            <span class="inline-flex items-center gap-1.5 bg-white/80 backdrop-blur-xs text-hds-navy px-3 py-1 rounded-full border border-white/60">
+                                🕒 {{ $hoursDaily }}
+                            </span>
+                        @endif
+                        @if (setting('show_completed_orders_stat', '0') === '1' && $completedDeliveriesCount > 0)
+                            <span class="inline-flex items-center gap-1.5 bg-hds-navy text-hds-sun px-3 py-1 rounded-full shadow-xs">
+                                ⚡ {{ $completedDeliveriesCount }} deliveries completed
+                            </span>
+                        @endif
                     </div>
                 </div>
 
-                <!-- SLIDE 2: MOBILE ACCESSORIES (Purple Campaign + Sky Blue Theme) -->
-                <div role="group" aria-roledescription="slide" aria-label="2 of 4: Accessories" class="w-full shrink-0 py-12 sm:py-16 lg:py-20">
-                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
-                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-                            <!-- Left Content -->
-                            <div class="lg:col-span-7 space-y-5 text-center lg:text-left">
-                                <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
-                                    <span class="inline-flex items-center gap-1.5 bg-purple-600 text-white px-3.5 py-1.5 rounded-full text-xs font-extrabold uppercase tracking-wider shadow-sm">
-                                        🎧 Accessories Express
-                                    </span>
-                                    <span class="inline-flex items-center gap-1 bg-brand-yellow text-slate-900 px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider shadow-xs">
-                                        ⚡ Quick Pickup
-                                    </span>
-                                </div>
+                <!-- Animated Scooter & Delivery House Scene -->
+                <div class="w-full max-w-[520px] mx-auto block overflow-visible py-4" aria-hidden="true">
+                    <svg class="w-full h-auto overflow-visible select-none" viewBox="0 0 540 360" role="img" aria-label="A delivery rider on a scooter arriving at a house">
+                        <!-- Road Strip -->
+                        <rect x="0" y="312" width="540" height="30" rx="15" fill="#2b3f55"/>
+                        <path d="M20 327h40M100 327h40M180 327h40M260 327h40M340 327h40M420 327h40" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
 
-                                <h2 class="font-heading font-extrabold text-3xl sm:text-5xl lg:text-[3.25rem] text-white tracking-tight leading-[1.12] drop-shadow-xs">
-                                    Buy Mobile Accessories, Delivered to You.
-                                </h2>
+                        <!-- House with gentle floating motion -->
+                        <g class="animate-hds-float">
+                            <polygon points="372,176 428,120 484,176" fill="#e8a900"/>
+                            <rect x="380" y="176" width="96" height="136" fill="#ffd35a"/>
+                            <rect x="396" y="196" width="26" height="26" fill="#6ec1ea"/>
+                            <rect x="434" y="196" width="26" height="26" fill="#6ec1ea"/>
+                            <rect x="415" y="250" width="30" height="62" rx="3" fill="#d7262e"/>
+                        </g>
 
-                                <p class="text-base sm:text-lg text-sky-50 leading-relaxed max-w-2xl mx-auto lg:mx-0">
-                                    Need fast chargers, USB-C cables, earbuds, protective cases, or power banks from your preferred mobile shop? Send us a quick slip and our rider brings it straight to your door.
-                                </p>
+                        <!-- Delivery Scooter & Rider with Riding + Spinning Wheels -->
+                        <g class="animate-hds-ride">
+                            <!-- Back Wheel -->
+                            <g class="animate-hds-spin">
+                                <circle cx="120" cy="296" r="19" fill="#1d2b3a"/>
+                                <path d="M120 280v32M104 296h32" stroke="#8fa3b5" stroke-width="3"/>
+                            </g>
+                            <!-- Front Wheel -->
+                            <g class="animate-hds-spin">
+                                <circle cx="230" cy="296" r="19" fill="#1d2b3a"/>
+                                <path d="M230 280v32M214 296h32" stroke="#8fa3b5" stroke-width="3"/>
+                            </g>
+                            <!-- Scooter Frame -->
+                            <path d="M120 296l24-44h50l36 44M194 252l-10-46h24" fill="none" stroke="#d7262e" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+                            <rect x="150" y="226" width="62" height="30" rx="8" fill="#d7262e"/>
+                            <!-- Rear Cargo Box -->
+                            <rect x="96" y="216" width="46" height="40" rx="4" fill="#c98f4a"/>
+                            <rect x="96" y="232" width="46" height="6" fill="#a9712f"/>
+                            <!-- Rider Head & Yellow Helmet -->
+                            <circle cx="190" cy="168" r="17" fill="#f2c9a0"/>
+                            <path d="M172 164a18 18 0 0 1 36 0z" fill="#ffc21a"/>
+                            <!-- Rider Torso / Uniform -->
+                            <rect x="174" y="186" width="32" height="42" rx="12" fill="#2d7fd1"/>
+                        </g>
+                    </svg>
+                </div>
+            </div>
+        </div>
 
-                                <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3.5 pt-2">
-                                    <a href="#order" class="inline-flex items-center justify-center px-8 py-4 rounded-xl font-heading font-extrabold text-base bg-brand-yellow text-slate-900 shadow-lg shadow-sky-900/20 hover:bg-yellow-300 hover:-translate-y-0.5 transition-all active:scale-95">
-                                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z"/>
-                                        </svg>
-                                        Order Now
-                                    </a>
-                                    <a href="{{ route('shop.index') }}" class="inline-flex items-center justify-center px-6 py-4 rounded-xl font-heading font-bold text-base bg-white/15 backdrop-blur-sm text-white border-2 border-white/40 hover:bg-white hover:text-sky-700 transition-all">
-                                        Browse Shop Catalog →
-                                    </a>
-                                </div>
-                            </div>
-
-                            <!-- Right Banner Illustration Card (Accessories + Purple Campaign) -->
-                            <div class="lg:col-span-5">
-                                <div class="relative bg-white/95 backdrop-blur-md rounded-3xl p-6 sm:p-8 text-slate-900 shadow-2xl border-4 border-purple-300 overflow-hidden">
-                                    <div class="absolute top-3 right-3 bg-purple-600 text-white text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-xs">
-                                        Tech Essentials
-                                    </div>
-                                    <div class="flex items-center justify-center py-4">
-                                        <!-- Friendly Accessories & Express Box SVG Illustration -->
-                                        <svg class="w-full max-w-[290px] h-48" viewBox="0 0 320 200" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                            <circle cx="160" cy="100" r="82" fill="#EDE9FE"/>
-                                            <circle cx="88" cy="60" r="22" fill="#BAE6FD" opacity="0.9"/>
-                                            <!-- Headphones vector -->
-                                            <path d="M108 110C108 78 130 56 160 56C190 56 212 78 212 110" stroke="#7C3AED" stroke-width="10" stroke-linecap="round"/>
-                                            <rect x="96" y="102" width="22" height="38" rx="10" fill="#0EA5E9"/>
-                                            <rect x="202" y="102" width="22" height="38" rx="10" fill="#0EA5E9"/>
-                                            <!-- Smartwatch / Powerbank Card -->
-                                            <rect x="132" y="92" width="56" height="68" rx="12" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="3"/>
-                                            <rect x="145" y="106" width="30" height="24" rx="5" fill="#FFC21A"/>
-                                            <path d="M162 111L156 119H161L159 125L165 117H160L162 111Z" fill="#EF4444"/>
-                                            <rect x="142" y="138" width="36" height="5" rx="2.5" fill="#8B5CF6"/>
-                                            <rect x="147" y="147" width="26" height="4" rx="2" fill="#CBD5E1"/>
-                                            <!-- Floating sparkles -->
-                                            <circle cx="242" cy="72" r="6" fill="#FFC21A"/>
-                                            <circle cx="76" cy="134" r="5" fill="#EF4444"/>
-                                            <rect x="40" y="164" width="240" height="6" rx="3" fill="#DDD6FE"/>
-                                        </svg>
-                                    </div>
-                                    <div class="flex items-center justify-between pt-3 border-t border-purple-100 text-xs">
-                                        <span class="font-bold text-purple-700">🎧 Chargers, Cables &amp; Audio</span>
-                                        <span class="bg-purple-100 text-purple-800 font-extrabold px-2.5 py-1 rounded-full">Any Store</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+        <!-- SLIDE 2: SURPRISE GIFT DELIVERY -->
+        <div x-show="current === 1" x-cloak role="group" aria-roledescription="slide" aria-label="2 of 3" class="relative z-10">
+            <div class="max-w-[1180px] mx-auto px-4 sm:px-6 pt-12 pb-28 sm:pb-36 grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                <div>
+                    <span class="inline-block bg-white text-hds-red font-extrabold text-xs sm:text-sm px-4 py-1.5 rounded-full shadow-xs mb-3.5">
+                        Surprise gift delivery
+                    </span>
+                    <h2 class="font-heading font-extrabold text-3xl sm:text-5xl lg:text-6xl text-hds-ink leading-tight mb-3">
+                        Surprise someone <em class="not-italic text-hds-red">you love.</em>
+                    </h2>
+                    <p class="text-base sm:text-lg text-[#17385a] max-w-lg mb-6 leading-relaxed">
+                        Flowers, chocolates, cakes, and gifts, delivered with care to the people who matter most to you in Hyderabad.
+                    </p>
+                    <div class="flex flex-wrap items-center gap-3.5">
+                        <a href="{{ $waOrderUrl }}" target="_blank" rel="noopener" class="hds-btn hds-btn-wa">
+                            Send a surprise
+                        </a>
+                        <a href="#gifts" class="hds-btn hds-btn-white">
+                            See how it works
+                        </a>
                     </div>
                 </div>
 
-                <!-- SLIDE 3: GROCERY & MART ESSENTIALS -->
-                <div role="group" aria-roledescription="slide" aria-label="3 of 4: Grocery" class="w-full shrink-0 py-12 sm:py-16 lg:py-20">
-                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
-                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-                            <!-- Left Content -->
-                            <div class="lg:col-span-7 space-y-5 text-center lg:text-left">
-                                <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
-                                    <span class="inline-flex items-center gap-1.5 bg-white text-sky-700 px-3.5 py-1.5 rounded-full text-xs font-extrabold uppercase tracking-wider shadow-sm">
-                                        🛒 Grocery &amp; Supermarkets
-                                    </span>
-                                    <span class="inline-flex items-center gap-1 bg-red-500 text-white px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider shadow-xs">
-                                        HOME ESSENTIALS
-                                    </span>
-                                </div>
-
-                                <h2 class="font-heading font-extrabold text-3xl sm:text-5xl lg:text-[3.25rem] text-white tracking-tight leading-[1.12] drop-shadow-xs">
-                                    Buy Daily Groceries &amp; Mart Items, Delivered to You.
-                                </h2>
-
-                                <p class="text-base sm:text-lg text-sky-50 leading-relaxed max-w-2xl mx-auto lg:mx-0">
-                                    Skip the supermarket queues and Hyderabad heat. Send us your shopping list for milk, flour, pantry staples, beverages, or pharmacy items from your chosen store.
-                                </p>
-
-                                <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3.5 pt-2">
-                                    <a href="#order" class="inline-flex items-center justify-center px-8 py-4 rounded-xl font-heading font-extrabold text-base bg-brand-yellow text-slate-900 shadow-lg shadow-sky-900/20 hover:bg-yellow-300 hover:-translate-y-0.5 transition-all active:scale-95">
-                                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z"/>
-                                        </svg>
-                                        Order Now
-                                    </a>
-                                    @if ($whatsappClean)
-                                        <a href="https://wa.me/{{ $whatsappClean }}" target="_blank" rel="noopener" class="inline-flex items-center justify-center px-6 py-4 rounded-xl font-heading font-bold text-base bg-white/15 backdrop-blur-sm text-white border-2 border-white/40 hover:bg-white hover:text-sky-700 transition-all">
-                                            💬 Send Grocery List on WhatsApp
-                                        </a>
-                                    @endif
-                                </div>
-                            </div>
-
-                            <!-- Right Banner Illustration Card (Delivery Van + House + Grocery Basket) -->
-                            <div class="lg:col-span-5">
-                                <div class="relative bg-white/95 backdrop-blur-md rounded-3xl p-6 sm:p-8 text-slate-900 shadow-2xl border-4 border-brand-yellow/90 overflow-hidden">
-                                    <div class="absolute top-3 right-3 bg-emerald-600 text-white text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-xs">
-                                        Mart &amp; Store Runs
-                                    </div>
-                                    <div class="flex items-center justify-center py-4">
-                                        <!-- Friendly Delivery Van & Cozy House SVG Illustration -->
-                                        <svg class="w-full max-w-[290px] h-48" viewBox="0 0 320 200" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                            <circle cx="160" cy="100" r="82" fill="#E0F2FE"/>
-                                            <!-- Cozy House on Right -->
-                                            <rect x="200" y="92" width="70" height="68" rx="4" fill="#FFFFFF" stroke="#0EA5E9" stroke-width="3"/>
-                                            <path d="M190 96L235 58L280 96H190Z" fill="#EF4444"/>
-                                            <rect x="224" y="124" width="22" height="36" rx="3" fill="#FFC21A"/>
-                                            <rect x="210" y="104" width="14" height="12" rx="2" fill="#BAE6FD"/>
-                                            <rect x="246" y="104" width="14" height="12" rx="2" fill="#BAE6FD"/>
-                                            <!-- Friendly Sky-Blue Delivery Truck on Left -->
-                                            <rect x="44" y="96" width="102" height="52" rx="8" fill="#0284C7"/>
-                                            <path d="M146 110H174C181 110 186 115 186 122V148H146V110Z" fill="#38BDF8"/>
-                                            <path d="M152 116H172L178 128H152V116Z" fill="#FFFFFF"/>
-                                            <!-- Yellow brand stripe on truck -->
-                                            <rect x="54" y="114" width="80" height="14" rx="4" fill="#FFC21A"/>
-                                            <!-- Wheels -->
-                                            <circle cx="76" cy="152" r="14" fill="#1E293B"/>
-                                            <circle cx="76" cy="152" r="6" fill="#E2E8F0"/>
-                                            <circle cx="164" cy="152" r="14" fill="#1E293B"/>
-                                            <circle cx="164" cy="152" r="6" fill="#E2E8F0"/>
-                                            <!-- Ground road -->
-                                            <rect x="28" y="164" width="264" height="6" rx="3" fill="#BAE6FD"/>
-                                        </svg>
-                                    </div>
-                                    <div class="flex items-center justify-between pt-3 border-t border-sky-100 text-xs">
-                                        <span class="font-bold text-sky-700">🏠 Direct to Your Doorstep</span>
-                                        <span class="bg-emerald-100 text-emerald-800 font-extrabold px-2.5 py-1 rounded-full">Mart &amp; Kiryana</span>
-                                    </div>
-                                </div>
-                            </div>
+                <!-- Gift Hamper Graphic Scene -->
+                <div class="w-full max-w-[480px] mx-auto block py-6 animate-hds-float" aria-hidden="true">
+                    <div class="bg-gradient-to-br from-[#ffe3ea] to-[#fff3d6] rounded-3xl p-8 border-2 border-white shadow-xl flex flex-col items-center justify-center text-center">
+                        <div class="w-20 h-20 rounded-2xl bg-white shadow-sm flex items-center justify-center text-4xl mb-4">
+                            🎁
                         </div>
-                    </div>
-                </div>
-
-                <!-- SLIDE 4: BAKERY & SWEETS -->
-                <div role="group" aria-roledescription="slide" aria-label="4 of 4: Bakery" class="w-full shrink-0 py-12 sm:py-16 lg:py-20">
-                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
-                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-                            <!-- Left Content -->
-                            <div class="lg:col-span-7 space-y-5 text-center lg:text-left">
-                                <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
-                                    <span class="inline-flex items-center gap-1.5 bg-red-500 text-white px-3.5 py-1.5 rounded-full text-xs font-extrabold uppercase tracking-wider shadow-sm">
-                                        🎂 Bakery &amp; Cakes
-                                    </span>
-                                    <span class="inline-flex items-center gap-1 bg-purple-600 text-white px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider shadow-xs">
-                                        GIFT &amp; CELEBRATION
-                                    </span>
-                                </div>
-
-                                <h2 class="font-heading font-extrabold text-3xl sm:text-5xl lg:text-[3.25rem] text-white tracking-tight leading-[1.12] drop-shadow-xs">
-                                    Buy Fresh Bakery Treats &amp; Cakes, Delivered to You.
-                                </h2>
-
-                                <p class="text-base sm:text-lg text-sky-50 leading-relaxed max-w-2xl mx-auto lg:mx-0">
-                                    Craving coffee cake, warm patties, pastries, or traditional mithai from your favorite bakery in Hyderabad? We handle fragile bakery boxes with extra care.
-                                </p>
-
-                                <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3.5 pt-2">
-                                    <a href="#order" class="inline-flex items-center justify-center px-8 py-4 rounded-xl font-heading font-extrabold text-base bg-brand-yellow text-slate-900 shadow-lg shadow-sky-900/20 hover:bg-yellow-300 hover:-translate-y-0.5 transition-all active:scale-95">
-                                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z"/>
-                                        </svg>
-                                        Order Now
-                                    </a>
-                                    @if ($whatsappClean)
-                                        <a href="https://wa.me/{{ $whatsappClean }}" target="_blank" rel="noopener" class="inline-flex items-center justify-center px-6 py-4 rounded-xl font-heading font-bold text-base bg-white text-sky-700 border-2 border-white hover:bg-sky-50 transition-all shadow-md">
-                                            💬 Order Custom Cake Run
-                                        </a>
-                                    @endif
-                                </div>
-                            </div>
-
-                            <!-- Right Banner Illustration Card (Celebration Cake & Careful Box) -->
-                            <div class="lg:col-span-5">
-                                <div class="relative bg-white/95 backdrop-blur-md rounded-3xl p-6 sm:p-8 text-slate-900 shadow-2xl border-4 border-brand-yellow/90 overflow-hidden">
-                                    <div class="absolute top-3 right-3 bg-red-500 text-white text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-xs">
-                                        Handle With Care
-                                    </div>
-                                    <div class="flex items-center justify-center py-4">
-                                        <!-- Friendly Celebration Cake & Ribbon Parcel Illustration -->
-                                        <svg class="w-full max-w-[290px] h-48" viewBox="0 0 320 200" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                            <circle cx="160" cy="100" r="82" fill="#FEF9C3"/>
-                                            <circle cx="234" cy="64" r="22" fill="#EDE9FE"/>
-                                            <!-- Cake Stand -->
-                                            <rect x="82" y="150" width="156" height="10" rx="5" fill="#0EA5E9"/>
-                                            <rect x="148" y="160" width="24" height="8" fill="#0284C7"/>
-                                            <!-- Bottom Cake Tier -->
-                                            <rect x="96" y="108" width="128" height="42" rx="8" fill="#FFC21A" stroke="#D97706" stroke-width="2"/>
-                                            <path d="M96 122C108 130 120 116 132 124C144 132 156 116 168 124C180 132 192 116 204 124C212 129 218 124 224 122V108H96V122Z" fill="#FFFFFF"/>
-                                            <!-- Top Cake Tier -->
-                                            <rect x="120" y="72" width="80" height="36" rx="8" fill="#8B5CF6"/>
-                                            <path d="M120 84C130 90 140 80 150 86C160 92 170 80 180 86C188 90 194 86 200 84V72H120V84Z" fill="#FFFBEB"/>
-                                            <!-- Candle & Flame -->
-                                            <rect x="156" y="48" width="8" height="24" rx="3" fill="#0EA5E9"/>
-                                            <path d="M160 32C160 32 167 40 167 44C167 48 164 51 160 51C156 51 153 48 153 44C153 40 160 32 160 32Z" fill="#EF4444"/>
-                                            <!-- Confetti dots -->
-                                            <circle cx="80" cy="78" r="5" fill="#EF4444"/>
-                                            <circle cx="242" cy="118" r="6" fill="#0EA5E9"/>
-                                            <circle cx="220" cy="54" r="4" fill="#8B5CF6"/>
-                                        </svg>
-                                    </div>
-                                    <div class="flex items-center justify-between pt-3 border-t border-amber-100 text-xs">
-                                        <span class="font-bold text-slate-800">🎂 Saddar &amp; City Bakeries</span>
-                                        <span class="bg-red-100 text-red-700 font-extrabold px-2.5 py-1 rounded-full">Careful Delivery</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+                        <h3 class="font-heading font-extrabold text-xl text-hds-ink mb-1">
+                            Carefully Handled With Care
+                        </h3>
+                        <p class="text-xs text-hds-muted max-w-xs">
+                            Cakes, bouquets, sweets from Bombay Bakery, and customized gift wraps delivered right on time.
+                        </p>
                     </div>
                 </div>
             </div>
-
-            <!-- Previous / Next Slider Arrows -->
-            <button
-                type="button"
-                @click="prev(); startAutoplay();"
-                aria-label="Previous slide"
-                class="hidden sm:flex items-center justify-center w-11 h-11 rounded-full bg-white/90 hover:bg-brand-yellow text-sky-700 hover:text-slate-900 shadow-lg transition-all absolute left-3 lg:left-5 top-1/2 -translate-y-1/2 z-20 focus:outline-none focus:ring-4 focus:ring-brand-yellow/50"
-            >
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/>
-                </svg>
-            </button>
-
-            <button
-                type="button"
-                @click="next(); startAutoplay();"
-                aria-label="Next slide"
-                class="hidden sm:flex items-center justify-center w-11 h-11 rounded-full bg-white/90 hover:bg-brand-yellow text-sky-700 hover:text-slate-900 shadow-lg transition-all absolute right-3 lg:right-5 top-1/2 -translate-y-1/2 z-20 focus:outline-none focus:ring-4 focus:ring-brand-yellow/50"
-            >
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/>
-                </svg>
-            </button>
         </div>
 
-        <!-- Bottom Slider Controls (Dots + Mobile Arrows + Highlights Strip) -->
-        <div class="relative z-20 bg-sky-700/60 backdrop-blur-sm border-t border-white/15">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-                <div class="flex flex-col md:flex-row items-center justify-between gap-4">
-                    <!-- Pagination Dots & Category Labels -->
-                    <div class="flex items-center gap-3">
-                        <button
-                            type="button"
-                            @click="prev(); startAutoplay();"
-                            aria-label="Previous slide"
-                            class="sm:hidden flex items-center justify-center w-8 h-8 rounded-full bg-white/20 text-white hover:bg-brand-yellow hover:text-slate-900 transition"
-                        >
-                            ‹
-                        </button>
-
-                        <div class="flex items-center gap-2" role="tablist" aria-label="Slide selector">
-                            <template x-for="(label, idx) in slideLabels" :key="idx">
-                                <button
-                                    type="button"
-                                    @click="goTo(idx)"
-                                    :aria-label="'Go to slide ' + (idx + 1) + ': ' + label"
-                                    :aria-selected="current === idx"
-                                    class="group flex items-center gap-1.5 rounded-full transition-all duration-300 px-2.5 py-1 text-[11px] font-bold"
-                                    :class="current === idx ? 'bg-brand-yellow text-slate-900 shadow-sm px-3.5' : 'bg-white/20 text-white hover:bg-white/30'"
-                                >
-                                    <span
-                                        class="w-2 h-2 rounded-full transition-all"
-                                        :class="current === idx ? 'bg-slate-900' : 'bg-white/70'"
-                                    ></span>
-                                    <span class="hidden sm:inline" x-text="label"></span>
-                                </button>
-                            </template>
-                        </div>
-
-                        <button
-                            type="button"
-                            @click="next(); startAutoplay();"
-                            aria-label="Next slide"
-                            class="sm:hidden flex items-center justify-center w-8 h-8 rounded-full bg-white/20 text-white hover:bg-brand-yellow hover:text-slate-900 transition"
-                        >
-                            ›
-                        </button>
-
-                        <!-- Pause / Play Rotation Button (WCAG 2.2.2 Pause, Stop, Hide) -->
-                        <button
-                            type="button"
-                            @click="togglePlayPause()"
-                            :aria-label="userPaused ? 'Play slide rotation' : 'Pause slide rotation'"
-                            :aria-pressed="userPaused"
-                            class="flex items-center justify-center w-8 h-8 rounded-full bg-white/20 text-white hover:bg-brand-yellow hover:text-slate-900 transition focus:outline-none focus:ring-2 focus:ring-brand-yellow"
-                        >
-                            <svg x-show="!userPaused" class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                                <path d="M6 4h4v16H6V4zm8 0h4v16h-4V4z"/>
-                            </svg>
-                            <svg x-show="userPaused" class="w-3.5 h-3.5 ml-0.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true" style="display: none;">
-                                <path d="M8 5v14l11-7z"/>
-                            </svg>
-                        </button>
-                    </div>
-
-                    <!-- Quick Highlights Strip (Hours, Payment, Real Completed Deliveries) -->
-                    <div class="flex flex-wrap items-center justify-center md:justify-end gap-4 sm:gap-6 text-xs text-white">
-                        @if ($hoursDaily)
-                            <div class="flex items-center gap-2">
-                                <span class="w-2 h-2 rounded-full bg-brand-yellow"></span>
-                                <span><strong class="text-brand-yellow">{{ $hoursDaily }}</strong> <span class="text-sky-100">Daily</span></span>
-                            </div>
-                        @endif
-
-                        @if ($paymentNote)
-                            <div class="flex items-center gap-2">
-                                <span class="w-2 h-2 rounded-full bg-brand-yellow"></span>
-                                <span><strong class="text-brand-yellow">{{ $paymentNote }}</strong> <span class="text-sky-100">at Doorstep</span></span>
-                            </div>
-                        @endif
-
-                        @if (setting('show_completed_orders_stat') === '1' && $completedDeliveriesCount > 0)
-                            <div class="flex items-center gap-2 bg-white/15 px-3 py-1 rounded-full border border-white/20">
-                                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                                <span class="font-bold text-brand-yellow">{{ $completedDeliveriesCount }} deliveries completed</span>
-                            </div>
-                        @endif
+        <!-- SLIDE 3: MOBILES & GADGETS -->
+        <div x-show="current === 2" x-cloak role="group" aria-roledescription="slide" aria-label="3 of 3" class="relative z-10">
+            <div class="max-w-[1180px] mx-auto px-4 sm:px-6 pt-12 pb-28 sm:pb-36 grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                <div>
+                    <span class="inline-block bg-white text-hds-red font-extrabold text-xs sm:text-sm px-4 py-1.5 rounded-full shadow-xs mb-3.5">
+                        Mobiles and accessories
+                    </span>
+                    <h2 class="font-heading font-extrabold text-3xl sm:text-5xl lg:text-6xl text-hds-ink leading-tight mb-3">
+                        Phones and gadgets, <em class="not-italic text-hds-red">delivered.</em>
+                    </h2>
+                    <p class="text-base sm:text-lg text-[#17385a] max-w-lg mb-6 leading-relaxed">
+                        Tell us the brand and model. We purchase it from the tech shop you choose and bring it directly to your doorstep.
+                    </p>
+                    <div class="flex flex-wrap items-center gap-3.5">
+                        <a href="{{ $waOrderUrl }}" target="_blank" rel="noopener" class="hds-btn hds-btn-wa">
+                            Order a phone
+                        </a>
+                        <a href="{{ route('shop.index') }}" class="hds-btn hds-btn-white">
+                            Browse tech catalog
+                        </a>
                     </div>
                 </div>
+
+                <!-- Gadget Scene -->
+                <div class="w-full max-w-[480px] mx-auto block py-6 animate-hds-float" aria-hidden="true">
+                    <div class="bg-gradient-to-br from-hds-sky2 to-white rounded-3xl p-8 border-2 border-white shadow-xl flex flex-col items-center justify-center text-center">
+                        <div class="w-20 h-20 rounded-2xl bg-white shadow-sm flex items-center justify-center text-4xl mb-4">
+                            📱
+                        </div>
+                        <h3 class="font-heading font-extrabold text-xl text-hds-ink mb-1">
+                            Genuine Gadgets & Accessories
+                        </h3>
+                        <p class="text-xs text-hds-muted max-w-xs">
+                            Chargers, earbuds, powerbanks, and smartphones with original shop receipts.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slider Controls: Prev/Next, Dots, and Pause/Play Toggle Button -->
+        <div class="absolute left-0 right-0 bottom-6 z-20">
+            <div class="max-w-[1180px] mx-auto px-4 sm:px-6 flex items-center gap-3">
+                <button
+                    type="button"
+                    @click="prev(); startAutoplay()"
+                    aria-label="Previous slide"
+                    class="w-10 h-10 rounded-full border-2 border-hds-ink bg-white text-hds-ink hover:bg-hds-sun hover:border-hds-sun font-bold text-xl flex items-center justify-center transition focus:outline-none focus:ring-2 focus:ring-hds-red"
+                >
+                    &lsaquo;
+                </button>
+                <button
+                    type="button"
+                    @click="next(); startAutoplay()"
+                    aria-label="Next slide"
+                    class="w-10 h-10 rounded-full border-2 border-hds-ink bg-white text-hds-ink hover:bg-hds-sun hover:border-hds-sun font-bold text-xl flex items-center justify-center transition focus:outline-none focus:ring-2 focus:ring-hds-red"
+                >
+                    &rsaquo;
+                </button>
+
+                <!-- Indicator Dots -->
+                <div class="flex items-center gap-2 ml-1" role="tablist" aria-label="Slider tabs">
+                    <template x-for="(label, idx) in slideLabels" :key="idx">
+                        <button
+                            type="button"
+                            @click="goTo(idx)"
+                            :aria-label="'Go to slide ' + (idx + 1) + ': ' + label"
+                            :aria-current="current === idx ? 'true' : 'false'"
+                            class="w-3.5 h-3.5 rounded-full border-2 border-hds-ink transition-colors cursor-pointer"
+                            :class="current === idx ? 'bg-hds-red border-hds-red' : 'bg-white hover:bg-slate-200'"
+                        ></button>
+                    </template>
+                </div>
+
+                <!-- Accessible Pause/Play Toggle Button (WCAG 2.2.2 Pause, Stop, Hide) -->
+                <button
+                    type="button"
+                    @click="togglePlayPause()"
+                    :aria-label="userPaused ? 'Play slide rotation' : 'Pause slide rotation'"
+                    :aria-pressed="userPaused"
+                    class="ml-auto px-4 py-2 rounded-full border-2 border-hds-ink bg-white text-hds-ink hover:bg-hds-sun hover:border-hds-sun font-bold text-xs flex items-center gap-1.5 transition focus:outline-none focus:ring-2 focus:ring-hds-red"
+                >
+                    <svg x-show="!userPaused" class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M6 4h4v16H6V4zm8 0h4v16h-4V4z"/>
+                    </svg>
+                    <svg x-show="userPaused" class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true" style="display: none;">
+                        <path d="M8 5v14l11-7z"/>
+                    </svg>
+                    <span x-text="userPaused ? 'Play' : 'Pause'">Pause</span>
+                </button>
             </div>
         </div>
     </section>
 
-    <!-- SECTION 2: ORDER FORM STYLED AS A FRIENDLY DELIVERY SLIP -->
-    <section id="order" class="py-16 lg:py-24 bg-gradient-to-b from-brand-sky-light to-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-10">
-                <span class="inline-flex items-center gap-1.5 text-xs uppercase font-extrabold tracking-widest text-brand-sky-deep bg-brand-sky-tint border border-sky-200 px-3.5 py-1 rounded-full">
-                    <span class="w-1.5 h-1.5 rounded-full bg-brand-red"></span>
-                    Instant Dispatch Slip
+    <!-- SECTION 2: OVERLAPPING QUICK-SERVICE STRIP (.strip with .q cards) -->
+    <div class="relative z-20 -mt-12 sm:-mt-14 max-w-[1180px] mx-auto px-4 sm:px-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <!-- Feature 1: Any shop -->
+            <div class="bg-white rounded-[20px] p-5 shadow-[0_12px_30px_rgba(15,42,71,0.12)] border border-hds-line flex items-start gap-3.5 hover:-translate-y-1.5 transition-transform duration-200">
+                <span class="flex-none w-12 h-12 rounded-2xl bg-hds-sky2 flex items-center justify-center">
+                    <svg class="w-6 h-6 stroke-hds-red fill-none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M3 9l2-5h14l2 5M4 9v11h16V9M9 20v-6h6v6"/>
+                    </svg>
                 </span>
-                <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-slate-900 mt-3 mb-3">
-                    Place Your Delivery Order
-                </h2>
-                <p class="text-gray-600 text-sm sm:text-base">
-                    Fill in the details below. Our team receives your slip immediately and contacts you with the assigned rider details.
-                </p>
+                <div>
+                    <h3 class="font-heading font-extrabold text-base text-hds-ink">Any shop, any amount</h3>
+                    <p class="text-xs text-hds-muted mt-0.5 leading-snug">Pick the store, mart or shop.</p>
+                </div>
             </div>
 
-            <!-- Delivery Slip Component -->
+            <!-- Feature 2: Surprise gifts -->
+            <div class="bg-white rounded-[20px] p-5 shadow-[0_12px_30px_rgba(15,42,71,0.12)] border border-hds-line flex items-start gap-3.5 hover:-translate-y-1.5 transition-transform duration-200">
+                <span class="flex-none w-12 h-12 rounded-2xl bg-hds-sky2 flex items-center justify-center">
+                    <svg class="w-6 h-6 stroke-hds-red fill-none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M3 9h18v4H3zM5 13h14v8H5zM12 9v12M12 9c-3-5-6-1-3 0M12 9c3-5 6-1 3 0"/>
+                    </svg>
+                </span>
+                <div>
+                    <h3 class="font-heading font-extrabold text-base text-hds-ink">Surprise deliveries</h3>
+                    <p class="text-xs text-hds-muted mt-0.5 leading-snug">Gifts for your loved ones.</p>
+                </div>
+            </div>
+
+            <!-- Feature 3: Contactless -->
+            <div class="bg-white rounded-[20px] p-5 shadow-[0_12px_30px_rgba(15,42,71,0.12)] border border-hds-line flex items-start gap-3.5 hover:-translate-y-1.5 transition-transform duration-200">
+                <span class="flex-none w-12 h-12 rounded-2xl bg-hds-sky2 flex items-center justify-center">
+                    <svg class="w-6 h-6 stroke-hds-red fill-none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/>
+                    </svg>
+                </span>
+                <div>
+                    <h3 class="font-heading font-extrabold text-base text-hds-ink">Contactless delivery</h3>
+                    <p class="text-xs text-hds-muted mt-0.5 leading-snug">Safe handover at your door.</p>
+                </div>
+            </div>
+
+            <!-- Feature 4: Order on WhatsApp -->
+            <div class="bg-white rounded-[20px] p-5 shadow-[0_12px_30px_rgba(15,42,71,0.12)] border border-hds-line flex items-start gap-3.5 hover:-translate-y-1.5 transition-transform duration-200">
+                <span class="flex-none w-12 h-12 rounded-2xl bg-hds-sky2 flex items-center justify-center">
+                    <svg class="w-6 h-6 stroke-hds-red fill-none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M4 5h16v11H9l-5 4z"/>
+                    </svg>
+                </span>
+                <div>
+                    <h3 class="font-heading font-extrabold text-base text-hds-ink">Order on WhatsApp</h3>
+                    <p class="text-xs text-hds-muted mt-0.5 leading-snug">Message us and we reply.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION 3: EMBEDDED DELIVERY ORDER FORM CARD (.ord / #order) -->
+    <section id="order" class="py-16 sm:py-20">
+        <div class="max-w-[1180px] mx-auto px-4 sm:px-6">
             <x-order-slip />
         </div>
     </section>
 
-    <!-- SECTION 3: SERVICES -->
-    <section id="services" class="py-16 lg:py-24 bg-white border-y border-sky-100">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+    <!-- SECTION 4: SHOP BY CATEGORY TILES (#shop) -->
+    <section id="shop" class="py-12 sm:py-16 bg-white border-y border-hds-line">
+        <div class="max-w-[1180px] mx-auto px-4 sm:px-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
                 <div>
-                    <span class="inline-flex items-center gap-1.5 text-xs uppercase font-extrabold tracking-widest text-brand-purple-deep bg-brand-purple-light border border-brand-purple/30 px-3.5 py-1 rounded-full">
-                        What We Deliver
-                    </span>
-                    <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-slate-900 mt-3">
-                        Our Delivery Services
+                    <h2 class="font-heading font-extrabold text-2xl sm:text-4xl text-hds-ink mb-1.5">
+                        Shop by category
                     </h2>
+                    <p class="text-sm text-hds-muted max-w-xl">
+                        Added and updated by the admin, so customers always see what is available.
+                    </p>
                 </div>
-                <p class="text-gray-600 text-sm max-w-md">
-                    Whatever you need moved or picked up in Hyderabad, our friendly riders have got you covered safely and promptly.
-                </p>
-            </div>
-
-            <!-- Services Grid -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                @foreach ($services as $service)
-                    <x-service-card :service="$service" />
-                @endforeach
-            </div>
-        </div>
-    </section>
-
-    <!-- SECTION 4: HOW IT WORKS (3 STEPS WITH FRIENDLY DELIVERY VISUALS) -->
-    <section class="py-16 lg:py-24 bg-brand-sky-light">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-14">
-                <span class="text-xs uppercase font-extrabold tracking-widest text-brand-sky-deep bg-brand-sky-tint border border-sky-200 px-3.5 py-1 rounded-full">
-                    Simple 3-Step Process
-                </span>
-                <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-slate-900 mt-3 mb-3">
-                    How {{ setting('site_name', 'HDS Hyderabad') }} Works
-                </h2>
-                <p class="text-gray-600 text-sm sm:text-base">
-                    No complicated apps or signups. Just order, let our rider do the legwork, and receive your items at your door.
-                </p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <x-step-card
-                    step="1"
-                    :title="setting('step_1_title', '1. Tell Us What You Need')"
-                    :description="setting('step_1_desc', 'Fill out our quick delivery slip or send a message via WhatsApp detailing the shop name and items you require.')"
-                    icon="chat"
-                />
-                <x-step-card
-                    step="2"
-                    :title="setting('step_2_title', '2. Rider Purchases & Picks Up')"
-                    :description="setting('step_2_desc', 'Our rider heads straight to the designated store or pickup address, inspects the items, and obtains the receipt.')"
-                    icon="bike"
-                />
-                <x-step-card
-                    step="3"
-                    :title="setting('step_3_title', '3. Doorstep Handover')"
-                    :description="setting('step_3_desc', 'Your delivery arrives at your door. Inspect your items, verify the original store bill, and settle the payment in cash.')"
-                    icon="check"
-                />
-            </div>
-        </div>
-    </section>
-
-    <!-- SECTION 5: TESTIMONIALS -->
-    <section class="py-16 lg:py-24 bg-white border-t border-sky-100">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-14">
-                <span class="text-xs uppercase font-extrabold tracking-widest text-brand-red bg-brand-red-light border border-brand-red/30 px-3.5 py-1 rounded-full">
-                    Customer Trust
-                </span>
-                <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-slate-900 mt-3 mb-3">
-                    What Hyderabad Says
-                </h2>
-                <p class="text-gray-600 text-sm sm:text-base">
-                    Read feedback from residents, families, and local vendors who count on our daily delivery service.
-                </p>
-            </div>
-
-            <!-- Testimonials Grid -->
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                @foreach ($testimonials as $testimonial)
-                    <x-testimonial-card :testimonial="$testimonial" />
-                @endforeach
-            </div>
-        </div>
-    </section>
-
-    <!-- SECTION 6: CONTACT & HOURS -->
-    <section id="contact-hours" class="py-16 lg:py-24 bg-gradient-to-b from-brand-sky-light to-white border-t border-sky-100">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
-                <!-- Left: Hours & Coverage Info -->
-                <div class="space-y-6">
-                    <div>
-                        <span class="text-xs uppercase font-extrabold tracking-widest text-brand-sky-deep bg-brand-sky-tint border border-sky-200 px-3.5 py-1 rounded-full">
-                            Operating Schedule
-                        </span>
-                        <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-slate-900 mt-3 mb-3">
-                            Hours & Contact Details
-                        </h2>
-                        <p class="text-gray-600 text-sm leading-relaxed">
-                            We operate daily throughout Hyderabad. Have questions or need a custom delivery quote? Reach out to our team.
-                        </p>
-                    </div>
-
-                    <!-- Hours Card -->
-                    <div class="bg-white rounded-2xl p-6 border-2 border-sky-100 shadow-xs space-y-4">
-                        <h3 class="font-heading font-extrabold text-lg text-slate-900 flex items-center gap-2">
-                            <span>🕒</span> Business Hours
-                        </h3>
-                        <div class="space-y-3 text-sm">
-                            @if ($hoursDaily)
-                                <div class="flex justify-between items-center py-2 border-b border-sky-50">
-                                    <span class="font-semibold text-gray-700">Saturday — Thursday</span>
-                                    <span class="font-extrabold text-brand-sky-deep">{{ $hoursDaily }}</span>
-                                </div>
-                            @endif
-                            @if ($hoursFriday || $hoursFridayNote)
-                                <div class="flex justify-between items-start py-2 border-b border-sky-50">
-                                    <div>
-                                        <span class="font-semibold text-gray-700 block">Friday Hours</span>
-                                        @if ($hoursFridayNote)
-                                            <span class="text-xs text-amber-700 italic block mt-0.5">{{ $hoursFridayNote }}</span>
-                                        @endif
-                                    </div>
-                                    @if ($hoursFriday)
-                                        <span class="font-extrabold text-brand-sky-deep text-right">{{ $hoursFriday }}</span>
-                                    @endif
-                                </div>
-                            @endif
-                        </div>
-                    </div>
-
-                    <!-- Direct Contact Card -->
-                    <div class="bg-white rounded-2xl p-6 border-2 border-sky-100 shadow-xs space-y-4">
-                        <h3 class="font-heading font-extrabold text-lg text-slate-900 flex items-center gap-2">
-                            <span>📞</span> Quick Assistance
-                        </h3>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
-                            @if ($sitePhone)
-                                <a href="tel:{{ preg_replace('/[^\d+]/', '', $sitePhone) }}" class="p-3.5 rounded-xl bg-brand-sky-light hover:bg-brand-yellow-light border border-sky-200 transition block">
-                                    <span class="block text-xs text-brand-sky-deep font-extrabold uppercase">Phone</span>
-                                    <span class="font-bold text-slate-900">{{ $sitePhone }}</span>
-                                </a>
-                            @endif
-                            @if ($whatsappClean)
-                                <a href="https://wa.me/{{ $whatsappClean }}" target="_blank" rel="noopener" class="p-3.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 transition block">
-                                    <span class="block text-xs text-emerald-800 font-bold uppercase">WhatsApp</span>
-                                    <span class="font-bold text-emerald-700">+{{ $siteWhatsApp }}</span>
-                                </a>
-                            @endif
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Right: Sky-Blue Brand Coverage Card & Friendly Delivery Pin Visual -->
                 <div>
-                    <!-- TODO: Embed real Google Maps iframe once client provides verified business address coordinates -->
-                    <div class="bg-gradient-to-br from-sky-500 via-sky-600 to-sky-700 rounded-3xl p-8 sm:p-12 text-center text-white relative overflow-hidden shadow-xl border-4 border-brand-yellow/80 flex flex-col items-center justify-center min-h-[380px]">
-                        <div class="absolute -right-12 -top-12 w-48 h-48 rounded-full bg-white/15 blur-2xl pointer-events-none"></div>
-                        <div class="w-16 h-16 rounded-2xl bg-white text-red-500 flex items-center justify-center text-3xl mb-4 shadow-md">
-                            📍
-                        </div>
-                        <h3 class="font-heading font-bold text-2xl text-white mb-2">
-                            Hyderabad City Coverage
+                    <a href="{{ route('shop.index') }}" class="inline-flex items-center gap-1.5 font-bold text-sm text-hds-navy hover:text-hds-red transition">
+                        <span>View complete shop catalog</span>
+                        <span>&rarr;</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Colorful Category Grid (Pastel tiles per approved reference) -->
+            <div class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+                @php
+                    $pastelColors = ['bg-[#cfeefc]', 'bg-[#ffe9a8]', 'bg-[#d4f5dc]', 'bg-[#ffd9e2]'];
+                @endphp
+                @forelse ($categories as $index => $category)
+                    <a href="{{ route('shop.category', $category) }}" class="{{ $pastelColors[$index % count($pastelColors)] }} rounded-[22px] p-6 text-center text-hds-ink transition-transform duration-200 hover:-translate-y-2 hover:-rotate-1 block shadow-xs group">
+                        <span class="w-14 h-14 rounded-2xl bg-white/70 mx-auto mb-3 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                            @if ($category->slug === 'mobiles' || str_contains(strtolower($category->name), 'mobile'))
+                                📱
+                            @elseif ($category->slug === 'accessories' || str_contains(strtolower($category->name), 'access'))
+                                🔌
+                            @elseif ($category->slug === 'grocery' || str_contains(strtolower($category->name), 'groc'))
+                                🛍️
+                            @elseif ($category->slug === 'cakes' || str_contains(strtolower($category->name), 'cake') || str_contains(strtolower($category->name), 'gift'))
+                                🎂
+                            @else
+                                📦
+                            @endif
+                        </span>
+                        <h3 class="font-heading font-extrabold text-lg text-hds-ink leading-tight">
+                            {{ $category->name }}
                         </h3>
-                        @if ($coverageAreas)
-                            <p class="text-sky-50 text-sm max-w-sm mb-6 leading-relaxed">
-                                {{ $coverageAreas }}
-                            </p>
-                        @endif
+                        <small class="block font-sans font-bold text-xs text-hds-muted mt-1">
+                            View products
+                        </small>
+                    </a>
+                @empty
+                    <!-- Fallback reference tiles if database has no active categories yet -->
+                    <a href="{{ route('shop.index') }}" class="bg-[#cfeefc] rounded-[22px] p-6 text-center text-hds-ink hover:-translate-y-2 transition block">
+                        <span class="text-3xl block mb-2">📱</span>
+                        <h3 class="font-heading font-extrabold text-lg">Mobiles</h3>
+                        <small class="block font-bold text-xs text-hds-muted mt-1">View products</small>
+                    </a>
+                    <a href="{{ route('shop.index') }}" class="bg-[#ffe9a8] rounded-[22px] p-6 text-center text-hds-ink hover:-translate-y-2 transition block">
+                        <span class="text-3xl block mb-2">🔌</span>
+                        <h3 class="font-heading font-extrabold text-lg">Accessories</h3>
+                        <small class="block font-bold text-xs text-hds-muted mt-1">View products</small>
+                    </a>
+                    <a href="{{ route('shop.index') }}" class="bg-[#d4f5dc] rounded-[22px] p-6 text-center text-hds-ink hover:-translate-y-2 transition block">
+                        <span class="text-3xl block mb-2">🛍️</span>
+                        <h3 class="font-heading font-extrabold text-lg">Grocery</h3>
+                        <small class="block font-bold text-xs text-hds-muted mt-1">View products</small>
+                    </a>
+                    <a href="{{ route('shop.index') }}" class="bg-[#ffd9e2] rounded-[22px] p-6 text-center text-hds-ink hover:-translate-y-2 transition block">
+                        <span class="text-3xl block mb-2">🎂</span>
+                        <h3 class="font-heading font-extrabold text-lg">Cakes & Gifts</h3>
+                        <small class="block font-bold text-xs text-hds-muted mt-1">View products</small>
+                    </a>
+                @endforelse
+            </div>
+        </div>
+    </section>
 
-                        <!-- Map coming soon placeholder box -->
-                        <div class="bg-white/20 backdrop-blur-sm border-2 border-dashed border-brand-yellow rounded-xl px-6 py-4 text-xs font-extrabold tracking-wider uppercase text-brand-yellow">
-                            Map Coming Soon — Serving All Hyderabad City
-                        </div>
+    <!-- SECTION 5: SURPRISE GIFT DELIVERY BAND (#gifts) -->
+    <section id="gifts" class="py-14 sm:py-18">
+        <div class="max-w-[1180px] mx-auto px-4 sm:px-6">
+            <div class="bg-gradient-to-br from-[#ffe3ea] via-[#fff0f4] to-[#fff3d6] rounded-[32px] p-8 sm:p-12 grid grid-cols-1 lg:grid-cols-2 gap-8 items-center border border-pink-100 shadow-sm">
+                <div>
+                    <span class="inline-block bg-white text-hds-red font-extrabold text-xs px-3.5 py-1.5 rounded-full shadow-xs mb-3">
+                        Surprise gift delivery
+                    </span>
+                    <h2 class="font-heading font-extrabold text-2xl sm:text-4xl text-hds-ink mb-3 leading-tight">
+                        A gift that arrives with a smile.
+                    </h2>
+                    <p class="text-sm sm:text-base text-hds-ink/80 max-w-lg mb-6 leading-relaxed">
+                        Tell us who it is for, what to buy and where to deliver in Hyderabad. We collect it, wrap it where possible, and hand it over with utmost care.
+                    </p>
+                    <a href="{{ $waOrderUrl }}" target="_blank" rel="noopener" class="hds-btn hds-btn-wa">
+                        Plan a surprise
+                    </a>
+                </div>
 
-                        @if ($siteAddress)
-                            <p class="text-[11px] text-sky-100 mt-4">
-                                Address: {{ $siteAddress }}
-                            </p>
-                        @endif
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="bg-white/80 backdrop-blur-xs rounded-2xl p-6 text-center border border-pink-200/60 shadow-xs flex flex-col items-center justify-center">
+                        <span class="text-4xl mb-2">💐</span>
+                        <h3 class="font-heading font-bold text-base text-hds-ink">Fresh Bouquets</h3>
+                        <p class="text-xs text-hds-muted mt-1">Local flower arrangements</p>
+                    </div>
+                    <div class="bg-white/80 backdrop-blur-xs rounded-2xl p-6 text-center border border-pink-200/60 shadow-xs flex flex-col items-center justify-center">
+                        <span class="text-4xl mb-2">🎂</span>
+                        <h3 class="font-heading font-bold text-base text-hds-ink">Bakeries</h3>
+                        <p class="text-xs text-hds-muted mt-1">Bombay Bakery cakes & sweets</p>
                     </div>
                 </div>
             </div>
         </div>
     </section>
+
+    <!-- SECTION 6: SHOPS AND BRANDS WE BUY FROM (#brands) -->
+    <section id="brands" class="py-12 bg-white border-y border-hds-line overflow-hidden">
+        <div class="max-w-[1180px] mx-auto px-4 sm:px-6 mb-6">
+            <h2 class="font-heading font-extrabold text-2xl sm:text-3xl text-hds-ink mb-1.5">
+                Shops and brands we buy from for you
+            </h2>
+            <p class="text-sm text-hds-muted max-w-xl">
+                Ask for any shop or brand in Hyderabad. A few popular local stores our riders visit daily:
+            </p>
+        </div>
+
+        <!-- Continuous Marquee with Real Hyderabad Brands / Shops -->
+        <div class="overflow-hidden mask-[linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)] select-none">
+            <div class="animate-hds-marquee py-2">
+                <span class="bg-white border-2 border-hds-line rounded-full px-6 py-2.5 font-heading font-bold text-sm text-hds-muted whitespace-nowrap shadow-xs">Bombay Bakery</span>
+                <span class="bg-white border-2 border-hds-line rounded-full px-6 py-2.5 font-heading font-bold text-sm text-hds-muted whitespace-nowrap shadow-xs">Imtiaz Super Market</span>
+                <span class="bg-white border-2 border-hds-line rounded-full px-6 py-2.5 font-heading font-bold text-sm text-hds-muted whitespace-nowrap shadow-xs">Chhotu Chaiwala</span>
+                <span class="bg-white border-2 border-hds-line rounded-full px-6 py-2.5 font-heading font-bold text-sm text-hds-muted whitespace-nowrap shadow-xs">Dilpasand Sweets</span>
+                <span class="bg-white border-2 border-hds-line rounded-full px-6 py-2.5 font-heading font-bold text-sm text-hds-muted whitespace-nowrap shadow-xs">United Bakers</span>
+                <span class="bg-white border-2 border-hds-line rounded-full px-6 py-2.5 font-heading font-bold text-sm text-hds-muted whitespace-nowrap shadow-xs">Cafe George</span>
+                <span class="bg-white border-2 border-hds-line rounded-full px-6 py-2.5 font-heading font-bold text-sm text-hds-muted whitespace-nowrap shadow-xs">Latifabad Super Store</span>
+                <span class="bg-white border-2 border-hds-line rounded-full px-6 py-2.5 font-heading font-bold text-sm text-hds-muted whitespace-nowrap shadow-xs">Saddar Electronic Market</span>
+                <!-- Duplicate set for seamless continuous marquee loop -->
+                <span class="bg-white border-2 border-hds-line rounded-full px-6 py-2.5 font-heading font-bold text-sm text-hds-muted whitespace-nowrap shadow-xs">Bombay Bakery</span>
+                <span class="bg-white border-2 border-hds-line rounded-full px-6 py-2.5 font-heading font-bold text-sm text-hds-muted whitespace-nowrap shadow-xs">Imtiaz Super Market</span>
+                <span class="bg-white border-2 border-hds-line rounded-full px-6 py-2.5 font-heading font-bold text-sm text-hds-muted whitespace-nowrap shadow-xs">Chhotu Chaiwala</span>
+                <span class="bg-white border-2 border-hds-line rounded-full px-6 py-2.5 font-heading font-bold text-sm text-hds-muted whitespace-nowrap shadow-xs">Dilpasand Sweets</span>
+                <span class="bg-white border-2 border-hds-line rounded-full px-6 py-2.5 font-heading font-bold text-sm text-hds-muted whitespace-nowrap shadow-xs">United Bakers</span>
+                <span class="bg-white border-2 border-hds-line rounded-full px-6 py-2.5 font-heading font-bold text-sm text-hds-muted whitespace-nowrap shadow-xs">Cafe George</span>
+                <span class="bg-white border-2 border-hds-line rounded-full px-6 py-2.5 font-heading font-bold text-sm text-hds-muted whitespace-nowrap shadow-xs">Latifabad Super Store</span>
+                <span class="bg-white border-2 border-hds-line rounded-full px-6 py-2.5 font-heading font-bold text-sm text-hds-muted whitespace-nowrap shadow-xs">Saddar Electronic Market</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 7: HOW IT WORKS (#how) -->
+    <section id="how" class="py-16 sm:py-20">
+        <div class="max-w-[1180px] mx-auto px-4 sm:px-6">
+            <div class="text-center max-w-xl mx-auto mb-12">
+                <h2 class="font-heading font-extrabold text-2xl sm:text-4xl text-hds-ink mb-2">
+                    How HDS Hyderabad Works
+                </h2>
+                <p class="text-sm text-hds-muted">
+                    Four simple steps to your doorstep.
+                </p>
+            </div>
+
+            <!-- 4 Dashed Step Cards (.st) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 pt-4">
+                <x-step-card step="1" title="Tell us what you need" description="Message us on WhatsApp or fill out the delivery slip with your items." />
+                <x-step-card step="2" title="We confirm the charge" description="You hear the fair distance-based delivery charge first before dispatch." />
+                <x-step-card step="3" title="Rider buys and collects" description="Our rider heads straight to the shop you chose and picks up your order." />
+                <x-step-card step="4" title="Delivered to your door" description="Fast doorstep handover with the original store receipt and cash settlement." />
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 8: TRUST BAND (.trust) -->
+    <section class="py-8">
+        <div class="max-w-[1180px] mx-auto px-4 sm:px-6">
+            <div class="bg-hds-navy text-white rounded-[32px] p-8 sm:p-12 grid grid-cols-1 md:grid-cols-3 gap-8 text-center shadow-md">
+                <div>
+                    <b class="block font-heading font-extrabold text-3xl sm:text-4xl text-hds-sun mb-1">
+                        4.4K+
+                    </b>
+                    <span class="text-sm text-slate-200">Followers on our Facebook page</span>
+                </div>
+                <div>
+                    <b class="block font-heading font-extrabold text-3xl sm:text-4xl text-hds-sun mb-1">
+                        4
+                    </b>
+                    <span class="text-sm text-slate-200">Cities & towns served: Hyderabad, Kotri, Jamshoro, Tando Jam</span>
+                </div>
+                <div>
+                    @if (setting('show_completed_orders_stat', '0') === '1' && $completedDeliveriesCount > 0)
+                        <b class="block font-heading font-extrabold text-3xl sm:text-4xl text-hds-sun mb-1">
+                            {{ $completedDeliveriesCount }}+
+                        </b>
+                        <span class="text-sm text-slate-200">deliveries completed</span>
+                    @else
+                        <b class="block font-heading font-extrabold text-3xl sm:text-4xl text-hds-sun mb-1">
+                            Daily
+                        </b>
+                        <span class="text-sm text-slate-200">On-demand orders by WhatsApp</span>
+                    @endif
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 9: ACTIVE SERVICES LIST -->
+    @if ($services->isNotEmpty())
+        <section class="py-14 sm:py-18 bg-white border-y border-hds-line">
+            <div class="max-w-[1180px] mx-auto px-4 sm:px-6">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+                    <div>
+                        <span class="inline-block bg-hds-sky2 text-hds-navy font-extrabold text-xs px-3.5 py-1.5 rounded-full mb-2">
+                            Dedicated Fleets
+                        </span>
+                        <h2 class="font-heading font-extrabold text-2xl sm:text-4xl text-hds-ink">
+                            Our Delivery Services
+                        </h2>
+                    </div>
+                    <a href="{{ route('services') }}" class="inline-flex items-center gap-1.5 font-bold text-sm text-hds-navy hover:text-hds-red transition">
+                        <span>All services & pricing details</span>
+                        <span>&rarr;</span>
+                    </a>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    @foreach ($services as $service)
+                        <x-service-card :service="$service" />
+                    @endforeach
+                </div>
+            </div>
+        </section>
+    @endif
+
+    <!-- SECTION 10: CUSTOMER TESTIMONIALS -->
+    @if ($testimonials->isNotEmpty())
+        <section class="py-16 sm:py-20">
+            <div class="max-w-[1180px] mx-auto px-4 sm:px-6">
+                <div class="text-center max-w-xl mx-auto mb-10">
+                    <h2 class="font-heading font-extrabold text-2xl sm:text-4xl text-hds-ink mb-2">
+                        What customers say
+                    </h2>
+                    <p class="text-sm text-hds-muted">
+                        Real experiences from our customers across Hyderabad.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    @foreach ($testimonials as $testimonial)
+                        <x-testimonial-card :testimonial="$testimonial" />
+                    @endforeach
+                </div>
+            </div>
+        </section>
+    @endif
+
+    <!-- SECTION 11: YELLOW CTA STRIP (.cta / #contact) -->
+    <div class="max-w-[1180px] mx-auto px-4 sm:px-6 pb-16">
+        <div class="bg-hds-sun text-hds-navy rounded-[32px] p-8 sm:p-12 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-md">
+            <div>
+                <h2 class="font-heading font-extrabold text-2xl sm:text-4xl mb-1.5 leading-tight">
+                    Ready to order?
+                </h2>
+                @if ($siteWhatsApp)
+                    <p class="text-base sm:text-lg font-bold text-hds-ink">
+                        Message us on WhatsApp {{ $siteWhatsApp }}
+                    </p>
+                @else
+                    <p class="text-base sm:text-lg font-bold text-hds-ink">
+                        Our riders are ready across Hyderabad.
+                    </p>
+                @endif
+            </div>
+
+            <a href="{{ $waOrderUrl }}" target="_blank" rel="noopener" class="hds-btn hds-btn-wa text-base py-3.5 px-7 shrink-0">
+                Order on WhatsApp
+            </a>
+        </div>
+    </div>
 </x-public-layout>

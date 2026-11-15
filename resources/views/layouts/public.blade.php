@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="scroll-smooth">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="scroll-smooth overflow-x-hidden">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -136,7 +136,7 @@
     <!-- Scripts & Styles -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="bg-hds-bg font-sans text-hds-ink antialiased flex flex-col min-h-screen selection:bg-hds-sun selection:text-hds-navy">
+<body class="bg-hds-bg font-sans text-hds-ink antialiased flex flex-col min-h-screen selection:bg-hds-sun selection:text-hds-navy overflow-x-hidden w-full max-w-full">
     <!-- Top Navy Announcement / Contact Bar (.bar) -->
     @php
         $announcement = setting('announcement_text');
@@ -145,35 +145,33 @@
         $siteWhatsApp = setting('whatsapp', config('hds.whatsapp'));
         $coverageAreas = setting('coverage_areas', 'Serving Hyderabad, Kotri, Jamshoro and Tando Jam');
     @endphp
-    <div class="bg-hds-navy text-white text-xs sm:text-sm py-2 px-4 border-b border-hds-navy">
-        <div class="max-w-[1180px] mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
-            <div class="flex items-center gap-3 text-center sm:text-left font-semibold text-slate-200">
-                @if ($announcement)
-                    <span>{{ $announcement }}</span>
-                @else
-                    <span>Serving Hyderabad, Kotri, Jamshoro and Tando Jam</span>
-                @endif
+    <div class="bg-hds-navy text-white text-xs py-2 px-3 sm:px-4 border-b border-hds-navy">
+        <div class="max-w-[1180px] mx-auto flex flex-col sm:flex-row justify-between items-center gap-1.5 sm:gap-2">
+            <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 text-center sm:text-left font-semibold text-slate-200">
+                <span>{{ $announcement ?: 'Serving Hyderabad, Kotri, Jamshoro and Tando Jam' }}</span>
                 @if ($dailyHours)
                     <span class="hidden md:inline text-slate-400">|</span>
                     <span class="hidden md:inline text-slate-300">🕒 {{ $dailyHours }}</span>
                 @endif
             </div>
-            <div class="flex items-center gap-4 text-xs font-bold">
+            <div class="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-xs font-bold text-center">
                 @if ($sitePhone)
-                    <a href="tel:{{ preg_replace('/[^\d+]/', '', $sitePhone) }}" class="text-white hover:text-hds-sun transition flex items-center gap-1">
-                        <span>Call</span> <span>{{ $sitePhone }}</span>
+                    <a href="tel:{{ preg_replace('/[^\d+]/', '', $sitePhone) }}" class="text-white hover:text-hds-sun transition">
+                        <span>📞</span> <span>{{ $sitePhone }}</span>
                     </a>
                 @endif
                 @if ($siteWhatsApp)
-                    <span class="text-slate-400 hidden sm:inline">|</span>
-                    <a href="https://wa.me/{{ preg_replace('/\D+/', '', $siteWhatsApp) }}" target="_blank" rel="noopener" class="text-white hover:text-hds-sun transition flex items-center gap-1">
-                        <span>WhatsApp</span> <span>{{ $siteWhatsApp }}</span>
+                    <span class="text-slate-400">|</span>
+                    <a href="https://wa.me/{{ preg_replace('/\D+/', '', $siteWhatsApp) }}" target="_blank" rel="noopener" class="text-white hover:text-hds-sun transition">
+                        <span>💬</span> <span>WhatsApp</span>
                     </a>
                 @endif
                 @auth
-                    <a href="{{ route('admin.dashboard') }}" class="text-hds-sun font-extrabold hover:underline ml-1">Admin Panel</a>
+                    <span class="text-slate-400">|</span>
+                    <a href="{{ route('admin.dashboard') }}" class="text-hds-sun font-extrabold hover:underline">Admin</a>
                 @else
-                    <a href="{{ route('login') }}" class="text-slate-300 hover:text-white ml-1 transition">Staff</a>
+                    <span class="text-slate-400">|</span>
+                    <a href="{{ route('login') }}" class="text-slate-300 hover:text-white transition">Staff</a>
                 @endauth
             </div>
         </div>
@@ -183,7 +181,7 @@
     <x-header />
 
     <!-- Main Page Content -->
-    <main class="flex-grow">
+    <main class="flex-grow overflow-x-hidden w-full max-w-full">
         {{ $slot }}
     </main>
 

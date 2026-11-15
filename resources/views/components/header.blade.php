@@ -6,20 +6,20 @@
 @endphp
 
 <header x-data="{ mobileOpen: false }" class="bg-white sticky top-0 z-30 border-b border-hds-line shadow-xs">
-    <div class="max-w-[1180px] mx-auto px-4 sm:px-6">
-        <div class="flex items-center justify-between h-20">
+    <div class="max-w-[1180px] mx-auto px-3 sm:px-6">
+        <div class="flex items-center justify-between h-16 sm:h-20 gap-2">
             <!-- Brand Logo Mark (Single element 'HDSH' per specification) -->
-            <a href="{{ route('home') }}" class="flex items-center gap-2.5 group select-none">
+            <a href="{{ route('home') }}" class="flex items-center gap-2 group select-none shrink-0">
                 @if ($logoImage = setting('logo_image'))
-                    <img src="{{ asset('storage/' . $logoImage) }}" alt="{{ setting('site_name', 'HDS Hyderabad') }}" class="h-10 w-auto object-contain rounded">
+                    <img src="{{ asset('storage/' . $logoImage) }}" alt="{{ setting('site_name', 'HDS Hyderabad') }}" class="h-9 sm:h-10 w-auto object-contain rounded">
                 @else
-                    <span class="font-heading font-extrabold text-3xl sm:text-4xl italic text-hds-red tracking-tight leading-none group-hover:scale-105 transition-transform duration-150">HDSH</span>
+                    <span class="font-heading font-extrabold text-2xl sm:text-4xl italic text-hds-red tracking-tight leading-none group-hover:scale-105 transition-transform duration-150">HDSH</span>
                 @endif
                 <div class="leading-tight">
-                    <span class="block font-heading font-bold text-sm sm:text-base text-hds-ink">
+                    <span class="block font-heading font-bold text-xs sm:text-base text-hds-ink">
                         {{ setting('site_name', 'HDS Hyderabad') }}
                     </span>
-                    <small class="block font-sans font-semibold text-[10px] sm:text-[11px] text-hds-muted tracking-wide">
+                    <small class="block font-sans font-semibold text-[9px] sm:text-[11px] text-hds-muted tracking-wide">
                         {{ setting('site_tagline', 'Home Delivery Services') }}
                     </small>
                 </div>
@@ -61,7 +61,7 @@
             </div>
 
             <!-- Mobile Hamburger Toggle -->
-            <div class="flex lg:hidden">
+            <div class="flex lg:hidden shrink-0">
                 <button @click="mobileOpen = !mobileOpen" type="button" class="p-2 rounded-xl text-hds-ink hover:bg-hds-sky2 transition focus:outline-none focus:ring-2 focus:ring-hds-red" aria-label="Toggle navigation menu">
                     <svg x-show="!mobileOpen" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16M4 18h16"/>
