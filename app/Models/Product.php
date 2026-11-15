@@ -105,7 +105,7 @@ class Product extends Model
     public function imageUrl(): ?string
     {
         if ($this->image && Storage::disk('public')->exists($this->image)) {
-            return Storage::disk('public')->url($this->image);
+            return asset('storage/'.$this->image);
         }
 
         return null;
