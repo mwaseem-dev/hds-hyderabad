@@ -22,19 +22,19 @@
 
                 <!-- Quick Highlights Strip -->
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-6 sm:pt-8 max-w-2xl">
-                    <div class="bg-white/85 backdrop-blur-xs rounded-2xl p-3.5 border border-sky-100 shadow-xs">
+                    <div class="bg-white/90 backdrop-blur-xs rounded-2xl p-3.5 border border-sky-100 shadow-xs">
                         <span class="block text-xl sm:text-2xl font-heading font-extrabold text-hds-navy">2017</span>
                         <span class="text-[11px] font-bold text-hds-muted uppercase tracking-wider">Established</span>
                     </div>
-                    <div class="bg-white/85 backdrop-blur-xs rounded-2xl p-3.5 border border-sky-100 shadow-xs">
+                    <div class="bg-white/90 backdrop-blur-xs rounded-2xl p-3.5 border border-sky-100 shadow-xs">
                         <span class="block text-xl sm:text-2xl font-heading font-extrabold text-hds-red">24/7</span>
                         <span class="text-[11px] font-bold text-hds-muted uppercase tracking-wider">Emergency Medicine</span>
                     </div>
-                    <div class="bg-white/85 backdrop-blur-xs rounded-2xl p-3.5 border border-sky-100 shadow-xs">
+                    <div class="bg-white/90 backdrop-blur-xs rounded-2xl p-3.5 border border-sky-100 shadow-xs">
                         <span class="block text-xl sm:text-2xl font-heading font-extrabold text-emerald-700">Rs. 80/km</span>
                         <span class="text-[11px] font-bold text-hds-muted uppercase tracking-wider">Outstation Rate</span>
                     </div>
-                    <div class="bg-white/85 backdrop-blur-xs rounded-2xl p-3.5 border border-sky-100 shadow-xs">
+                    <div class="bg-white/90 backdrop-blur-xs rounded-2xl p-3.5 border border-sky-100 shadow-xs">
                         <span class="block text-xl sm:text-2xl font-heading font-extrabold text-hds-navy">100%</span>
                         <span class="text-[11px] font-bold text-hds-muted uppercase tracking-wider">Direct Handover</span>
                     </div>
@@ -62,7 +62,7 @@
                     </p>
 
                     @if (setting('about_story_body'))
-                        <div class="pt-2 text-sm text-slate-600 border-t border-slate-100 space-y-2">
+                        <div class="pt-3 text-sm text-slate-600 border-t border-slate-100 space-y-2 leading-relaxed">
                             {!! nl2br(e(setting('about_story_body'))) !!}
                         </div>
                     @endif
@@ -75,12 +75,17 @@
                     <h3 class="font-heading font-extrabold text-xl text-hds-navy">
                         Our Core Promise
                     </h3>
-                    <p class="text-sm text-slate-700 leading-relaxed font-semibold">
-                        "Anything, from anywhere, and in any amount."
+                    <p class="text-base text-slate-900 font-extrabold leading-snug">
+                        “Anything, from anywhere, and in any amount.”
                     </p>
                     <p class="text-xs text-hds-muted leading-relaxed">
-                        No errand is too small, and no task is too complex. From daily meals to multi-city logistical runs, your items are in safe hands.
+                        No errand is too small, and no task is too complex. From daily household needs to multi-city logistics, your deliveries are handled with personal responsibility.
                     </p>
+                    <div class="pt-2">
+                        <a href="{{ route('home') }}#order" class="hds-btn hds-btn-sun text-xs py-2.5 px-6 shadow-xs">
+                            ⚡ Place an Order Now
+                        </a>
+                    </div>
                 </div>
             </div>
         </section>
@@ -101,7 +106,7 @@
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <!-- 2017 -->
-                <div class="bg-white rounded-3xl p-7 border-2 border-sky-100 shadow-sm relative overflow-hidden flex flex-col justify-between group hover:border-brand-sky hover:shadow-md transition">
+                <div class="h-full flex flex-col justify-between bg-white rounded-3xl p-7 border-2 border-sky-100 shadow-xs hover:border-brand-sky hover:shadow-md transition">
                     <div class="space-y-3">
                         <span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold bg-[#ffe9a8] text-amber-900">
                             Year 2017
@@ -111,13 +116,13 @@
                             Our story began in 2017 with just one person and a practical observation: people in Hyderabad lead busy lives and often struggle to find time for monthly shopping. We started small by offering once a month grocery deliveries to make life easier for local families.
                         </p>
                     </div>
-                    <div class="pt-4 mt-4 border-t border-slate-100 text-xs font-bold text-hds-muted flex items-center gap-2">
+                    <div class="pt-4 mt-6 border-t border-slate-100 text-xs font-bold text-hds-muted flex items-center gap-2">
                         <span>🌱</span> Monthly family grocery runs
                     </div>
                 </div>
 
                 <!-- 2019 -->
-                <div class="bg-white rounded-3xl p-7 border-2 border-sky-100 shadow-sm relative overflow-hidden flex flex-col justify-between group hover:border-brand-sky hover:shadow-md transition">
+                <div class="h-full flex flex-col justify-between bg-white rounded-3xl p-7 border-2 border-sky-100 shadow-xs hover:border-brand-sky hover:shadow-md transition">
                     <div class="space-y-3">
                         <span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold bg-hds-sky2 text-brand-sky-deep">
                             Year 2019
@@ -127,13 +132,13 @@
                             In 2019, as the COVID-19 pandemic reshaped how people lived and shopped, we expanded into full-scale delivery operations, stepping forward when Hyderabad residents needed doorstep food, groceries, and medicine the most.
                         </p>
                     </div>
-                    <div class="pt-4 mt-4 border-t border-slate-100 text-xs font-bold text-hds-muted flex items-center gap-2">
+                    <div class="pt-4 mt-6 border-t border-slate-100 text-xs font-bold text-hds-muted flex items-center gap-2">
                         <span>🛵</span> Community crisis assistance
                     </div>
                 </div>
 
                 <!-- Today -->
-                <div class="bg-white rounded-3xl p-7 border-2 border-sky-100 shadow-sm relative overflow-hidden flex flex-col justify-between group hover:border-brand-sky hover:shadow-md transition">
+                <div class="h-full flex flex-col justify-between bg-white rounded-3xl p-7 border-2 border-sky-100 shadow-xs hover:border-brand-sky hover:shadow-md transition">
                     <div class="space-y-3">
                         <span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold bg-[#d4f5dc] text-emerald-800">
                             Today &amp; Beyond
@@ -143,7 +148,7 @@
                             Since then, we have grown from a solo effort into a dependable delivery and personal assistance network trusted by households, students, and business owners alike across Hyderabad, Sindh, and now Punjab.
                         </p>
                     </div>
-                    <div class="pt-4 mt-4 border-t border-slate-100 text-xs font-bold text-hds-muted flex items-center gap-2">
+                    <div class="pt-4 mt-6 border-t border-slate-100 text-xs font-bold text-hds-muted flex items-center gap-2">
                         <span>🌟</span> Trusted household name
                     </div>
                 </div>
@@ -181,55 +186,74 @@
                 </p>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            <!-- Balanced 4-card grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
                 <!-- Daily Essentials -->
-                <div class="bg-white rounded-3xl p-6 border-2 border-sky-100 shadow-xs hover:border-brand-sky hover:shadow-md transition space-y-3">
-                    <span class="w-12 h-12 rounded-2xl bg-emerald-50 text-2xl flex items-center justify-center">🥦</span>
-                    <h3 class="font-heading font-extrabold text-lg text-hds-ink">Daily Essentials</h3>
-                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                        Groceries, hot food, fresh fruits, fish, meat, chicken, and door-to-door clean drinking water delivered promptly to your home.
-                    </p>
+                <div class="h-full flex flex-col justify-between bg-white rounded-3xl p-6 border-2 border-sky-100 shadow-xs hover:border-brand-sky hover:shadow-md transition">
+                    <div class="space-y-3">
+                        <span class="w-12 h-12 rounded-2xl bg-emerald-50 text-2xl flex items-center justify-center">🥦</span>
+                        <h3 class="font-heading font-extrabold text-base text-hds-ink">Daily Essentials</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Groceries, food, fresh fruits, fish, meat, chicken, and door-to-door clean drinking water.
+                        </p>
+                    </div>
                 </div>
 
                 <!-- Shopping and Exchange -->
-                <div class="bg-white rounded-3xl p-6 border-2 border-sky-100 shadow-xs hover:border-brand-sky hover:shadow-md transition space-y-3">
-                    <span class="w-12 h-12 rounded-2xl bg-[#d9f1fd] text-2xl flex items-center justify-center">🛍️</span>
-                    <h3 class="font-heading font-extrabold text-lg text-hds-ink">Shopping &amp; Exchange</h3>
-                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                        Clothing delivery from any bazaar or mall, plus a dedicated <strong>item exchange service</strong> if you bought something yourself and need it exchanged with the shop.
-                    </p>
+                <div class="h-full flex flex-col justify-between bg-white rounded-3xl p-6 border-2 border-sky-100 shadow-xs hover:border-brand-sky hover:shadow-md transition">
+                    <div class="space-y-3">
+                        <span class="w-12 h-12 rounded-2xl bg-[#d9f1fd] text-2xl flex items-center justify-center">🛍️</span>
+                        <h3 class="font-heading font-extrabold text-base text-hds-ink">Shopping &amp; Exchange</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Clothing delivery, plus an item exchange service if you bought something yourself and need it exchanged.
+                        </p>
+                    </div>
                 </div>
 
                 <!-- Personal and Gifting -->
-                <div class="bg-white rounded-3xl p-6 border-2 border-sky-100 shadow-xs hover:border-brand-sky hover:shadow-md transition space-y-3">
-                    <span class="w-12 h-12 rounded-2xl bg-[#ffe3ea] text-2xl flex items-center justify-center">🎁</span>
-                    <h3 class="font-heading font-extrabold text-lg text-hds-ink">Personal &amp; Gifting</h3>
-                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                        Surprise gifts, custom parcels, cakes, bouquets, and heartfelt deliveries to surprise your loved ones anywhere in the city.
-                    </p>
+                <div class="h-full flex flex-col justify-between bg-white rounded-3xl p-6 border-2 border-sky-100 shadow-xs hover:border-brand-sky hover:shadow-md transition">
+                    <div class="space-y-3">
+                        <span class="w-12 h-12 rounded-2xl bg-[#ffe3ea] text-2xl flex items-center justify-center">🎁</span>
+                        <h3 class="font-heading font-extrabold text-base text-hds-ink">Personal &amp; Gifting</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Surprise gifts, custom parcels, cakes, bouquets, and heartfelt deliveries for your loved ones.
+                        </p>
+                    </div>
                 </div>
 
                 <!-- Home and Business Logistics -->
-                <div class="bg-white rounded-3xl p-6 border-2 border-sky-100 shadow-xs hover:border-brand-sky hover:shadow-md transition space-y-3">
-                    <span class="w-12 h-12 rounded-2xl bg-[#ffe9a8] text-2xl flex items-center justify-center">🏢</span>
-                    <h3 class="font-heading font-extrabold text-lg text-hds-ink">Home &amp; Business Logistics</h3>
-                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                        Home-to-home personal parcels, urgent office-to-office document dispatch, and dependable commercial parcel runs for local shopkeepers and online business owners.
-                    </p>
+                <div class="h-full flex flex-col justify-between bg-white rounded-3xl p-6 border-2 border-sky-100 shadow-xs hover:border-brand-sky hover:shadow-md transition">
+                    <div class="space-y-3">
+                        <span class="w-12 h-12 rounded-2xl bg-[#ffe9a8] text-2xl flex items-center justify-center">🏢</span>
+                        <h3 class="font-heading font-extrabold text-base text-hds-ink">Home &amp; Business Logistics</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Home-to-home parcels, office-to-office document dispatch, and commercial runs for business owners.
+                        </p>
+                    </div>
                 </div>
+            </div>
 
-                <!-- 24/7 Emergency Medical Delivery -->
-                <div class="bg-gradient-to-br from-red-50 to-white rounded-3xl p-6 border-2 border-red-200 shadow-xs hover:shadow-md transition space-y-3 sm:col-span-2 lg:col-span-2">
-                    <div class="flex items-center gap-3">
-                        <span class="w-12 h-12 rounded-2xl bg-brand-red text-white text-2xl flex items-center justify-center shrink-0">🚨</span>
-                        <div>
-                            <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-red-100 text-brand-red">Special Critical Service</span>
+            <!-- Full-width 24/7 Emergency Medical Delivery Card -->
+            <div class="mt-5 bg-gradient-to-r from-red-50 via-white to-red-50/50 rounded-3xl p-6 sm:p-7 border-2 border-red-200 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+                <div class="flex items-start gap-4">
+                    <span class="w-12 h-12 rounded-2xl bg-brand-red text-white text-2xl flex items-center justify-center shrink-0 shadow-xs">🚨</span>
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2 mb-1">
+                            <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-red-100 text-brand-red">Critical Care Service</span>
                             <h3 class="font-heading font-extrabold text-lg text-slate-900">24/7 Emergency Medical Delivery</h3>
                         </div>
+                        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed max-w-3xl">
+                            Dedicated around-the-clock runs for <strong>life-saving drugs and prescription medicines only</strong>. When an emergency strikes late at night, our riders mobilize right away. <em>(Special emergency charges apply).</em>
+                        </p>
                     </div>
-                    <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
-                        Dedicated around-the-clock runs for <strong>life-saving drugs and prescription medicines only</strong>. When an emergency strikes in the middle of the night, our riders mobilize right to the open pharmacy. <em>(Special emergency charges apply).</em>
-                    </p>
+                </div>
+                <div class="shrink-0">
+                    <a href="https://wa.me/923072613378?text=Hello%20HDS%2C%20I%20have%20an%20emergency%20medicine%20delivery%20request."
+                       target="_blank"
+                       rel="noopener"
+                       class="hds-btn hds-btn-wa text-xs py-2.5 px-5 whitespace-nowrap">
+                        🚨 Emergency Medicine WhatsApp
+                    </a>
                 </div>
             </div>
         </section>
@@ -250,39 +274,47 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
                 <!-- Repairs -->
-                <div class="bg-white rounded-3xl p-6 border-2 border-sky-100 shadow-xs hover:border-brand-sky hover:shadow-md transition space-y-2.5">
-                    <span class="w-11 h-11 rounded-2xl bg-amber-50 text-2xl flex items-center justify-center">🔧</span>
-                    <h3 class="font-heading font-extrabold text-base text-hds-ink">Household Repairs</h3>
-                    <p class="text-xs text-slate-600 leading-relaxed">
-                        Convenient pickup and return coordination for home appliances, electronics, or items that need workshop repair.
-                    </p>
+                <div class="h-full flex flex-col justify-between bg-white rounded-3xl p-6 border-2 border-sky-100 shadow-xs hover:border-brand-sky hover:shadow-md transition">
+                    <div class="space-y-2.5">
+                        <span class="w-11 h-11 rounded-2xl bg-amber-50 text-2xl flex items-center justify-center">🔧</span>
+                        <h3 class="font-heading font-extrabold text-base text-hds-ink">Household Repairs</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Convenient pickup and return coordination for home appliances, electronics, or items needing workshop repair.
+                        </p>
+                    </div>
                 </div>
 
                 <!-- Laundry -->
-                <div class="bg-white rounded-3xl p-6 border-2 border-sky-100 shadow-xs hover:border-brand-sky hover:shadow-md transition space-y-2.5">
-                    <span class="w-11 h-11 rounded-2xl bg-sky-50 text-2xl flex items-center justify-center">👔</span>
-                    <h3 class="font-heading font-extrabold text-base text-hds-ink">Laundry &amp; Dry Cleaning</h3>
-                    <p class="text-xs text-slate-600 leading-relaxed">
-                        Hassle-free collection from your doorstep, drop-off at your trusted dry cleaner, and delivery back fresh.
-                    </p>
+                <div class="h-full flex flex-col justify-between bg-white rounded-3xl p-6 border-2 border-sky-100 shadow-xs hover:border-brand-sky hover:shadow-md transition">
+                    <div class="space-y-2.5">
+                        <span class="w-11 h-11 rounded-2xl bg-sky-50 text-2xl flex items-center justify-center">👔</span>
+                        <h3 class="font-heading font-extrabold text-base text-hds-ink">Laundry &amp; Dry Cleaning</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Hassle-free collection from your doorstep, drop-off at your trusted dry cleaner, and delivery back fresh.
+                        </p>
+                    </div>
                 </div>
 
                 <!-- Student Commute -->
-                <div class="bg-white rounded-3xl p-6 border-2 border-sky-100 shadow-xs hover:border-brand-sky hover:shadow-md transition space-y-2.5">
-                    <span class="w-11 h-11 rounded-2xl bg-emerald-50 text-2xl flex items-center justify-center">🛵</span>
-                    <h3 class="font-heading font-extrabold text-base text-hds-ink">School &amp; College Commute</h3>
-                    <p class="text-xs text-slate-600 leading-relaxed">
-                        Reliable monthly bike pick and drop service for school and college students, handled with utmost safety and punctuality.
-                    </p>
+                <div class="h-full flex flex-col justify-between bg-white rounded-3xl p-6 border-2 border-sky-100 shadow-xs hover:border-brand-sky hover:shadow-md transition">
+                    <div class="space-y-2.5">
+                        <span class="w-11 h-11 rounded-2xl bg-emerald-50 text-2xl flex items-center justify-center">🛵</span>
+                        <h3 class="font-heading font-extrabold text-base text-hds-ink">School &amp; College Commute</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Reliable monthly bike pick and drop service for school and college students, handled with utmost safety and punctuality.
+                        </p>
+                    </div>
                 </div>
 
                 <!-- Doctor Appointments -->
-                <div class="bg-white rounded-3xl p-6 border-2 border-sky-100 shadow-xs hover:border-brand-sky hover:shadow-md transition space-y-2.5">
-                    <span class="w-11 h-11 rounded-2xl bg-purple-50 text-2xl flex items-center justify-center">🩺</span>
-                    <h3 class="font-heading font-extrabold text-base text-hds-ink">Doctor Checkups</h3>
-                    <p class="text-xs text-slate-600 leading-relaxed">
-                        Booking clinic tokens and doctor appointments on your behalf so you and the patient never have to wait in long hospital queues.
-                    </p>
+                <div class="h-full flex flex-col justify-between bg-white rounded-3xl p-6 border-2 border-sky-100 shadow-xs hover:border-brand-sky hover:shadow-md transition">
+                    <div class="space-y-2.5">
+                        <span class="w-11 h-11 rounded-2xl bg-purple-50 text-2xl flex items-center justify-center">🩺</span>
+                        <h3 class="font-heading font-extrabold text-base text-hds-ink">Doctor Checkups</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Booking clinic tokens and doctor appointments on your behalf so you and the patient never have to wait in long hospital queues.
+                        </p>
+                    </div>
                 </div>
             </div>
         </section>
@@ -303,28 +335,34 @@
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    <div class="bg-white/90 backdrop-blur-xs rounded-2xl p-6 border border-pink-200/80 shadow-xs space-y-2.5">
+                    <div class="h-full flex flex-col justify-between bg-white/95 backdrop-blur-xs rounded-2xl p-6 border border-pink-200/80 shadow-xs space-y-3">
                         <span class="text-3xl">🍽️</span>
-                        <h3 class="font-heading font-extrabold text-base text-hds-ink">Event &amp; Hospitality Management</h3>
-                        <p class="text-xs text-slate-600 leading-relaxed">
-                            Complete catering management, wedding hall food arrangements, and dedicated event support staff coordination.
-                        </p>
+                        <div>
+                            <h3 class="font-heading font-extrabold text-base text-hds-ink">Event &amp; Hospitality Management</h3>
+                            <p class="text-xs text-slate-600 leading-relaxed mt-1">
+                                Complete catering management, wedding hall food arrangements, and dedicated event support staff coordination.
+                            </p>
+                        </div>
                     </div>
 
-                    <div class="bg-white/90 backdrop-blur-xs rounded-2xl p-6 border border-pink-200/80 shadow-xs space-y-2.5">
+                    <div class="h-full flex flex-col justify-between bg-white/95 backdrop-blur-xs rounded-2xl p-6 border border-pink-200/80 shadow-xs space-y-3">
                         <span class="text-3xl">🎀</span>
-                        <h3 class="font-heading font-extrabold text-base text-hds-ink">Decor &amp; Presentation</h3>
-                        <p class="text-xs text-slate-600 leading-relaxed">
-                            Dulha and Dulhan room (Sej) decor, traditional wedding suits packing, and artistic mithai tray decoration.
-                        </p>
+                        <div>
+                            <h3 class="font-heading font-extrabold text-base text-hds-ink">Decor &amp; Presentation</h3>
+                            <p class="text-xs text-slate-600 leading-relaxed mt-1">
+                                Dulha and Dulhan room (Sej) decor, traditional wedding suits packing, and artistic mithai tray decoration.
+                            </p>
+                        </div>
                     </div>
 
-                    <div class="bg-white/90 backdrop-blur-xs rounded-2xl p-6 border border-pink-200/80 shadow-xs space-y-2.5">
+                    <div class="h-full flex flex-col justify-between bg-white/95 backdrop-blur-xs rounded-2xl p-6 border border-pink-200/80 shadow-xs space-y-3">
                         <span class="text-3xl">🤲</span>
-                        <h3 class="font-heading font-extrabold text-base text-hds-ink">Nikkah Sunnah &amp; Traditions</h3>
-                        <p class="text-xs text-slate-600 leading-relaxed">
-                            Honoring the cherished Islamic tradition of distributing dates (Chuharay) after the Nikkah ceremony—from preparing elegant date packs to sharing them with loved ones, spreading joy, warmth, and barakah.
-                        </p>
+                        <div>
+                            <h3 class="font-heading font-extrabold text-base text-hds-ink">Nikkah Sunnah &amp; Traditions</h3>
+                            <p class="text-xs text-slate-600 leading-relaxed mt-1">
+                                Honoring the cherished Islamic tradition of distributing dates (Chuharay) after the Nikkah ceremony—from preparing elegant date packs to sharing them with loved ones, spreading joy, warmth, and barakah.
+                            </p>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -332,37 +370,37 @@
 
         <!-- 7. SPECIAL MOMENTS & MIDNIGHT DELIVERY -->
         <section class="max-w-[1180px] mx-auto px-4 sm:px-6">
-            <div class="bg-[#0b1c2e] text-white rounded-[32px] p-8 sm:p-12 border-2 border-indigo-900/60 shadow-lg relative overflow-hidden">
+            <div class="bg-hds-navy text-white rounded-[32px] p-8 sm:p-12 border-2 border-hds-sun/40 shadow-xl relative overflow-hidden">
                 <div class="max-w-3xl space-y-6">
-                    <span class="inline-block text-xs font-extrabold uppercase tracking-widest bg-white/10 text-[#8fd3f4] px-3.5 py-1.5 rounded-full">
+                    <span class="inline-block text-xs font-extrabold uppercase tracking-widest bg-white/10 text-hds-sun px-3.5 py-1.5 rounded-full">
                         7. Special Moments &amp; Midnight Delivery
                     </span>
                     <h2 class="font-heading font-extrabold text-2xl sm:text-4xl text-white leading-tight">
                         Distance Should Never Stop You From Celebrating
                     </h2>
-                    <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                    <p class="text-sm sm:text-base text-slate-200 leading-relaxed">
                         Whether you are miles away in another city or planning a surprise from across the globe, we help you create unforgettable memories for the people who matter most:
                     </p>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-2">
-                        <div class="bg-white/10 rounded-2xl p-5 border border-white/10 space-y-2">
+                        <div class="h-full flex flex-col justify-between bg-white/10 backdrop-blur-xs rounded-2xl p-6 border border-white/15 space-y-2">
                             <span class="text-2xl">🌙</span>
-                            <h3 class="font-heading font-bold text-base text-white">Midnight Surprise Delivery</h3>
-                            <p class="text-xs text-slate-300 leading-relaxed">
+                            <h3 class="font-heading font-extrabold text-base text-white">Midnight Surprise Delivery</h3>
+                            <p class="text-xs text-slate-200 leading-relaxed">
                                 Surprise someone special right at the stroke of 12:00 midnight with fresh flowers, customized cakes, and gifts. <em>(Special midnight charges apply).</em>
                             </p>
                         </div>
 
-                        <div class="bg-white/10 rounded-2xl p-5 border border-white/10 space-y-2">
+                        <div class="h-full flex flex-col justify-between bg-white/10 backdrop-blur-xs rounded-2xl p-6 border border-white/15 space-y-2">
                             <span class="text-2xl">🎉</span>
-                            <h3 class="font-heading font-bold text-base text-white">Festivals &amp; Occasions</h3>
-                            <p class="text-xs text-slate-300 leading-relaxed">
+                            <h3 class="font-heading font-extrabold text-base text-white">Festivals &amp; Occasions</h3>
+                            <p class="text-xs text-slate-200 leading-relaxed">
                                 Thoughtful deliveries on Eid ul Fitr, Eid ul Azha, Mother's Day, Father's Day, Valentine's Day, Teachers' Day, Brothers' &amp; Sisters' Day, Christmas, Diwali, Holi, and more.
                             </p>
                         </div>
                     </div>
 
-                    <div class="pt-4 border-t border-white/10">
+                    <div class="pt-4 border-t border-white/15">
                         <p class="font-heading font-extrabold text-base sm:text-lg text-hds-sun italic">
                             “Because at HDS Hyderabad, we don't just make deliveries, we deliver your emotions with care.”
                         </p>
@@ -387,44 +425,54 @@
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <!-- Local -->
-                <div class="bg-white rounded-3xl p-7 border-2 border-sky-100 shadow-sm space-y-3">
-                    <span class="w-12 h-12 rounded-2xl bg-sky-50 text-2xl flex items-center justify-center">📍</span>
-                    <h3 class="font-heading font-extrabold text-lg text-hds-ink">Hyderabad &amp; Surrounding Areas</h3>
-                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                        Comprehensive daily doorstep coverage across:
-                    </p>
-                    <ul class="text-xs text-slate-700 font-semibold space-y-1">
-                        <li>• Hyderabad City &amp; Saddar</li>
-                        <li>• Latifabad &amp; Qasimabad</li>
-                        <li>• Jamshoro &amp; Kotri</li>
-                        <li>• Hosri, Hatri &amp; Matiari</li>
-                    </ul>
+                <div class="h-full flex flex-col justify-between bg-white rounded-3xl p-7 border-2 border-sky-100 shadow-xs hover:border-brand-sky hover:shadow-md transition">
+                    <div class="space-y-3">
+                        <span class="w-12 h-12 rounded-2xl bg-sky-50 text-2xl flex items-center justify-center">📍</span>
+                        <div class="flex items-center gap-2">
+                            <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-hds-sky2 text-brand-sky-deep">Local Core</span>
+                        </div>
+                        <h3 class="font-heading font-extrabold text-lg text-hds-ink">Hyderabad &amp; Surrounding Areas</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Comprehensive daily doorstep coverage across:
+                        </p>
+                        <ul class="text-xs text-slate-700 font-semibold space-y-1 pt-1">
+                            <li>• Hyderabad City &amp; Saddar</li>
+                            <li>• Latifabad &amp; Qasimabad</li>
+                            <li>• Jamshoro &amp; Kotri</li>
+                            <li>• Hosri, Hatri &amp; Matiari</li>
+                        </ul>
+                    </div>
                 </div>
 
                 <!-- Outstation Sindh -->
-                <div class="bg-gradient-to-br from-emerald-50 via-white to-emerald-50/40 rounded-3xl p-7 border-2 border-emerald-200 shadow-sm space-y-3">
-                    <span class="w-12 h-12 rounded-2xl bg-emerald-600 text-white text-2xl flex items-center justify-center">🚗</span>
-                    <div class="flex items-center justify-between">
-                        <h3 class="font-heading font-extrabold text-lg text-slate-900">All Over Sindh (Outstation)</h3>
+                <div class="h-full flex flex-col justify-between bg-white rounded-3xl p-7 border-2 border-sky-100 shadow-xs hover:border-brand-sky hover:shadow-md transition">
+                    <div class="space-y-3">
+                        <span class="w-12 h-12 rounded-2xl bg-emerald-50 text-2xl flex items-center justify-center">🚗</span>
+                        <div class="flex items-center gap-2">
+                            <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-emerald-100 text-emerald-800">Fixed Rate</span>
+                        </div>
+                        <h3 class="font-heading font-extrabold text-lg text-hds-ink">All Over Sindh (Outstation)</h3>
+                        <div class="inline-block px-3 py-1 bg-emerald-50 text-emerald-800 text-xs font-extrabold rounded-lg border border-emerald-200">
+                            Transparent: Rs. 80 per km
+                        </div>
+                        <p class="text-xs text-slate-600 leading-relaxed pt-1">
+                            Direct doorstep delivery from Hyderabad to all cities and towns across Sindh at a clear, transparent rate of <strong>Rs. 80 per kilometer</strong>.
+                        </p>
                     </div>
-                    <div class="inline-block px-3 py-1 bg-emerald-100 text-emerald-800 text-xs font-extrabold rounded-full">
-                        Fixed Rate: Rs. 80 per km
-                    </div>
-                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                        Direct doorstep delivery from Hyderabad to all cities and towns across Sindh at a clear, transparent rate of <strong>Rs. 80 per kilometer</strong>.
-                    </p>
                 </div>
 
                 <!-- Multan & Punjab -->
-                <div class="bg-white rounded-3xl p-7 border-2 border-sky-100 shadow-sm space-y-3">
-                    <span class="w-12 h-12 rounded-2xl bg-amber-50 text-2xl flex items-center justify-center">🚀</span>
-                    <h3 class="font-heading font-extrabold text-lg text-hds-ink">Multan &amp; Punjab Expansion</h3>
-                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                        Dedicated <strong>Multan to Multan local delivery is already active</strong>, and we are expanding very soon to more cities across Punjab.
-                    </p>
-                    <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider text-brand-sky-deep bg-brand-sky-tint px-2.5 py-1 rounded-full">
-                        Active in Multan • Punjab Soon
-                    </span>
+                <div class="h-full flex flex-col justify-between bg-white rounded-3xl p-7 border-2 border-sky-100 shadow-xs hover:border-brand-sky hover:shadow-md transition">
+                    <div class="space-y-3">
+                        <span class="w-12 h-12 rounded-2xl bg-amber-50 text-2xl flex items-center justify-center">🚀</span>
+                        <div class="flex items-center gap-2">
+                            <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-amber-100 text-amber-900">Expanding</span>
+                        </div>
+                        <h3 class="font-heading font-extrabold text-lg text-hds-ink">Multan &amp; Punjab Expansion</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Dedicated <strong>Multan to Multan local delivery is already active</strong>, and we are expanding very soon to more cities across Punjab.
+                        </p>
+                    </div>
                 </div>
             </div>
         </section>
@@ -433,20 +481,20 @@
         <section class="max-w-[1180px] mx-auto px-4 sm:px-6">
             <div class="bg-gradient-to-br from-[#fff3d6] via-[#fff9eb] to-white rounded-[32px] p-8 sm:p-12 border-2 border-amber-200 shadow-sm">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                    <div class="lg:col-span-7 space-y-3">
+                    <div class="lg:col-span-6 space-y-3">
                         <span class="inline-block text-xs font-extrabold uppercase tracking-widest bg-amber-100 text-amber-900 px-3.5 py-1.5 rounded-full">
-                            9. Hyderabad Ki Famous Soghat, Delivered Beyond Borders
+                            9. Hyderabad Ki Famous Soghat
                         </span>
                         <h2 class="font-heading font-extrabold text-2xl sm:text-4xl text-hds-ink leading-tight">
-                            Sharing Hyderabad’s Heritage Across Pakistan
+                            Delivered Beyond Borders
                         </h2>
                         <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
                             Hyderabad is famous across Pakistan for its iconic culinary specialties and artisanal crafts. We dispatch Hyderabad’s beloved soghat safely via public transport vehicles to other cities:
                         </p>
                     </div>
 
-                    <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div class="bg-white rounded-2xl p-5 border border-amber-200 shadow-xs space-y-2">
+                    <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="h-full flex flex-col justify-between bg-white rounded-2xl p-5 border border-amber-200 shadow-xs space-y-2">
                             <span class="text-3xl">🎂</span>
                             <h3 class="font-heading font-extrabold text-base text-slate-900">Food Specialties</h3>
                             <p class="text-xs text-slate-600 leading-relaxed">
@@ -454,7 +502,7 @@
                             </p>
                         </div>
 
-                        <div class="bg-white rounded-2xl p-5 border border-amber-200 shadow-xs space-y-2">
+                        <div class="h-full flex flex-col justify-between bg-white rounded-2xl p-5 border border-amber-200 shadow-xs space-y-2">
                             <span class="text-3xl">🧣</span>
                             <h3 class="font-heading font-extrabold text-base text-slate-900">Traditional Attire &amp; Gifts</h3>
                             <p class="text-xs text-slate-600 leading-relaxed">
@@ -481,31 +529,31 @@
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-                <div class="bg-white rounded-2xl p-5 border-2 border-sky-100 shadow-xs space-y-2">
+                <div class="h-full flex flex-col justify-between bg-white rounded-2xl p-5 border-2 border-sky-100 shadow-xs space-y-2">
                     <span class="text-2xl">⏳</span>
                     <h3 class="font-heading font-extrabold text-sm text-hds-ink">Trusted Since 2017</h3>
                     <p class="text-xs text-slate-600 leading-relaxed">Years of hands-on local experience and community trust.</p>
                 </div>
 
-                <div class="bg-white rounded-2xl p-5 border-2 border-sky-100 shadow-xs space-y-2">
+                <div class="h-full flex flex-col justify-between bg-white rounded-2xl p-5 border-2 border-sky-100 shadow-xs space-y-2">
                     <span class="text-2xl">📦</span>
                     <h3 class="font-heading font-extrabold text-sm text-hds-ink">No Order Too Small</h3>
                     <p class="text-xs text-slate-600 leading-relaxed">Anything, from anywhere, in any amount.</p>
                 </div>
 
-                <div class="bg-white rounded-2xl p-5 border-2 border-sky-100 shadow-xs space-y-2">
+                <div class="h-full flex flex-col justify-between bg-white rounded-2xl p-5 border-2 border-sky-100 shadow-xs space-y-2">
                     <span class="text-2xl">🏷️</span>
                     <h3 class="font-heading font-extrabold text-sm text-hds-ink">Transparent Pricing</h3>
                     <p class="text-xs text-slate-600 leading-relaxed">Clear Rs. 80 per km rate across Sindh with zero hidden markups.</p>
                 </div>
 
-                <div class="bg-white rounded-2xl p-5 border-2 border-sky-100 shadow-xs space-y-2">
+                <div class="h-full flex flex-col justify-between bg-white rounded-2xl p-5 border-2 border-sky-100 shadow-xs space-y-2">
                     <span class="text-2xl">🚨</span>
                     <h3 class="font-heading font-extrabold text-sm text-hds-ink">24/7 Emergency</h3>
                     <p class="text-xs text-slate-600 leading-relaxed">Dedicated life-saving medicine delivery when every minute counts.</p>
                 </div>
 
-                <div class="bg-white rounded-2xl p-5 border-2 border-sky-100 shadow-xs space-y-2">
+                <div class="h-full flex flex-col justify-between bg-white rounded-2xl p-5 border-2 border-sky-100 shadow-xs space-y-2">
                     <span class="text-2xl">🤝</span>
                     <h3 class="font-heading font-extrabold text-sm text-hds-ink">Handled With Care</h3>
                     <p class="text-xs text-slate-600 leading-relaxed">Every errand, parcel, and event detail is treated like it matters.</p>
@@ -553,7 +601,7 @@
                     <h2 class="font-heading font-extrabold text-2xl sm:text-4xl text-white mb-2">
                         Call or WhatsApp HDS Hyderabad
                     </h2>
-                    <p class="text-xl sm:text-2xl font-heading font-extrabold text-hds-sun mb-3">
+                    <p class="text-2xl sm:text-3xl font-heading font-extrabold text-hds-sun mb-3 tracking-wide">
                         0307 2613378
                     </p>
                     <p class="text-slate-200 text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
