@@ -132,6 +132,9 @@
                         Click here to message our rider desk directly
                     </a>
                 </p>
+                <p class="text-[11px] text-hds-muted/80 mt-1.5">
+                    Motorbike limit: 15 kg max &bull; Fair distance charges confirmed before dispatch &bull; <a href="{{ route('home') }}#how" class="underline hover:text-hds-red font-semibold">View Ordering Guidelines</a>
+                </p>
             </div>
         @endif
     </form>

@@ -509,25 +509,399 @@
     <!-- SECTION 6: SHOPS AND BRANDS WE BUY FROM (#brands) -->
     {{-- TODO: Render partner brands marquee once client supplies confirmed partner names in an approved setting/source. See CLIENT_ASSETS.md --}}
 
-    <!-- SECTION 7: HOW IT WORKS (#how) -->
-    <section id="how" class="py-16 sm:py-20">
+    <!-- SECTION 7: HOW TO ORDER / HOW IT WORKS (#how) -->
+    <section id="how" class="py-16 sm:py-24 bg-gradient-to-b from-white via-hds-sky2/20 to-white border-t border-b border-hds-line/60">
         <div class="max-w-[1180px] mx-auto px-4 sm:px-6">
-            <div class="text-center max-w-xl mx-auto mb-12">
-                <h2 class="font-heading font-extrabold text-2xl sm:text-4xl text-hds-ink mb-2">
+
+            <!-- Section Header & Intro -->
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <div class="inline-flex items-center gap-2 bg-hds-sky2 text-hds-navy font-heading font-extrabold text-xs tracking-wider uppercase px-4 py-1.5 rounded-full mb-3">
+                    <span class="w-2 h-2 rounded-full bg-hds-red"></span>
+                    Official Ordering Guide
+                </div>
+                <h2 class="font-heading font-extrabold text-3xl sm:text-5xl text-hds-ink mb-4">
                     How HDS Hyderabad Works
                 </h2>
-                <p class="text-sm text-hds-muted">
-                    Four simple steps to your doorstep.
+                <p class="text-base sm:text-lg text-hds-ink/80 leading-relaxed">
+                    Ordering from HDS Hyderabad is quick, simple, and designed around your convenience. Built on our promise to deliver <strong>anything, from anywhere, and in any amount</strong>, our process keeps everything clear from the moment you reach out to the moment your order arrives.
                 </p>
             </div>
 
-            <!-- 4 Dashed Step Cards (.st) -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 pt-4">
-                <x-step-card step="1" title="Tell us what you need" description="Message us on WhatsApp or fill out the delivery slip with your items." />
-                <x-step-card step="2" title="We confirm the charge" description="You hear the fair distance-based delivery charge first before dispatch." />
-                <x-step-card step="3" title="Rider buys and collects" description="Our rider heads straight to the shop you chose and picks up your order." />
-                <x-step-card step="4" title="Delivered to your door" description="Fast doorstep handover with the original store receipt and cash settlement." />
+            <!-- The 4 Core Step Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+                <!-- Step 1 -->
+                <div class="relative bg-white rounded-[24px] p-6 pt-8 border-2 border-dashed border-hds-line hover:border-hds-sky shadow-[0_4px_16px_rgba(15,42,71,0.06)] hover:shadow-[0_12px_28px_rgba(15,42,71,0.1)] transition-all flex flex-col justify-between group">
+                    <div class="absolute -top-5 left-6 w-11 h-11 rounded-full bg-hds-red text-white flex items-center justify-center font-heading font-extrabold text-lg shadow-sm group-hover:scale-110 transition-transform">
+                        1
+                    </div>
+                    <div>
+                        <h3 class="font-heading font-extrabold text-lg text-hds-ink mb-2 group-hover:text-hds-red transition">
+                            Choose How You Want to Order
+                        </h3>
+                        <p class="text-xs text-hds-muted mb-4">Pick whichever option is easiest for you:</p>
+                        <ul class="space-y-2.5 text-xs text-hds-ink/85">
+                            <li class="flex items-start gap-2 bg-hds-bg p-2.5 rounded-xl border border-hds-line">
+                                <span class="text-hds-wa font-bold text-sm">💬</span>
+                                <div>
+                                    <strong class="text-hds-ink block">Call or WhatsApp</strong>
+                                    Reach us directly at <a href="https://wa.me/923072613378" target="_blank" rel="noopener" class="font-bold text-hds-navy underline">0307 2613378</a> for fast personal assistance.
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-2 bg-hds-bg p-2.5 rounded-xl border border-hds-line">
+                                <span class="text-hds-navy font-bold text-sm">📝</span>
+                                <div>
+                                    <strong class="text-hds-ink block">Website Order Form</strong>
+                                    Fill out the order form right here on our website with your details.
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-hds-line/60 text-[11px] text-hds-muted font-medium">
+                        Quick dispatch &amp; instant response
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="relative bg-white rounded-[24px] p-6 pt-8 border-2 border-dashed border-hds-line hover:border-hds-sky shadow-[0_4px_16px_rgba(15,42,71,0.06)] hover:shadow-[0_12px_28px_rgba(15,42,71,0.1)] transition-all flex flex-col justify-between group">
+                    <div class="absolute -top-5 left-6 w-11 h-11 rounded-full bg-hds-navy text-white flex items-center justify-center font-heading font-extrabold text-lg shadow-sm group-hover:scale-110 transition-transform">
+                        2
+                    </div>
+                    <div>
+                        <h3 class="font-heading font-extrabold text-lg text-hds-ink mb-2 group-hover:text-hds-navy transition">
+                            Share Complete Order Details
+                        </h3>
+                        <p class="text-xs text-hds-muted mb-3">To help us get your order right the first time, please include:</p>
+                        <ul class="space-y-1.5 text-xs text-hds-ink/85">
+                            <li class="flex items-center gap-1.5">
+                                <svg class="w-3.5 h-3.5 text-hds-sun shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                                <span><strong>What You Need:</strong> Exact items &amp; quantities</span>
+                            </li>
+                            <li class="flex items-center gap-1.5">
+                                <svg class="w-3.5 h-3.5 text-hds-sun shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                                <span><strong>Where to Pick Up:</strong> Preferred shop/market</span>
+                            </li>
+                            <li class="flex items-center gap-1.5">
+                                <svg class="w-3.5 h-3.5 text-hds-sun shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                                <span><strong>Brand Preference:</strong> Specific brand if desired</span>
+                            </li>
+                            <li class="flex items-center gap-1.5">
+                                <svg class="w-3.5 h-3.5 text-hds-sun shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                                <span><strong>Where to Deliver:</strong> Drop address &amp; phone</span>
+                            </li>
+                            <li class="flex items-center gap-1.5">
+                                <svg class="w-3.5 h-3.5 text-hds-sun shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                                <span><strong>Timing:</strong> Standard, urgent, or midnight</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-hds-line/60 text-[11px] text-hds-muted font-medium">
+                        Accurate info prevents delivery delays
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="relative bg-white rounded-[24px] p-6 pt-8 border-2 border-dashed border-hds-line hover:border-hds-sky shadow-[0_4px_16px_rgba(15,42,71,0.06)] hover:shadow-[0_12px_28px_rgba(15,42,71,0.1)] transition-all flex flex-col justify-between group">
+                    <div class="absolute -top-5 left-6 w-11 h-11 rounded-full bg-hds-wa text-white flex items-center justify-center font-heading font-extrabold text-lg shadow-sm group-hover:scale-110 transition-transform">
+                        3
+                    </div>
+                    <div>
+                        <h3 class="font-heading font-extrabold text-lg text-hds-ink mb-2 group-hover:text-hds-wa transition">
+                            Confirm Charges Upfront
+                        </h3>
+                        <p class="text-xs text-hds-muted mb-3">No surprises and no hidden fees before our rider departs:</p>
+                        <div class="space-y-2 text-xs text-hds-ink/85">
+                            <div class="bg-hds-bg p-2 rounded-xl border border-hds-line">
+                                <strong class="block text-hds-ink font-bold">Local Deliveries:</strong>
+                                Fair rates via Schedule of Charges in Hyderabad, Jamshoro, Kotri, Hosri, Hatri, Matiari, Multan.
+                            </div>
+                            <div class="bg-hds-bg p-2 rounded-xl border border-hds-line">
+                                <strong class="block text-hds-ink font-bold">Outstation (All Over Sindh):</strong>
+                                Transparent pricing at <span class="font-bold text-hds-red">Rs. 80 per km</span> from Hyderabad.
+                            </div>
+                            <div class="bg-hds-bg p-2 rounded-xl border border-hds-line">
+                                <strong class="block text-hds-ink font-bold">24/7 &amp; Midnight:</strong>
+                                Emergency medicines &amp; midnight surprises charges confirmed in advance.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-hds-line/60 text-[11px] text-hds-muted font-medium">
+                        Always 100% transparent pricing
+                    </div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="relative bg-white rounded-[24px] p-6 pt-8 border-2 border-dashed border-hds-line hover:border-hds-sky shadow-[0_4px_16px_rgba(15,42,71,0.06)] hover:shadow-[0_12px_28px_rgba(15,42,71,0.1)] transition-all flex flex-col justify-between group">
+                    <div class="absolute -top-5 left-6 w-11 h-11 rounded-full bg-hds-sun text-hds-navy flex items-center justify-center font-heading font-extrabold text-lg shadow-sm group-hover:scale-110 transition-transform">
+                        4
+                    </div>
+                    <div>
+                        <h3 class="font-heading font-extrabold text-lg text-hds-ink mb-2 group-hover:text-hds-navy transition">
+                            Relax While We Deliver
+                        </h3>
+                        <p class="text-xs sm:text-sm text-hds-ink/80 leading-relaxed mb-4">
+                            Once confirmed, our team handles your pickup, packing, or errand with <strong>personal responsibility</strong> and delivers it safely to your doorstep.
+                        </p>
+                        <div class="p-3 rounded-xl bg-hds-sky2/40 border border-hds-sky/40 text-xs text-hds-navy space-y-1.5">
+                            <div class="font-bold flex items-center gap-1.5">
+                                <svg class="w-4 h-4 text-hds-wa shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                                Original store receipt included
+                            </div>
+                            <div class="font-bold flex items-center gap-1.5">
+                                <svg class="w-4 h-4 text-hds-wa shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                                Doorstep cash or online settlement
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-hds-line/60 text-[11px] text-hds-muted font-medium">
+                        Safe, trusted, and hassle-free
+                    </div>
+                </div>
             </div>
+
+            <!-- Quick Tips for Faster Service -->
+            <div class="mt-16 mb-16">
+                <div class="text-center max-w-xl mx-auto mb-10">
+                    <div class="inline-flex items-center gap-2 bg-hds-sky2 text-hds-navy font-heading font-extrabold text-xs tracking-wider uppercase px-4 py-1.5 rounded-full mb-2">
+                        <span>💡</span>
+                        Quick Tips for Faster Service
+                    </div>
+                    <h3 class="font-heading font-extrabold text-2xl sm:text-3xl text-hds-ink">
+                        Ordering Tips by Service Category
+                    </h3>
+                    <p class="text-xs sm:text-sm text-hds-muted mt-1">
+                        Help us serve you faster by following these simple tips for your specific request.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <!-- Tip 1 -->
+                    <div class="bg-white rounded-2xl p-5 border border-hds-line shadow-xs hover:border-hds-sky transition">
+                        <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold text-lg mb-3">
+                            🛒
+                        </div>
+                        <h4 class="font-heading font-bold text-base text-hds-ink mb-1.5">Groceries, Food, Meat &amp; Essentials</h4>
+                        <p class="text-xs text-hds-muted leading-relaxed">
+                            Send your complete list with brand names, your chosen store, and your delivery address.
+                        </p>
+                    </div>
+
+                    <!-- Tip 2 -->
+                    <div class="bg-white rounded-2xl p-5 border border-hds-line shadow-xs hover:border-hds-sky transition">
+                        <div class="w-9 h-9 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center font-bold text-lg mb-3">
+                            🔄
+                        </div>
+                        <h4 class="font-heading font-bold text-base text-hds-ink mb-1.5">Item Exchange Service</h4>
+                        <p class="text-xs text-hds-muted leading-relaxed">
+                            Share the shop name, receipt or item details, and what needs to be exchanged.
+                        </p>
+                    </div>
+
+                    <!-- Tip 3 -->
+                    <div class="bg-white rounded-2xl p-5 border border-hds-line shadow-xs hover:border-hds-sky transition">
+                        <div class="w-9 h-9 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center font-bold text-lg mb-3">
+                            💊
+                        </div>
+                        <h4 class="font-heading font-bold text-base text-hds-ink mb-1.5">24/7 Life Saving Medicines</h4>
+                        <p class="text-xs text-hds-muted leading-relaxed">
+                            Share the exact medicine name or a clear photo of the prescription along with your location.
+                        </p>
+                    </div>
+
+                    <!-- Tip 4 -->
+                    <div class="bg-white rounded-2xl p-5 border border-hds-line shadow-xs hover:border-hds-sky transition">
+                        <div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center font-bold text-lg mb-3">
+                            🎁
+                        </div>
+                        <h4 class="font-heading font-bold text-base text-hds-ink mb-1.5">Surprise Gifts &amp; Midnight Deliveries</h4>
+                        <p class="text-xs text-hds-muted leading-relaxed">
+                            Book a little in advance when possible, and share your gift idea, recipient details, and personal message so we can deliver your emotions with care.
+                        </p>
+                    </div>
+
+                    <!-- Tip 5 -->
+                    <div class="bg-white rounded-2xl p-5 border border-hds-line shadow-xs hover:border-hds-sky transition">
+                        <div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold text-lg mb-3">
+                            ✨
+                        </div>
+                        <h4 class="font-heading font-bold text-base text-hds-ink mb-1.5">Hyderabad Ki Famous Soghat (Outstation)</h4>
+                        <p class="text-xs text-hds-muted leading-relaxed">
+                            Let us know your items (Bombay Bakery cakes, Rabri, Gajak, Ajrak, Topi, or Chooriyan) along with the destination city and receiver's phone number for public transport dispatch.
+                        </p>
+                    </div>
+
+                    <!-- Tip 6 -->
+                    <div class="bg-white rounded-2xl p-5 border border-hds-line shadow-xs hover:border-hds-sky transition">
+                        <div class="w-9 h-9 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center font-bold text-lg mb-3">
+                            🛵
+                        </div>
+                        <h4 class="font-heading font-bold text-base text-hds-ink mb-1.5">Repairs, Laundry, Appointments &amp; Student Commute</h4>
+                        <p class="text-xs text-hds-muted leading-relaxed">
+                            Message us your preferred schedule, address, and requirement, and we will coordinate it smoothly.
+                        </p>
+                    </div>
+
+                    <!-- Tip 7 (Spans 3 cols on large screens or centered) -->
+                    <div class="bg-white rounded-2xl p-5 border border-hds-line shadow-xs hover:border-hds-sky transition md:col-span-2 lg:col-span-3">
+                        <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-pink-50 text-pink-600 flex items-center justify-center font-bold text-xl shrink-0">
+                                💍
+                            </div>
+                            <div>
+                                <h4 class="font-heading font-bold text-base text-hds-ink mb-1">Wedding and Event Support</h4>
+                                <p class="text-xs text-hds-muted leading-relaxed">
+                                    Contact us with your event dates and needs (catering, hall food, staff, room Sej decor, suits packing, mithai decoration, or Nikkah Chuharay packs and distribution) to plan everything together.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Good to Know Before You Order (Operational Guidelines & Customer Terms) -->
+            <div class="mt-16 mb-14 bg-white rounded-[28px] border-2 border-hds-line p-6 sm:p-10 shadow-sm">
+                <div class="max-w-3xl mb-8">
+                    <div class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-hds-navy bg-hds-sun/30 px-3 py-1 rounded-full mb-2">
+                        <span>🛡️</span>
+                        Important Guidelines &amp; Policies
+                    </div>
+                    <h3 class="font-heading font-extrabold text-2xl sm:text-3xl text-hds-ink mb-2">
+                        Good to Know Before You Order
+                    </h3>
+                    <p class="text-sm text-hds-muted">
+                        To ensure a smooth and transparent experience for everyone, please keep these simple guidelines in mind:
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <!-- Policy 1 -->
+                    <div class="p-4 rounded-2xl bg-hds-bg border border-hds-line flex items-start gap-3.5">
+                        <div class="w-8 h-8 rounded-lg bg-hds-sky2 text-hds-navy flex items-center justify-center font-bold text-sm shrink-0 mt-0.5">
+                            🏪
+                        </div>
+                        <div>
+                            <h4 class="font-heading font-bold text-sm text-hds-ink mb-1">Your Selected Store Only</h4>
+                            <p class="text-xs text-hds-muted leading-relaxed">
+                                We purchase and pick up strictly from the shop or location chosen by you.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Policy 2 -->
+                    <div class="p-4 rounded-2xl bg-hds-bg border border-hds-line flex items-start gap-3.5">
+                        <div class="w-8 h-8 rounded-lg bg-hds-sky2 text-hds-navy flex items-center justify-center font-bold text-sm shrink-0 mt-0.5">
+                            ⏰
+                        </div>
+                        <div>
+                            <h4 class="font-heading font-bold text-sm text-hds-ink mb-1">Vendor Availability &amp; Service Hours</h4>
+                            <p class="text-xs text-hds-muted leading-relaxed">
+                                Items listed on our website depend on vendor availability, and all standard orders are delivered during regular service hours.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Policy 3 -->
+                    <div class="p-4 rounded-2xl bg-hds-bg border border-hds-line flex items-start gap-3.5">
+                        <div class="w-8 h-8 rounded-lg bg-amber-100 text-amber-800 flex items-center justify-center font-bold text-sm shrink-0 mt-0.5">
+                            ⚠️
+                        </div>
+                        <div>
+                            <h4 class="font-heading font-bold text-sm text-hds-ink mb-1">Unavailable Items</h4>
+                            <p class="text-xs text-hds-muted leading-relaxed">
+                                If a requested item is out of stock at your chosen store, it is automatically skipped from your order list. HDS Hyderabad is not responsible for store stock unavailability, and service charges still apply as per our Schedule of Charges.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Policy 4 -->
+                    <div class="p-4 rounded-2xl bg-hds-bg border border-hds-line flex items-start gap-3.5">
+                        <div class="w-8 h-8 rounded-lg bg-blue-100 text-blue-800 flex items-center justify-center font-bold text-sm shrink-0 mt-0.5">
+                            ⚖️
+                        </div>
+                        <div>
+                            <h4 class="font-heading font-bold text-sm text-hds-ink mb-1">Ride Weight and Size Limit (15 kg Max)</h4>
+                            <p class="text-xs text-hds-muted leading-relaxed">
+                                Each ride carries up to 15 kg, and items must be of a size that can be safely carried on a motorbike.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Policy 5 -->
+                    <div class="p-4 rounded-2xl bg-hds-bg border border-hds-line flex items-start gap-3.5">
+                        <div class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold text-sm shrink-0 mt-0.5">
+                            🔍
+                        </div>
+                        <div>
+                            <h4 class="font-heading font-bold text-sm text-hds-ink mb-1">Open Parcel Check &amp; Legal Compliance</h4>
+                            <p class="text-xs text-hds-muted leading-relaxed">
+                                For personal parcel deliveries, please keep parcels unsealed before pickup so our rider can verify the contents. In line with Government of Pakistan laws and policies, illegal or prohibited items are never delivered.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Policy 6 -->
+                    <div class="p-4 rounded-2xl bg-hds-bg border border-hds-line flex items-start gap-3.5">
+                        <div class="w-8 h-8 rounded-lg bg-rose-100 text-rose-800 flex items-center justify-center font-bold text-sm shrink-0 mt-0.5">
+                            🚫
+                        </div>
+                        <div>
+                            <h4 class="font-heading font-bold text-sm text-hds-ink mb-1">Right to Refuse at Pickup</h4>
+                            <p class="text-xs text-hds-muted leading-relaxed">
+                                HDS Hyderabad reserves the right to refuse any parcel at pickup. If false information or misrepresentation is found regarding a package's contents, weight, or nature, the pickup will be declined and service charges will still apply.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Policy 7 (Wide) -->
+                    <div class="p-4 rounded-2xl bg-hds-bg border border-hds-line flex items-start gap-3.5 md:col-span-2">
+                        <div class="w-8 h-8 rounded-lg bg-purple-100 text-purple-800 flex items-center justify-center font-bold text-sm shrink-0 mt-0.5">
+                            🍔
+                        </div>
+                        <div>
+                            <h4 class="font-heading font-bold text-sm text-hds-ink mb-1">Branded Food Orders, Hygiene, and Quality Policy</h4>
+                            <p class="text-xs text-hds-muted leading-relaxed">
+                                When you order from major restaurants, fast food chains, and food courts in Hyderabad such as KFC, McDonald's, OPTP, Subway, Broadway Pizza, Domino's Pizza, Kababjees Fried Chicken, Boulevard Mall Food Court, or other stores that hand over fully sealed packages, our riders never open those sealed parcels in order to maintain proper hygiene and food quality. Because the packaging remains sealed from the restaurant or store to your doorstep, HDS Hyderabad is not responsible for any item shortage inside the package or for the quality of the food or ordered items. However, if you face any issue, we will gladly share your complaint with the store or restaurant on your behalf.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Policy 8 (Wide) -->
+                    <div class="p-4 rounded-2xl bg-hds-bg border border-hds-line flex items-start gap-3.5 md:col-span-2">
+                        <div class="w-8 h-8 rounded-lg bg-cyan-100 text-cyan-800 flex items-center justify-center font-bold text-sm shrink-0 mt-0.5">
+                            ❄️
+                        </div>
+                        <div>
+                            <h4 class="font-heading font-bold text-sm text-hds-ink mb-1">Delicate and Temperature Sensitive Items</h4>
+                            <p class="text-xs text-hds-muted leading-relaxed">
+                                While we handle every order with care, HDS Hyderabad cannot be held responsible if fragile items, cakes, ice cream, coffee, or soft drinks melt, spill, or get damaged during transit due to their delicate nature.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ready to Order Dual Action CTA Banner -->
+            <div class="bg-hds-navy text-white rounded-[28px] p-8 sm:p-10 shadow-lg text-center relative overflow-hidden border-2 border-hds-sun/40">
+                <div class="relative z-10 max-w-2xl mx-auto space-y-4">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-hds-sun text-xs font-bold uppercase tracking-wider">
+                        ⚡ Quick Booking
+                    </span>
+                    <h3 class="font-heading font-extrabold text-2xl sm:text-4xl text-white">
+                        Ready to Order?
+                    </h3>
+                    <p class="text-sm sm:text-base text-slate-200 leading-relaxed">
+                        Call or WhatsApp HDS Hyderabad at <strong class="text-hds-sun">0307 2613378</strong>, or submit your order using our website form right now. We are here to help!
+                    </p>
+                    <div class="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
+                        <a href="https://wa.me/923072613378" target="_blank" rel="noopener" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-hds-wa hover:bg-emerald-600 text-white font-bold text-sm transition shadow-md">
+                            <span>WhatsApp: 0307 2613378</span>
+                        </a>
+                        <a href="#order" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-hds-sun hover:bg-yellow-400 text-hds-navy font-bold text-sm transition shadow-md">
+                            <span>Fill Website Order Form</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
         </div>
     </section>
 
