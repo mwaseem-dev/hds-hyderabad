@@ -1,4 +1,4 @@
-<div class="relative bg-white rounded-[22px] p-6 sm:p-9 border-2 border-hds-sun shadow-[0_12px_30px_rgba(15,42,71,0.12)] max-w-3xl mx-auto overflow-hidden">
+  <div class="relative bg-white rounded-[22px] p-6 sm:p-9 border-2 border-hds-sun shadow-[0_12px_30px_rgba(15,42,71,0.12)] max-w-3xl mx-auto overflow-hidden">
     <!-- Top Delivery Slip Header Banner -->
     <div class="border-b border-hds-line pb-5 mb-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
         <div>
@@ -131,9 +131,6 @@
                     <a href="https://wa.me/{{ preg_replace('/\D+/', '', $waNum) }}" target="_blank" rel="noopener" class="text-hds-wa hover:underline font-bold">
                         Click here to message our rider desk directly
                     </a>
-                </p>
-                <p class="text-[11px] text-hds-muted/80 mt-1.5">
-                    Motorbike limit: 15 kg max &bull; Fair distance charges confirmed before dispatch &bull; <a href="{{ route('home') }}#how" class="underline hover:text-hds-red font-semibold">View Ordering Guidelines</a>
                 </p>
             </div>
         @endif
